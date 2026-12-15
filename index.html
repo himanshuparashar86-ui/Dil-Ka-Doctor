@@ -1279,246 +1279,6 @@
 }
 
 </style>
-</head>
-<body>
-
-<!-- Very Top Install App Prompt Strip -->
-<div class="top-install-strip" id="installCard" role="region" aria-label="Install App">
-  <div class="top-install-info">
-    <div class="top-install-badge">📲</div>
-    <div class="top-install-text">
-      <div class="top-install-title" id="instTitle">Install App • ऐप इंस्टॉल करें</div>
-      <div class="top-install-sub" id="instSub">Add Dil Ka Doctor to your phone Home Screen</div>
-    </div>
-  </div>
-  <div class="top-install-actions">
-    <button class="top-install-cta" id="installBtn" type="button">Install App</button>
-  </div>
-</div>
-
-
-<!-- Compact Top Bar -->
-<header class="topbar">
-  <div class="brand-mini">
-    <div class="brand-pulse">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#68F2D6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-      </svg>
-    </div>
-    <span class="brand-title" id="topBrand">Dil Ka Doctor</span>
-  </div>
-
-  <div class="top-actions">
-    <div class="lang-switch" role="group" aria-label="Language Switch">
-      <button class="lang-btn" id="btnHi" type="button" onclick="setLang('hi')">हिंदी</button>
-      <button class="lang-btn active" id="btnEn" type="button" onclick="setLang('en')">English</button>
-    </div>
-    <button class="size-btn" id="sizeBtn" type="button" onclick="cycleSize()" aria-label="Text size">A+</button>
-  </div>
-</header>
-
-<!-- Update Available Banner -->
-<div class="update-banner" id="updateBanner" role="status" aria-live="polite">
-  <span id="updateBannerText">New version ready • नया अपडेट उपलब्ध है</span>
-  <button class="update-now-btn" id="updateNowBtn" type="button">Update Now</button>
-</div>
-
-<main class="stage">
-  <div class="app-shell">
-
-    <!-- Hero Header with Dil Kumar Mascot & Program Title -->
-    <section class="hero-banner">
-      <div class="hero-mascot-box">
-        <img src="./dil-kumar-mascot.png" alt="Dil Kumar Heart Health Mascot">
-      </div>
-      <div class="hero-right">
-        <svg class="ecg-flourish" viewBox="0 0 120 20" fill="none" stroke="#A7F3E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 11 H38 L44 4 L51 17 L58 8 L64 11 H116"/>
-        </svg>
-        <h1 class="hero-program-title" id="heroProgram">Heart Health<br>Awareness Program</h1>
-        <div class="initiative-chip" id="heroInitiative">An Initiative by</div>
-        <div class="doctor-nameplate" id="heroDoctor">Dr. Himanshu Parashar</div>
-      </div>
-    </section>
-
-    
-
-    <!-- Section Title -->
-    <div class="section-heading-wrap">
-      <span class="section-heading-line"></span>
-      <h2 class="section-heading-text" id="secResources">Patient Resources &amp; Guides</h2>
-      <span class="section-heading-line right"></span>
-    </div>
-
-    <!-- 3D Portrait Resource Card Carousel (6 Cards) -->
-    <section class="carousel-shell" aria-label="3D Resource Cards Carousel">
-      <div class="carousel-viewport" id="resourceCarousel">
-
-        <!-- 1. Dil Ki Baatein -->
-        <a class="p-card pos-center" data-card="0" href="./book.html" id="cardLinkBook">
-          <div class="card-art-ring">📘</div>
-          <div class="card-body-block">
-            <h3 class="card-heading" id="b1Title">Dil Ki Baatein</h3>
-            <p class="card-sub" id="b1Sub">दिल से जुड़ी पूरी जानकारी आसान भाषा में</p>
-            <ul class="tick-list" id="b1Ticks">
-              <li><span class="tick-mark">✓</span><span id="t1a">दिल के दौरे से बचाव</span></li>
-              <li><span class="tick-mark">✓</span><span id="t1b">ज़रूरी जाँचें</span></li>
-              <li><span class="tick-mark">✓</span><span id="t1c">स्टेंट (Stent) की जानकारी और देखभाल</span></li>
-              <li><span class="tick-mark">✓</span><span id="t1d">और दिल की सेहत के टिप्स</span></li>
-            </ul>
-          </div>
-          <div class="card-action-pill"><span id="b1Cta">जानकारी पढ़ें</span> <span>→</span></div>
-        </a>
-
-        <!-- 2. Check Your Heart Health -->
-        <a class="p-card pos-right-1" data-card="1" href="./check.html" id="cardLinkCheck">
-          <div class="card-art-ring">🩺</div>
-          <div class="card-body-block">
-            <h3 class="card-heading" id="b2Title">अपने दिल की जाँच करें</h3>
-            <p class="card-sub" id="b2Sub">कुछ सरल सवालों के जवाब देकर अपने हृदय के जोखिम को जानें</p>
-            <ul class="tick-list" id="b2Ticks">
-              <li><span class="tick-mark">✓</span><span id="t2a">लक्षण व रिस्क जांच</span></li>
-              <li><span class="tick-mark">✓</span><span id="t2b">ECG, ECHO व TMT सुझाव</span></li>
-              <li><span class="tick-mark">✓</span><span id="t2c">हिंदी व अंग्रेज़ी में उपलब्ध</span></li>
-            </ul>
-          </div>
-          <div class="card-action-pill"><span id="b2Cta">जाँच करें</span> <span>→</span></div>
-        </a>
-
-        <!-- 3. Post-Angioplasty (PTCA) & Stent Care -->
-        <a class="p-card pos-right-2" data-card="2" href="./care.html" id="cardLinkCare">
-          <div class="card-art-ring">🫀</div>
-          <div class="card-body-block">
-            <h3 class="card-heading" id="b3Title">एंजियोप्लास्टी और स्टेंट देखभाल</h3>
-            <p class="card-sub" id="b3Sub">एंजियोप्लास्टी (स्टेंट) के बाद देखभाल और स्वस्थ जीवन के सुझाव</p>
-            <ul class="tick-list" id="b3Ticks">
-              <li><span class="tick-mark">✓</span><span id="t3a">दवाओं की नियमितता</span></li>
-              <li><span class="tick-mark">✓</span><span id="t3b">कलाई/जांघ व वॉक गाइड</span></li>
-              <li><span class="tick-mark">✓</span><span id="t3c">आपातकालीन संकेत</span></li>
-            </ul>
-          </div>
-          <div class="card-action-pill"><span id="b3Cta">देखभाल गाइड</span> <span>→</span></div>
-        </a>
-
-        <!-- 4. Official Website -->
-        <a class="p-card pos-back" data-card="3" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener" id="cardLinkWeb">
-          <div class="card-art-ring">💻</div>
-          <div class="card-body-block">
-            <h3 class="card-heading" id="b4Title">Official Website</h3>
-            <p class="card-sub" id="b4Sub">अधिक जानकारी, लेख और अन्य उपयोगी संसाधन</p>
-            <ul class="tick-list" id="b4Ticks">
-              <li><span class="tick-mark">✓</span><span id="t4a">डॉ. हिमांशु पाराशर प्रोफ़ाइल</span></li>
-              <li><span class="tick-mark">✓</span><span id="t4b">कार्डियोलॉजी सेवाएं</span></li>
-              <li><span class="tick-mark">✓</span><span id="t4c">क्लिनिक संपर्क विवरण</span></li>
-            </ul>
-          </div>
-          <div class="card-action-pill"><span id="b4Cta">वेबसाइट खोलें</span> <span>→</span></div>
-        </a>
-
-        <!-- 5. Patient Feedback -->
-        <a class="p-card pos-left-2" data-card="4" href="https://g.page/r/CfhSiBFOt7mSEAI/review" target="_blank" rel="noopener noreferrer" id="cardLinkReview">
-          <div class="card-art-ring">💬</div>
-          <div class="card-body-block">
-            <h3 class="card-heading" id="reviewTitle">Patient Feedback</h3>
-            <p class="card-sub" id="reviewDesc">अपने अनुभव और सुझाव हमसे साझा करें</p>
-            <ul class="tick-list" id="b5Ticks">
-              <li><span class="tick-mark">✓</span><span id="t5a">Google समीक्षा साझा करें</span></li>
-              <li><span class="tick-mark">✓</span><span id="t5b">ईमानदार सुझाव दें</span></li>
-              <li><span class="tick-mark">✓</span><span id="t5c">मरीज़ मार्गदर्शन में सहायक</span></li>
-            </ul>
-          </div>
-          <div class="card-action-pill"><span id="reviewBtnText">समीक्षा लिखें</span> <span>→</span></div>
-        </a>
-
-        <!-- 6. Share Dil Ka Doctor -->
-        <button class="p-card pos-left-1" data-card="5" id="shareBtn" type="button" onclick="shareOnWhatsApp()">
-          <div class="card-art-ring">📲</div>
-          <div class="card-body-block">
-            <h3 class="card-heading" id="shareCardTitle">WhatsApp पर साझा करें</h3>
-            <p class="card-sub" id="shareCardSub">इस उपयोगी जानकारी को अपने परिजनों के साथ साझा करें</p>
-            <ul class="tick-list" id="b6Ticks">
-              <li><span class="tick-mark">✓</span><span id="t6a">परिवार व मित्रों को भेजें</span></li>
-              <li><span class="tick-mark">✓</span><span id="t6b">जागरूकता बढ़ाने में मदद</span></li>
-              <li><span class="tick-mark">✓</span><span id="t6c">एक टैप में WhatsApp शेयर</span></li>
-            </ul>
-          </div>
-          <div class="card-action-pill"><span id="shareCta">साझा करें</span> <span>→</span></div>
-        </button>
-
-        <div class="carousel-dais" aria-hidden="true"></div>
-      </div>
-
-      <!-- Carousel Arrows & Dots -->
-      <div class="carousel-controls">
-        <button type="button" class="nav-circle-btn" id="carouselPrev" aria-label="Previous card">‹</button>
-        <div class="carousel-dots" id="carouselDots" aria-label="Card indicators">
-          <button type="button" aria-label="Card 1" class="active"></button>
-          <button type="button" aria-label="Card 2"></button>
-          <button type="button" aria-label="Card 3"></button>
-          <button type="button" aria-label="Card 4"></button>
-          <button type="button" aria-label="Card 5"></button>
-          <button type="button" aria-label="Card 6"></button>
-        </div>
-        <button type="button" class="nav-circle-btn" id="carouselNext" aria-label="Next card">›</button>
-      </div>
-      <p class="carousel-sub-hint" id="carouselHint">स्वाइप करें या तीर पर टैप करें • सभी 6 संसाधन देखें</p>
-    </section>
-
-    <!-- Trust Strip Matching Reference -->
-    <section class="trust-strip" aria-label="Patient Assurance">
-      <div class="trust-item">
-        <span class="trust-icon">🛡️</span>
-        <span class="trust-label" id="tr1">विश्वसनीय<br>जानकारी</span>
-      </div>
-      <div class="trust-item">
-        <span class="trust-icon">🩺</span>
-        <span class="trust-label" id="tr2">रोगी-हितैषी<br>(Patient-Friendly)</span>
-      </div>
-      <div class="trust-item">
-        <span class="trust-icon">❤️</span>
-        <span class="trust-label" id="tr3">दिल की बेहतर<br>सेहत के लिए</span>
-      </div>
-    </section>
-
-    <!-- Lower Portion: Doctor Credentials, Affiliations, Hospital Address, WhatsApp Message & Location -->
-    <section class="lower-clinic-card" aria-label="Doctor Credentials, Hospital Address & Contact">
-      <div class="doc-profile-header">
-        <div class="doc-profile-name">Dr. Himanshu Parashar</div>
-        <div class="doc-profile-deg">MBBS, MD (Medicine), DrNB (Cardiology) • Senior Consultant &amp; Interventional Cardiologist</div>
-        <div class="doc-profile-affil">Affiliations: MCSI • MACC • IMA Karnal &nbsp;|&nbsp; HMC: HN-22695</div>
-      </div>
-
-      <div class="hospital-address-box" id="hospBox"><strong>Gajraj Hospital</strong><br>Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand hotel), Karnal 132001<br>सोमवार – शनिवार (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab</div>
-<div class="lower-action-grid">
-        <a class="lower-action-btn btn-call-clinic" href="tel:8901431430" id="callDrBtn" aria-label="Call Dr. Himanshu 890-143-1430">📞 Call Dr. Himanshu</a>
-        <a class="lower-action-btn btn-loc-map" id="mapLink" href="https://www.google.com/maps/place/Dr+Himanshu+Parashar+%7C+Cardiologist/@29.6945204,76.9933184,19z/data=!3m1!4b1!4m6!3m5!1s0x390e7bcde8e76f21:0x92b9b74e118852f8!8m2!3d29.6945192!4d76.9939621!16s%2Fg%2F11msm04ndh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" id="mapLabel">📍 Hospital Address</a>
-        <a class="lower-action-btn btn-amb-112" href="tel:112" id="ambLabel">🚑 Call 112 / 108</a>
-      </div>
-    </section>
-
-  </div>
-</main></div>
-</main>
-
-<div class="ios-guide-backdrop" id="iosGuide" aria-hidden="true">
-        <section class="ios-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="iosGuideTitle">
-          <button class="ios-guide-close" id="iosGuideClose" type="button" aria-label="Close">×</button>
-          <div class="ios-guide-kicker" id="iosGuideKicker">iPhone & iPad setup</div>
-          <h2 id="iosGuideTitle">Add Dil Ka Doctor to your Home Screen</h2>
-          <p class="ios-guide-intro" id="iosGuideIntro">Follow these simple steps in Safari. It takes less than a minute.</p>
-          <div class="ios-guide-progress" id="iosGuideProgress"><span class="active"></span><span></span><span></span><span></span></div>
-          <div class="ios-guide-visual" id="iosGuideVisual"></div>
-          <div class="ios-guide-stepcount" id="iosGuideStepcount">Step 1 of 4</div>
-          <h3 id="iosGuideStepTitle">Open in Safari</h3>
-          <p id="iosGuideStepText">Open this page in Safari on your iPhone or iPad.</p>
-          <div class="ios-guide-actions">
-            <button type="button" class="ios-guide-secondary" id="iosGuideBack" disabled>Back</button>
-            <button type="button" class="ios-guide-primary" id="iosGuideNext">Next</button>
-          </div>
-          <p class="ios-guide-note" id="iosGuideNote">If you are viewing this in another browser, open the page in Safari first.</p>
-        </section>
-      </div>
-
 <script>
   let currentLang = 'en';
 
@@ -1568,8 +1328,8 @@
       shareCta: "साझा करें",
       carouselHint: "स्वाइप करें या तीर पर टैप करें • सभी 6 संसाधन देखें",
       shareMessage: "दिल का डॉक्टर – Dr. Himanshu Parashar का Heart Health Awareness ऐप देखें:",
-      instTitle: "📲 फ़ोन की Home Screen पर ऐप जोड़ें",
-      instSub: "एक टैप में Dil Ka Doctor खोलें",
+      instTitle: "ऐप इंस्टॉल करें • Install App",
+      instSub: "फ़ोन की Home Screen पर जोड़ने के लिए यहाँ टैप करें",
       tr1: "विश्वसनीय<br>जानकारी",
       tr2: "रोगी-हितैषी<br>(Patient-Friendly)",
       tr3: "दिल की बेहतर<br>सेहत के लिए",
@@ -1625,8 +1385,8 @@
       shareCta: "Share Now",
       carouselHint: "Swipe or tap arrows • Explore all 6 resources",
       shareMessage: "Explore Dil Ka Doctor – the heart health awareness app by Dr. Himanshu Parashar:",
-      instTitle: "📲 Install App on Home Screen",
-      instSub: "Quick access to Dil Ka Doctor",
+      instTitle: "Install App",
+      instSub: "Add Dil Ka Doctor to your phone Home Screen",
       tr1: "विश्वसनीय<br>जानकारी",
       tr2: "रोगी-हितैषी<br>(Patient-Friendly)",
       tr3: "दिल की बेहतर<br>सेहत के लिए",
@@ -1665,8 +1425,10 @@
     renderCarousel3D();
   }
 
-  document.getElementById('carouselPrev').addEventListener('click', () => stepCarousel(-1));
-  document.getElementById('carouselNext').addEventListener('click', () => stepCarousel(1));
+  const prevBtn = document.getElementById('carouselPrev');
+  const nextBtn = document.getElementById('carouselNext');
+  if (prevBtn) prevBtn.addEventListener('click', () => stepCarousel(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => stepCarousel(1));
   dots.forEach((dot, i) => {
     dot.addEventListener('click', () => {
       activeIdx = i;
@@ -1675,27 +1437,29 @@
   });
 
   const viewport = document.getElementById('resourceCarousel');
-  viewport.addEventListener('pointerdown', (e) => {
-    pointerStartX = e.clientX;
-    didDrag = false;
-  });
-  viewport.addEventListener('pointermove', (e) => {
-    if (pointerStartX !== null && Math.abs(e.clientX - pointerStartX) > 12) {
-      didDrag = true;
-    }
-  });
-  viewport.addEventListener('pointerup', (e) => {
-    if (pointerStartX === null) return;
-    const dx = e.clientX - pointerStartX;
-    if (Math.abs(dx) > 38) {
-      stepCarousel(dx < 0 ? 1 : -1);
-    }
-    pointerStartX = null;
-  });
-  viewport.addEventListener('pointercancel', () => {
-    pointerStartX = null;
-    didDrag = false;
-  });
+  if (viewport) {
+    viewport.addEventListener('pointerdown', (e) => {
+      pointerStartX = e.clientX;
+      didDrag = false;
+    });
+    viewport.addEventListener('pointermove', (e) => {
+      if (pointerStartX !== null && Math.abs(e.clientX - pointerStartX) > 12) {
+        didDrag = true;
+      }
+    });
+    viewport.addEventListener('pointerup', (e) => {
+      if (pointerStartX === null) return;
+      const dx = e.clientX - pointerStartX;
+      if (Math.abs(dx) > 38) {
+        stepCarousel(dx < 0 ? 1 : -1);
+      }
+      pointerStartX = null;
+    });
+    viewport.addEventListener('pointercancel', () => {
+      pointerStartX = null;
+      didDrag = false;
+    });
+  }
 
   cards.forEach((card, i) => {
     card.addEventListener('click', (e) => {
@@ -1724,8 +1488,10 @@
   function setLang(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
-    document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
-    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    const btnHi = document.getElementById('btnHi');
+    const btnEn = document.getElementById('btnEn');
+    if (btnHi) btnHi.classList.toggle('active', lang === 'hi');
+    if (btnEn) btnEn.classList.toggle('active', lang === 'en');
 
     const c = copy[lang] || copy.en;
     const idsToHtml = ['heroProgram', 'tr1', 'tr2', 'tr3', 'hospBox'];
@@ -1741,7 +1507,7 @@
 
     saveHubState();
     updateResourceLinks(lang);
-    updateInstallCopy();
+    syncInstallStripText();
   }
 
   function updateResourceLinks(lang) {
@@ -1780,164 +1546,162 @@
   applySize();
   const incomingLang = new URLSearchParams(window.location.search).get('lang');
   setLang(incomingLang === 'hi' ? 'hi' : (incomingLang === 'en' ? 'en' : (savedHub.l === 'hi' ? 'hi' : 'en')));
-  document.getElementById('btnHi').setAttribute('aria-label', 'हिंदी');
-  document.getElementById('btnEn').setAttribute('aria-label', 'English');
+  if (document.getElementById('btnHi')) document.getElementById('btnHi').setAttribute('aria-label', 'हिंदी');
+  if (document.getElementById('btnEn')) document.getElementById('btnEn').setAttribute('aria-label', 'English');
 
-  /* PWA Install (Top Strip + Android Native Prompt + Android/iOS Fallback Guide) */
-  let deferredPrompt = null;
-  const installCard = document.getElementById('installCard');
-  const installBtn = document.getElementById('installBtn');
-  const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+  /* PWA Install Handler (Always Responsive: Native Prompt when ready, Clear Modal Guide otherwise) */
+  const topInstallBar = document.getElementById('installCard');
+  const topInstallBtn = document.getElementById('installBtn');
+  const installModalBackdrop = document.getElementById('installModalBackdrop');
+  const installModalClose = document.getElementById('installModalClose');
+  const installModalOk = document.getElementById('installModalOk');
+  const installModalTrigger = document.getElementById('installModalTrigger');
+
+  const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;
+  const isIOSDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-  function updateInstallCopy() {
-    if (!installCard || !installBtn) return;
-    if (isStandalone) {
-      installCard.classList.add('is-hidden');
-      return;
-    }
-    installCard.classList.remove('is-hidden');
-    if (isAppleMobile) {
-      document.getElementById('instTitle').textContent = currentLang === 'hi'
-        ? 'ऐप इंस्टॉल करें • Install App'
-        : 'Install App (iPhone / iPad)';
-      document.getElementById('instSub').textContent = currentLang === 'hi'
-        ? 'Safari में Share → “Add to Home Screen” चुनें'
-        : 'Tap Share → “Add to Home Screen” in Safari';
-      installBtn.textContent = currentLang === 'hi' ? 'Install App' : 'Install App';
-    } else {
-      document.getElementById('instTitle').textContent = currentLang === 'hi'
-        ? 'ऐप इंस्टॉल करें • Install App'
-        : 'Install App';
-      document.getElementById('instSub').textContent = currentLang === 'hi'
-        ? 'एक टैप में फ़ोन की Home Screen पर जोड़ें'
-        : 'Add Dil Ka Doctor to your Home Screen';
-      installBtn.textContent = 'Install App';
-    }
+  function getInstallEvt() {
+    return window.__dkdDeferredInstallPrompt || null;
   }
 
-  updateInstallCopy();
+  function clearInstallEvt() {
+    window.__dkdDeferredInstallPrompt = null;
+  }
+
+  function syncInstallStripText() {
+    if (!topInstallBar || !topInstallBtn) return;
+    if (isStandaloneApp) {
+      topInstallBar.classList.add('is-hidden');
+      return;
+    }
+    topInstallBar.classList.remove('is-hidden');
+    const hi = currentLang === 'hi';
+    const titleEl = document.getElementById('instTitle');
+    const subEl = document.getElementById('instSub');
+    if (titleEl) {
+      titleEl.textContent = hi ? 'ऐप इंस्टॉल करें • Install App' : 'Install App';
+    }
+    if (subEl) {
+      subEl.textContent = hi
+        ? 'फ़ोन की Home Screen पर जोड़ने के लिए यहाँ टैप करें'
+        : 'Add Dil Ka Doctor to your phone Home Screen';
+    }
+    topInstallBtn.textContent = 'Install App';
+  }
+
+  function openInstallModal() {
+    if (!installModalBackdrop) return;
+    const hi = currentLang === 'hi';
+    const hasPrompt = Boolean(getInstallEvt());
+    document.getElementById('installModalTag').textContent = hi ? '📲 ऐप इंस्टॉल गाइड' : '📲 Install App Guide';
+    document.getElementById('installModalTitle').textContent = hi
+      ? 'Dil Ka Doctor ऐप इंस्टॉल करें'
+      : 'Install Dil Ka Doctor App';
+    document.getElementById('installModalDesc').textContent = isIOSDevice
+      ? (hi
+          ? 'iPhone या iPad पर Safari में नीचे दिए गए चरण अपनाएँ:'
+          : 'On iPhone or iPad in Safari, follow these steps:')
+      : (hi
+          ? 'फ़ोन की Home Screen पर ऐप जोड़ने के लिए नीचे दिए गए चरण अपनाएँ:'
+          : 'Follow these steps to add Dil Ka Doctor to your Home Screen:');
+
+    const stepsEl = document.getElementById('installModalSteps');
+    if (stepsEl) {
+      if (isIOSDevice) {
+        stepsEl.innerHTML = hi
+          ? '<li>Safari में नीचे या ऊपर <strong>Share (↑)</strong> बटन दबाएँ।</li><li>मेन्यू में <strong>“Add to Home Screen”</strong> चुनें।</li><li>ऊपर दाईं ओर <strong>“Add”</strong> दबाकर ऐप जोड़ें।</li>'
+          : '<li>Tap the <strong>Share (↑)</strong> icon in Safari.</li><li>Scroll and tap <strong>“Add to Home Screen”</strong>.</li><li>Tap <strong>“Add”</strong> in the top-right corner.</li>';
+      } else {
+        stepsEl.innerHTML = hi
+          ? '<li>Chrome के ऊपर दाईं ओर <strong>तीन बिंदुओं (⋮)</strong> पर टैप करें।</li><li><strong>“Install app”</strong> या <strong>“Add to Home screen”</strong> चुनें।</li><li><strong>“Install”</strong> दबाकर पुष्टि करें — आइकन Home Screen पर आ जाएगा।</li>'
+          : '<li>Tap the <strong>three dots (⋮)</strong> in the top-right corner of Chrome.</li><li>Tap <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong>.</li><li>Tap <strong>“Install”</strong> to add the app icon to your Home Screen.</li>';
+      }
+    }
+
+    if (installModalTrigger) {
+      installModalTrigger.style.display = hasPrompt ? 'inline-block' : 'none';
+      installModalTrigger.textContent = hi ? 'अभी इंस्टॉल करें' : 'Install Now';
+    }
+    if (installModalOk) {
+      installModalOk.textContent = hi ? 'ठीक है' : 'OK';
+    }
+
+    installModalBackdrop.classList.add('is-open');
+    installModalBackdrop.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeInstallModal() {
+    if (!installModalBackdrop) return;
+    installModalBackdrop.classList.remove('is-open');
+    installModalBackdrop.setAttribute('aria-hidden', 'true');
+  }
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
-    deferredPrompt = e;
-    updateInstallCopy();
+    window.__dkdDeferredInstallPrompt = e;
+    syncInstallStripText();
+  });
+
+  window.addEventListener('dkd:installpromptready', () => {
+    syncInstallStripText();
   });
 
   window.addEventListener('appinstalled', () => {
-    deferredPrompt = null;
-    if (installCard) installCard.classList.add('is-hidden');
+    clearInstallEvt();
+    closeInstallModal();
+    if (topInstallBar) topInstallBar.classList.add('is-hidden');
   });
 
-  let iosGuideStep = 0;
-  let guidePlatform = isAppleMobile ? 'ios' : 'android';
-
-  const installGuideSteps = {
-    ios: {
-      en: [
-        {title:'Open in Safari',text:'Open this Dil Ka Doctor page in Safari on your iPhone or iPad.',visual:'safari'},
-        {title:'Tap the Share button',text:'Tap the Share icon (a square with an upward arrow) in Safari.',visual:'share'},
-        {title:'Choose “Add to Home Screen”',text:'Scroll down if needed and tap “Add to Home Screen”.',visual:'menu'},
-        {title:'Tap Add',text:'Confirm the name and tap “Add” in the top-right corner.',visual:'add'}
-      ],
-      hi: [
-        {title:'Safari में खोलें',text:'अपने iPhone या iPad में यह पेज Safari ब्राउज़र में खोलें।',visual:'safari'},
-        {title:'Share बटन दबाएँ',text:'Share के निशान (चौकोर बॉक्स और ऊपर तीर) पर टैप करें।',visual:'share'},
-        {title:'“Add to Home Screen” चुनें',text:'मेन्यू में नीचे स्क्रॉल करें और “Add to Home Screen” पर टैप करें।',visual:'menu'},
-        {title:'“Add” दबाएँ',text:'ऊपर दाईं ओर “Add” दबाएँ। आइकन Home Screen पर आ जाएगा।',visual:'add'}
-      ]
-    },
-    android: {
-      en: [
-        {title:'Open Browser Menu (⋮)',text:'Tap the three dots (⋮) in the top-right corner of Chrome on your Android phone.',visual:'menu'},
-        {title:'Tap “Install app” or “Add to Home screen”',text:'Select “Install app” (or “Add to Home screen”) from the menu.',visual:'menu'},
-        {title:'Confirm Install',text:'Tap “Install” or “Add” on the confirmation popup.',visual:'add'},
-        {title:'Open from Home Screen',text:'The Dil Ka Doctor icon will appear on your phone Home Screen for one-tap access.',visual:'add'}
-      ],
-      hi: [
-        {title:'ब्राउज़र मेन्यू (⋮) खोलें',text:'अपने Android फ़ोन में Chrome के ऊपर दाईं ओर तीन बिंदुओं (⋮) पर टैप करें।',visual:'menu'},
-        {title:'“Install app” या “Add to Home screen” चुनें',text:'मेन्यू में “Install app” या “Add to Home screen” विकल्प पर टैप करें।',visual:'menu'},
-        {title:'“Install” दबाएँ',text:'पॉपअप पर “Install” या “Add” दबाकर पुष्टि करें।',visual:'add'},
-        {title:'Home Screen से खोलें',text:'अब आपके फ़ोन की Home Screen पर Dil Ka Doctor ऐप आइकन जुड़ जाएगा।',visual:'add'}
-      ]
-    }
-  };
-
-  function iosVisual(type) {
-    if (type === 'menu') {
-      const label = guidePlatform === 'android' ? '📲 Install app / Add to Home screen' : '＋ Add to Home Screen';
-      return '<div class="ios-mock-menu"><div>Share…</div><div class="chosen">' + label + '　<span class="ios-guide-pointer">←</span></div><div>Find in page</div></div>';
-    }
-    if (type === 'add') return '<div class="ios-mock-phone"><div class="ios-mock-notch"></div><div class="ios-mock-top">Install App</div><div class="ios-mock-page"><span class="ios-mock-heart">♥</span>Dil Ka Doctor</div><div style="font-size:10px;margin-top:4px;color:#53686e">Dil Ka Doctor</div><div style="margin-top:6px;background:#00646B;color:white;border-radius:8px;padding:4px 10px;font-size:10px;font-weight:800">Install　<span class="ios-guide-pointer">←</span></div></div>';
-    return '<div class="ios-mock-phone"><div class="ios-mock-notch"></div><div class="ios-mock-top">◉　Safari</div><div class="ios-mock-page"><span class="ios-mock-heart">♥</span>Dil Ka Doctor</div><div class="ios-mock-toolbar"><span>‹</span><span>›</span><span class="ios-mock-share">□</span><span>▢</span></div>'+(type==='share'?'<div class="ios-guide-pointer" style="position:absolute;bottom:2px;right:24px">↑</div>':'')+'</div>';
-  }
-
-  function renderIOSGuide() {
-    const lang = currentLang === 'hi' ? 'hi' : 'en';
-    const steps = installGuideSteps[guidePlatform][lang];
-    const step = steps[iosGuideStep];
-    document.getElementById('iosGuideKicker').textContent = guidePlatform === 'android'
-      ? (lang === 'hi' ? 'Android ऐप इंस्टॉल गाइड' : 'Android App Setup')
-      : (lang === 'hi' ? 'iPhone और iPad सेटअप' : 'iPhone & iPad Setup');
-    document.getElementById('iosGuideTitle').textContent = lang === 'hi'
-      ? 'Dil Ka Doctor को Home Screen पर जोड़ें'
-      : 'Install Dil Ka Doctor on Home Screen';
-    document.getElementById('iosGuideIntro').textContent = lang === 'hi'
-      ? 'नीचे दिए गए आसान चरण अपनाएँ।'
-      : 'Follow these quick steps to install the app.';
-    document.getElementById('iosGuideVisual').innerHTML = iosVisual(step.visual);
-    document.getElementById('iosGuideStepcount').textContent = lang === 'hi' ? `चरण ${iosGuideStep+1} / 4` : `Step ${iosGuideStep+1} of 4`;
-    document.getElementById('iosGuideStepTitle').textContent = step.title;
-    document.getElementById('iosGuideStepText').textContent = step.text;
-    document.getElementById('iosGuideBack').textContent = lang === 'hi' ? 'पीछे' : 'Back';
-    document.getElementById('iosGuideBack').disabled = iosGuideStep === 0;
-    document.getElementById('iosGuideNext').textContent = iosGuideStep === 3 ? (lang === 'hi' ? 'समझ गया' : 'Done') : (lang === 'hi' ? 'आगे' : 'Next');
-    document.getElementById('iosGuideNote').textContent = guidePlatform === 'android'
-      ? (lang === 'hi' ? 'Chrome या Samsung Internet ब्राउज़र में यह सुविधा उपलब्ध है।' : 'Available in Chrome and Samsung Internet on Android.')
-      : (lang === 'hi' ? 'यह सुविधा Safari में उपलब्ध है।' : 'Add to Home Screen is available in Safari.');
-    document.querySelectorAll('#iosGuideProgress span').forEach((el, i) => el.classList.toggle('active', i <= iosGuideStep));
-  }
-
-  function openIOSGuide(platform) {
-    guidePlatform = platform || (isAppleMobile ? 'ios' : 'android');
-    iosGuideStep = 0;
-    renderIOSGuide();
-    const modal = document.getElementById('iosGuide');
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-  }
-
-  function closeIOSGuide() {
-    const modal = document.getElementById('iosGuide');
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-  }
-
-  if (document.getElementById('iosGuideClose')) {
-    document.getElementById('iosGuideClose').addEventListener('click', closeIOSGuide);
-    document.getElementById('iosGuideBack').addEventListener('click', () => { if (iosGuideStep > 0) { iosGuideStep--; renderIOSGuide(); } });
-    document.getElementById('iosGuideNext').addEventListener('click', () => { if (iosGuideStep < 3) { iosGuideStep++; renderIOSGuide(); } else closeIOSGuide(); });
-    document.getElementById('iosGuide').addEventListener('click', (e) => { if (e.target.id === 'iosGuide') closeIOSGuide(); });
-  }
-
-  installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const choice = await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      if (choice && choice.outcome === 'accepted') {
-        installCard.classList.add('is-hidden');
+  if (topInstallBtn) {
+    topInstallBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const evt = getInstallEvt();
+      if (evt && typeof evt.prompt === 'function') {
+        clearInstallEvt();
+        try {
+          await evt.prompt();
+          const result = await evt.userChoice;
+          if (result && result.outcome === 'accepted' && topInstallBar) {
+            topInstallBar.classList.add('is-hidden');
+          }
+          return;
+        } catch (err) {
+          // Fall through to modal guide if prompt isn't available
+        }
       }
-      return;
-    }
-    if (isAppleMobile && !isStandalone) {
-      openIOSGuide('ios');
-      return;
-    }
-    openIOSGuide('android');
-  });
+      openInstallModal();
+    });
+  }
+
+  if (installModalTrigger) {
+    installModalTrigger.addEventListener('click', async () => {
+      const evt = getInstallEvt();
+      clearInstallEvt();
+      closeInstallModal();
+      if (evt && typeof evt.prompt === 'function') {
+        try {
+          await evt.prompt();
+          const result = await evt.userChoice;
+          if (result && result.outcome === 'accepted' && topInstallBar) {
+            topInstallBar.classList.add('is-hidden');
+          }
+        } catch (err) {}
+      }
+    });
+  }
+
+  if (installModalClose) installModalClose.addEventListener('click', closeInstallModal);
+  if (installModalOk) installModalOk.addEventListener('click', closeInstallModal);
+  if (installModalBackdrop) {
+    installModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === installModalBackdrop) closeInstallModal();
+    });
+  }
+
+  syncInstallStripText();
 
   /* Automatic PWA Update Banner + Periodic 24h Check */
   let activeReg = null;
@@ -1947,19 +1711,21 @@
 
   function revealUpdateBar(worker) {
     waitingSw = worker || (activeReg && activeReg.waiting);
-    if (waitingSw) {
+    if (waitingSw && updateBanner) {
       updateBanner.classList.add('show');
     }
   }
 
-  updateNowBtn.addEventListener('click', () => {
-    const worker = waitingSw || (activeReg && activeReg.waiting);
-    if (worker) {
-      worker.postMessage({ type: 'SKIP_WAITING' });
-    } else {
-      window.location.reload();
-    }
-  });
+  if (updateNowBtn) {
+    updateNowBtn.addEventListener('click', () => {
+      const worker = waitingSw || (activeReg && activeReg.waiting);
+      if (worker) {
+        worker.postMessage({ type: 'SKIP_WAITING' });
+      } else {
+        window.location.reload();
+      }
+    });
+  }
 
   async function pollServiceWorkerUpdate() {
     if (activeReg && typeof activeReg.update === 'function') {
