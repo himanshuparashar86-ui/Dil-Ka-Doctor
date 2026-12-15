@@ -1162,6 +1162,122 @@
     transform: scale(0.97);
   }
 
+
+.install-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(7, 24, 34, 0.76);
+  backdrop-filter: blur(5px);
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.install-modal-backdrop.is-open {
+  display: flex;
+}
+.install-modal-box {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #F7F1E7;
+  color: #142C3D;
+  border: 2px solid #75C9B5;
+  border-radius: 22px;
+  padding: 20px 18px 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  text-align: left;
+}
+.install-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.install-modal-tag {
+  background: #DDF3EC;
+  color: #00646B;
+  border: 1px solid #75C9B5;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.install-modal-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #9EC7BC;
+  background: #FFFFFF;
+  color: #142C3D;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.install-modal-title {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #142C3D;
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.install-modal-desc {
+  font-size: 0.9rem;
+  color: #384F5E;
+  line-height: 1.48;
+  margin-bottom: 12px;
+}
+.install-steps-box {
+  background: #FFFFFF;
+  border: 1.5px solid #C6E2D9;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.install-steps-box ol {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.88rem;
+  color: #142C3D;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.install-modal-actions {
+  display: flex;
+  gap: 10px;
+}
+.install-modal-btn-primary {
+  flex: 1;
+  background: #00646B;
+  color: #FFFFFF;
+  border: 1.5px solid #75C9B5;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.install-modal-btn-done {
+  background: #E2ECE9;
+  color: #142C3D;
+  border: 1px solid #B5CFC8;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
 </style>
 </head>
 <body>
@@ -1883,5 +1999,29 @@
     setInterval(pollServiceWorkerUpdate, 24 * 60 * 60 * 1000);
   }
 </script>
+
+<!-- Reliable Install Guide Modal (Works even if beforeinstallprompt is delayed or not fired) -->
+<div class="install-modal-backdrop" id="installModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+  <div class="install-modal-box">
+    <div class="install-modal-top">
+      <span class="install-modal-tag" id="installModalTag">📲 Dil Ka Doctor PWA</span>
+      <button class="install-modal-x" id="installModalClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <h2 class="install-modal-title" id="installModalTitle">Install Dil Ka Doctor</h2>
+    <p class="install-modal-desc" id="installModalDesc">Add the app to your Home Screen for fast access and offline reading.</p>
+    <div class="install-steps-box">
+      <ol id="installModalSteps">
+        <li>Tap the <strong>three dots (⋮)</strong> in the top-right corner of Chrome.</li>
+        <li>Select <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong>.</li>
+        <li>Tap <strong>“Install”</strong> to add the Dil Ka Doctor icon to your Home Screen.</li>
+      </ol>
+    </div>
+    <div class="install-modal-actions">
+      <button class="install-modal-btn-primary" id="installModalTrigger" type="button">Try Native Install</button>
+      <button class="install-modal-btn-done" id="installModalOk" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

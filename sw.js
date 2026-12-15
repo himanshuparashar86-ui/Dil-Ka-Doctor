@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v28-no-duplicate-hindi-name';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v29-reliable-install-btn';
 const APP_SHELL = [
   './', './index.html', './book.html', './check.html', './care.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
