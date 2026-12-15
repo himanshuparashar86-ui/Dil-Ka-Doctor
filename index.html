@@ -3,39 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>दिल का डॉक्टर • Dil Ka Doctor — Dr. Himanshu Parashar | Dr. Himanshu Parashar</title>
-<meta name="description" content="Bilingual Hindi and English patient education and cardiac checkup portal for Dr. Himanshu Parashar at Dr. Himanshu Parashar.">
+<title>दिल का डॉक्टर • Dil Ka Doctor — Dr. Himanshu Parashar</title>
+<meta name="description" content="Bilingual Hindi and English heart-health education, cardiac checkup and post-angioplasty care guides by Dr. Himanshu Parashar.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="दिल का डॉक्टर • Dil Ka Doctor — Dr. Himanshu Parashar">
-<meta property="og:description" content="Patient awareness booklet, 2-minute heart health check, and post-angioplasty discharge care guide.">
+<meta property="og:title" content="दिल का डॉक्टर • Dil Ka Doctor">
+<meta property="og:description" content="Heart health awareness program, interactive heart checkup, and post-angioplasty care by Dr. Himanshu Parashar.">
 <meta name="theme-color" content="#00646B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="theme-color" content="#06283B">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --teal: #00646B;
-    --teal-dark: #004A50;
-    --mint: #75C9B5;
-    --bone: #F5F2E9;
-    --ivory: #FAF8F3;
+    --teal-dark: #00464B;
+    --teal-deep: #042F36;
     --navy: #142C3D;
-    --navy-deep: #0E1F2B;
+    --navy-dark: #0A1824;
+    --mint: #75C9B5;
+    --mint-soft: #E5F5F0;
+    --cream: #F5F2E9;
+    --cream-card: #FCFBF7;
     --maroon: #9E1B32;
+    --maroon-dark: #781124;
     --maroon-soft: #F9ECEF;
     --text-main: #142C3D;
-    --text-muted: #395061;
+    --text-muted: #3A5264;
     --border: #D8D3C5;
-    --font-scale: 1.15;
+    --font-scale: 1;
   }
 
   * {
@@ -46,7 +45,7 @@
 
   body {
     font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
-    background: linear-gradient(160deg, #142C3D 0%, #0E1F2B 60%, #004A50 100%);
+    background: radial-gradient(circle at 50% 0%, #0D6E75 0%, var(--teal-deep) 52%, var(--navy-dark) 100%);
     color: var(--text-main);
     min-height: 100vh;
     display: flex;
@@ -54,12 +53,12 @@
     overflow-x: hidden;
   }
 
-  /* Top Bar */
+  /* Compact Single/Two-Row Header */
   .topbar {
-    background: rgba(20, 44, 61, 0.96);
-    backdrop-filter: blur(12px);
-    color: var(--bone);
-    padding: 12px 16px;
+    background: rgba(10, 24, 36, 0.92);
+    backdrop-filter: blur(14px);
+    color: var(--cream);
+    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -67,40 +66,37 @@
     border-bottom: 1px solid rgba(117, 201, 181, 0.35);
     position: sticky;
     top: 0;
-    z-index: 50;
+    z-index: 60;
   }
 
   .brand-mini {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 0.94rem;
-    min-width: 0;
-  }
-
-  .brand-mini span {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    gap: 9px;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    font-weight: 800;
+    font-size: calc(1.02rem * var(--font-scale));
+    color: #FFFFFF;
     white-space: nowrap;
   }
 
   .brand-pulse {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: rgba(0, 100, 107, 0.45);
-    border: 1px solid var(--mint);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(0, 100, 107, 0.5);
+    border: 1.5px solid var(--mint);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(117, 201, 181, 0.25);
   }
 
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
   }
 
@@ -116,328 +112,529 @@
     background: transparent;
     color: var(--mint);
     border: none;
-    padding: 5px 10px;
-    border-radius: 7px;
-    font-size: 0.82rem;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: calc(0.8rem * var(--font-scale));
     font-weight: 700;
     cursor: pointer;
     font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
   }
 
   .lang-btn.active {
     background: var(--teal);
-    color: var(--bone);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   }
-
-  .share-btn {
-    width: 36px;
-    height: 36px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9px;
-    border: 1px solid rgba(117, 201, 181, 0.55);
-    background: #087f68;
-    color: #fff;
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-  }
-  .share-btn:active { transform: scale(0.96); }
-  .share-btn svg { width: 20px; height: 20px; }
 
   .size-btn {
     background: rgba(255, 255, 255, 0.08);
-    color: var(--mint);
+    color: var(--cream);
     border: 1px solid rgba(117, 201, 181, 0.45);
-    padding: 6px 11px;
+    padding: 5px 10px;
     border-radius: 9px;
-    font-size: 0.84rem;
-    font-weight: 700;
+    font-size: calc(0.84rem * var(--font-scale));
+    font-weight: 800;
     cursor: pointer;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
   }
 
   .size-btn:hover {
     background: var(--teal);
-    color: var(--bone);
+    color: #FFFFFF;
   }
 
-  /* Main Container */
+  /* Update Banner (Non-intrusive) */
+  .update-banner {
+    display: none;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--teal-dark) 100%);
+    color: var(--cream);
+    border-bottom: 1.5px solid var(--mint);
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: calc(0.88rem * var(--font-scale));
+    z-index: 55;
+  }
+
+  .update-banner.show {
+    display: flex;
+  }
+
+  .update-now-btn {
+    background: var(--mint);
+    color: var(--navy);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-weight: 800;
+    font-size: calc(0.86rem * var(--font-scale));
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* Main Stage */
   .stage {
     flex: 1;
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 18px 14px 40px;
+    padding: 14px 12px 36px;
   }
 
   .app-shell {
-    background: var(--bone);
     width: 100%;
     max-width: 780px;
-    border-radius: 24px;
-    box-shadow: 0 24px 60px rgba(14, 31, 43, 0.45), 0 0 0 1px rgba(117, 201, 181, 0.35);
-    overflow: hidden;
-  }
-
-  /* Hero Header */
-  .hero {
-    background: linear-gradient(155deg, var(--navy) 0%, var(--teal) 100%);
-    color: var(--bone);
-    padding: 28px 20px 24px;
-    text-align: center;
-    border-bottom: 3px solid var(--mint);
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(117, 201, 181, 0.16);
-    border: 1px solid var(--mint);
-    color: var(--mint);
-    padding: 5px 14px;
-    border-radius: 999px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-
-  .doc-name {
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-    font-size: calc(1.5rem * var(--font-scale));
-    font-weight: 800;
-    color: var(--bone);
-    line-height: 1.3;
-  }
-
-  .hero-sub {
-    max-width: 580px;
-    margin: 8px auto 0;
-    font-size: calc(0.96rem * var(--font-scale));
-    color: var(--ivory);
-    line-height: 1.58;
-  }
-
-  /* Body */
-  .content-wrap {
-    padding: 20px 18px 26px;
     display: flex;
     flex-direction: column;
     gap: 16px;
   }
 
+  /* Hero Showcase with Dil Kumar 3D Mascot */
+  .hero {
+    background: linear-gradient(155deg, rgba(20, 44, 61, 0.92) 0%, rgba(0, 100, 107, 0.92) 100%);
+    border: 1.5px solid rgba(117, 201, 181, 0.45);
+    border-radius: 22px;
+    padding: 16px 16px 18px;
+    color: var(--cream);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mascot-wrap {
+    width: 108px;
+    height: 118px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 60%, rgba(117, 201, 181, 0.25), transparent 72%);
+    border-radius: 18px;
+  }
+
+  .mascot-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.42));
+  }
+
+  .hero-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(117, 201, 181, 0.16);
+    border: 1px solid rgba(117, 201, 181, 0.5);
+    color: var(--mint);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: calc(0.76rem * var(--font-scale));
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .hero-program {
+    font-size: calc(1.16rem * var(--font-scale));
+    font-weight: 800;
+    line-height: 1.28;
+    color: #FFFFFF;
+  }
+
+  .hero-doctor-pill {
+    display: inline-block;
+    margin-top: 7px;
+    background: var(--cream);
+    color: var(--maroon);
+    border: 1.5px solid var(--mint);
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    font-size: calc(0.9rem * var(--font-scale));
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Install Card (Android & iOS) */
   .install-card {
     display: none;
-    background: rgba(117, 201, 181, 0.2);
-    border: 1.5px solid var(--teal);
+    background: var(--cream);
+    border: 1.5px solid var(--mint);
     border-radius: 16px;
-    padding: 14px 16px;
+    padding: 12px 14px;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
   }
 
   .install-btn {
     background: var(--teal);
-    color: var(--bone);
+    color: #FFFFFF;
     border: 1.5px solid var(--mint);
-    padding: 10px 18px;
+    padding: 8px 15px;
     border-radius: 10px;
     font-weight: 800;
-    font-size: 0.94rem;
+    font-size: calc(0.86rem * var(--font-scale));
     cursor: pointer;
     font-family: inherit;
   }
 
-  .install-btn:hover {
-    background: var(--navy);
+  /* 3D Portrait Carousel Section */
+  .carousel-section {
+    background: linear-gradient(180deg, rgba(117, 201, 181, 0.14) 0%, rgba(20, 44, 61, 0.72) 100%);
+    border: 1.5px solid rgba(117, 201, 181, 0.38);
+    border-radius: 24px;
+    padding: 16px 10px 18px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
+    position: relative;
+  }
+
+  .sec-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 10px;
+    gap: 8px;
   }
 
   .section-label {
-    font-size: 0.84rem;
+    font-size: calc(0.84rem * var(--font-scale));
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--teal);
-    padding-left: 4px;
+    color: var(--mint);
+    letter-spacing: 0.4px;
   }
 
-  .link-stack {
+  .card-counter {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: calc(0.8rem * var(--font-scale));
+    font-weight: 800;
+    color: var(--cream);
+    background: rgba(20, 44, 61, 0.8);
+    border: 1px solid rgba(117, 201, 181, 0.45);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .carousel-viewport {
+    position: relative;
+    height: 392px;
+    width: 100%;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .carousel-dais {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88%;
+    max-width: 440px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(117, 201, 181, 0.42) 0%, rgba(0, 100, 107, 0.14) 60%, transparent 75%);
+    box-shadow: 0 0 24px rgba(117, 201, 181, 0.25);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Portrait Card: Height > Width, Rectangular Elongated, Rounded Corners */
+  .portrait-card {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 236px;
+    height: 356px;
+    margin-left: -118px;
+    border-radius: 22px;
+    padding: 16px 14px 14px;
+    text-decoration: none;
+    color: var(--navy);
+    background: var(--cream);
+    border: 2px solid var(--mint);
+    box-shadow: 0 20px 38px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.45s ease,
+                box-shadow 0.45s ease,
+                border-color 0.35s ease;
+    z-index: 2;
+  }
+
+  /* Subtle supporting card surface variations inside unified brand */
+  .portrait-card[data-card="0"] { background: #F5F2E9; border-color: #75C9B5; }
+  .portrait-card[data-card="1"] { background: #EEF7F4; border-color: #00646B; }
+  .portrait-card[data-card="2"] { background: #F7F3EA; border-color: #142C3D; }
+  .portrait-card[data-card="3"] { background: #EBF5F5; border-color: #00646B; }
+  .portrait-card[data-card="4"] { background: #FAF3F4; border-color: #9E1B32; }
+  .portrait-card[data-card="5"] { background: #EEF8F5; border-color: #00646B; }
+
+  /* 3D States */
+  .portrait-card.is-active {
+    transform: translate3d(0, 0, 56px) rotateY(0deg) scale(1);
+    opacity: 1;
+    z-index: 30;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(117, 201, 181, 0.55);
+  }
+
+  .portrait-card.is-prev {
+    transform: translate3d(-112px, 10px, -45px) rotateY(22deg) scale(0.84);
+    opacity: 0.86;
+    z-index: 15;
+    filter: brightness(0.92);
+  }
+
+  .portrait-card.is-next {
+    transform: translate3d(112px, 10px, -45px) rotateY(-22deg) scale(0.84);
+    opacity: 0.86;
+    z-index: 15;
+    filter: brightness(0.92);
+  }
+
+  .portrait-card.is-far-prev {
+    transform: translate3d(-176px, 20px, -120px) rotateY(34deg) scale(0.7);
+    opacity: 0.45;
+    z-index: 5;
+    filter: brightness(0.82);
+  }
+
+  .portrait-card.is-far-next {
+    transform: translate3d(176px, 20px, -120px) rotateY(-34deg) scale(0.7);
+    opacity: 0.45;
+    z-index: 5;
+    filter: brightness(0.82);
+  }
+
+  .portrait-card.is-hidden {
+    transform: translate3d(0, 26px, -190px) rotateY(0deg) scale(0.58);
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .card-icon-badge {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, var(--teal) 0%, var(--navy) 100%);
+    border: 2px solid var(--mint);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+    box-shadow: 0 10px 20px rgba(20, 44, 61, 0.25);
+    flex-shrink: 0;
+  }
+
+  .portrait-card[data-card="4"] .card-icon-badge {
+    background: linear-gradient(145deg, var(--maroon) 0%, var(--navy) 100%);
+  }
+
+  .card-copy-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .card-title {
+    font-size: calc(1.06rem * var(--font-scale));
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+
+  .card-desc {
+    font-size: calc(0.82rem * var(--font-scale));
+    color: var(--text-muted);
+    line-height: 1.42;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-cta-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    color: #FFFFFF;
+    border: 1.5px solid var(--mint);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: calc(0.86rem * var(--font-scale));
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 6px 14px rgba(20, 44, 61, 0.22);
+    flex-shrink: 0;
+  }
+
+  .portrait-card[data-card="4"] .card-cta-btn {
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+  }
+
+  /* Carousel Controls */
+  .carousel-controls {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    position: relative;
+    z-index: 35;
+  }
+
+  .carousel-nav {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(20, 44, 61, 0.88);
+    color: var(--mint);
+    border: 1.5px solid var(--mint);
+    font-size: 1.35rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .carousel-nav:hover {
+    background: var(--mint);
+    color: var(--navy);
+  }
+
+  .carousel-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .carousel-dots button {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(245, 242, 233, 0.35);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .carousel-dots button.active {
+    width: 22px;
+    border-radius: 999px;
+    background: var(--mint);
+  }
+
+  .carousel-hint {
+    text-align: center;
+    color: var(--cream);
+    font-size: calc(0.82rem * var(--font-scale));
+    margin-top: 8px;
+    opacity: 0.92;
+  }
+
+  /* Clinic & Contact Strip */
+  .contact-panel {
+    background: var(--cream);
+    border: 1.5px solid var(--mint);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  .portal-btn {
-    background: var(--ivory);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 15px 16px;
-    text-decoration: none;
-    color: var(--text-main);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
-    box-shadow: 0 6px 18px rgba(20, 44, 61, 0.05);
-  }
-
-  .portal-btn:hover {
-    transform: translateY(-2px);
-    border-color: var(--teal);
-    background: #F0ECE0;
-    box-shadow: 0 10px 24px rgba(20, 44, 61, 0.1);
-  }
-
-  .portal-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex: 1;
-    min-width: 0;
-  }
-
-  .portal-text {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .portal-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: rgba(117, 201, 181, 0.24);
-    border: 1.5px solid var(--mint);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.45rem;
-    flex-shrink: 0;
-  }
-
-  .portal-title {
-    font-size: calc(1.04rem * var(--font-scale));
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1.35;
-  }
-
-  .portal-domain {
-    display: inline-block;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: var(--teal);
-    background: rgba(117, 201, 181, 0.22);
-    border: 1px solid var(--mint);
-    padding: 2px 8px;
-    border-radius: 6px;
-    margin-top: 4px;
-  }
-
-  .portal-sub {
-    font-size: calc(0.9rem * var(--font-scale));
-    color: var(--text-muted);
-    margin-top: 4px;
-    line-height: 1.48;
-  }
-
-  .portal-arrow {
-    background: var(--teal);
-    color: var(--bone);
-    border: 1px solid var(--mint);
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 1rem;
-    flex-shrink: 0;
-  }
-
-  /* Doctor & Hospital Card */
   .doc-card {
     background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
-    color: var(--bone);
-    border-radius: 18px;
-    padding: 18px;
-    border: 1.5px solid var(--mint);
-    box-shadow: 0 10px 24px rgba(20, 44, 61, 0.16);
-    line-height: 1.58;
+    color: var(--cream);
+    border-radius: 15px;
+    padding: 14px 16px;
+    border: 1px solid rgba(117, 201, 181, 0.45);
+    line-height: 1.55;
   }
 
   .doc-card-name {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 800;
-    font-size: 1.2rem;
+    font-size: calc(1.12rem * var(--font-scale));
     color: var(--mint);
   }
 
   .doc-card-qual {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.9rem;
-    color: var(--bone);
+    font-size: calc(0.84rem * var(--font-scale));
+    color: #FFFFFF;
     margin-top: 2px;
   }
 
   .doc-card-affil {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.86rem;
+    font-size: calc(0.8rem * var(--font-scale));
     font-weight: 700;
     color: var(--mint);
     margin-top: 3px;
   }
 
   .doc-card-addr {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(117, 201, 181, 0.35);
-    font-size: 0.94rem;
-    color: var(--bone);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(117, 201, 181, 0.3);
+    font-size: calc(0.86rem * var(--font-scale));
   }
 
-  /* Quick Action Grid */
   .quick-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 9px;
   }
 
   .action-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 13px 14px;
-    border-radius: 14px;
+    gap: 6px;
+    padding: 11px 12px;
+    border-radius: 12px;
     text-decoration: none;
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: calc(0.86rem * var(--font-scale));
     text-align: center;
-    transition: transform 0.18s;
-  }
-
-  .action-btn:hover {
-    transform: translateY(-1px);
   }
 
   .btn-call {
     background: var(--teal);
-    color: var(--bone);
+    color: #FFFFFF;
     border: 1.5px solid var(--mint);
   }
 
   .btn-map {
-    background: var(--ivory);
+    background: var(--cream-card);
     color: var(--navy);
     border: 1.5px solid var(--border);
   }
@@ -450,9 +647,8 @@
 
   .footer-note {
     text-align: center;
-    font-size: 0.84rem;
+    font-size: calc(0.78rem * var(--font-scale));
     color: var(--text-muted);
-    padding-top: 4px;
   }
 
   :focus-visible {
@@ -460,419 +656,29 @@
     outline-offset: 2px;
   }
 
+  @media (min-width: 600px) {
+    .mascot-wrap { width: 126px; height: 136px; }
+    .carousel-viewport { height: 416px; }
+    .portrait-card { width: 256px; height: 376px; margin-left: -128px; }
+    .portrait-card.is-prev { transform: translate3d(-148px, 10px, -45px) rotateY(22deg) scale(0.86); }
+    .portrait-card.is-next { transform: translate3d(148px, 10px, -45px) rotateY(-22deg) scale(0.86); }
+    .portrait-card.is-far-prev { transform: translate3d(-235px, 20px, -120px) rotateY(32deg) scale(0.72); }
+    .portrait-card.is-far-next { transform: translate3d(235px, 20px, -120px) rotateY(-32deg) scale(0.72); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
 
 
-  .review-card{margin:18px 0;padding:18px;border:1px solid #d7e9e5;border-radius:18px;background:linear-gradient(135deg,#f1faf7,#ffffff);box-shadow:0 8px 22px rgba(0,70,65,.06)}
-  .review-card-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-  .review-card-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#fff3d7;font-size:25px;flex-shrink:0}
-  .review-card h3{margin:0;color:var(--navy);font-size:1.08rem}
-  .review-card p{margin:7px 0 14px;color:var(--text-muted);font-size:.91rem;line-height:1.5}
-  .review-card a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:12px;background:#087f73;color:#fff;text-decoration:none;font-weight:750}
-  .review-card a:active{transform:scale(.98)}
-  .review-card .review-note{margin:10px 0 0;font-size:.76rem;color:var(--text-muted);text-align:center}
-
-
-  #b1Title{color:#8f2635 !important;}
-
-  /* Primary resource cards: distinct, full-card visual identities */
-  .portal-btn.book-card {
-    position: relative;
-    overflow: hidden;
-    min-height: 178px;
-    padding: 18px 18px 18px 22px;
-    border: 2px solid #b88a8f;
-    border-left: 9px solid #8f2635;
-    border-radius: 13px 19px 19px 13px;
-    background:
-      linear-gradient(90deg, rgba(143,38,53,.08) 0, rgba(143,38,53,.08) 12px, transparent 12px),
-      linear-gradient(145deg, #fffaf1 0%, #f4e9dc 100%);
-    box-shadow: 0 7px 0 rgba(111,31,44,.10), 0 12px 22px rgba(20,44,61,.07);
-  }
-  .portal-btn.book-card::after {
-    content: "📖";
-    position: absolute;
-    right: 62px;
-    top: 12px;
-    font-size: 1.05rem;
-    opacity: .75;
-    pointer-events: none;
-  }
-  .portal-btn.book-card .portal-left {
-    align-items: center;
-    gap: 14px;
-  }
-  .portal-btn.book-card .portal-icon {
-    width: 58px;
-    height: 64px;
-    border-radius: 8px 12px 12px 8px;
-    background: #f3dfe0;
-    border: 1.5px solid #c78d96;
-    box-shadow: inset 4px 0 0 rgba(143,38,53,.14);
-    font-size: 1.8rem;
-  }
-  .portal-btn.book-card #b1Title { color: #8f2635 !important; }
-  .portal-btn.book-card .portal-sub { color: #5e4a4a; }
-
-  .portal-btn.assessment-card {
-    min-height: 160px;
-    padding: 17px 16px;
-    border: 2px solid #9bcfc0;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #effaf6 0%, #e2f3ed 100%);
-    box-shadow: 0 6px 18px rgba(0,100,107,.08);
-  }
-  .portal-btn.assessment-card .portal-icon {
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
-    background: #d5eee5;
-    border: 1.5px solid #75c9b5;
-    font-size: 1.8rem;
-  }
-  .portal-btn.assessment-card #b2Title { color: #00646b; }
-  .portal-btn.book-card:hover, .portal-btn.assessment-card:hover {
-    transform: translateY(-2px);
-    filter: saturate(1.04);
-  }
-  @media (max-width: 420px) {
-    .portal-btn.book-card, .portal-btn.assessment-card { padding: 14px 12px 14px 16px; }
-    .portal-btn.book-card .portal-icon, .portal-btn.assessment-card .portal-icon {
-      width: 50px; height: 54px;
-    }
-  }
-
-
-  /* Minimal premium resource system */
-  .hero { padding: 34px 22px 30px; }
-  .hero-program {
-    color: rgba(245,250,248,.88);
-    font-size: clamp(1.05rem, 3.5vw, 1.35rem);
-    font-weight: 650;
-    letter-spacing: .02em;
-    margin: 8px 0 18px;
-  }
-  .doc-name { display:flex; flex-direction:column; align-items:center; gap:0; }
-  .hero-nameplate {
-    display:inline-flex; align-items:center; justify-content:center; gap:12px;
-    max-width:100%; padding:11px 22px;
-    border:1px solid rgba(201,151,153,.85); border-radius:14px;
-    background:linear-gradient(180deg,#fffaf2 0%,#f5e9dc 100%);
-    color:#842b3b; font-weight:800;
-    font-size:clamp(1.2rem,4.4vw,1.85rem);
-    letter-spacing:-.02em;
-    box-shadow:0 3px 0 rgba(90,35,45,.10);
-  }
-  .hero-heart { font-size:1.25em; line-height:1; color:#9a3447; }
-  .portal-btn {
-    border-width:1px; border-radius:17px; padding:17px 16px;
-    box-shadow:0 3px 12px rgba(20,44,61,.045);
-    min-height:138px;
-  }
-  .portal-btn:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(20,44,61,.075); }
-  .portal-title { font-weight:750; letter-spacing:-.015em; }
-  .portal-sub { line-height:1.48; }
-  .portal-icon {
-    width:54px; height:54px; border-radius:15px;
-    box-shadow:none; font-size:1.65rem;
-  }
-  .portal-arrow { width:42px; height:42px; min-width:42px; border-radius:13px; }
-  .portal-btn.book-card {
-    min-height:138px; padding:17px 16px 17px 18px;
-    border:1px solid #d8bfc0; border-left:5px solid #8f2635;
-    border-radius:16px; background:#fbf6ef;
-    box-shadow:0 3px 12px rgba(80,38,43,.045);
-  }
-  .portal-btn.book-card::after { content:none; }
-  .portal-btn.book-card .portal-icon {
-    width:54px;height:54px;border-radius:14px;
-    background:#f4e7e5;border:1px solid #dfc4c5;box-shadow:none;
-  }
-  .portal-btn.book-card .portal-sub { color:#64585a; }
-  .portal-btn.assessment-card {
-    min-height:138px; border:1px solid #b9dcd2;
-    border-radius:16px; background:#f0f8f5; box-shadow:0 3px 12px rgba(0,100,107,.045);
-  }
-  .portal-btn.assessment-card .portal-icon {
-    width:54px;height:54px;border-radius:14px;
-    background:#e0f1eb;border:1px solid #b7ddd1;
-  }
-  .portal-btn.assessment-card .portal-sub { color:#506766; }
-
-  .portal-btn.care-card {
-    background:#f3f6fb; border:1px solid #cbd8e9;
-    box-shadow:0 3px 12px rgba(49,93,145,.045);
-  }
-  .portal-btn.care-card .portal-icon { background:#e7eef8;border:1px solid #cfdaea;color:#315d91; }
-  .portal-btn.care-card .portal-title { color:#315d91; }
-  .portal-btn.care-card .portal-arrow { background:#315d91; }
-
-  .portal-btn.website-card {
-    background:#faf6ed; border:1px solid #e6d7b9;
-    box-shadow:0 3px 12px rgba(166,106,34,.04);
-  }
-  .portal-btn.website-card .portal-icon { background:#f5ecd9;border:1px solid #e8d8b7;color:#9a6a2c; }
-  .portal-btn.website-card .portal-title { color:#926326; }
-  .portal-btn.website-card .portal-arrow { background:#926326; }
-
-  .portal-btn.feedback-card {
-    background:#f7f4fa; border:1px solid #ddd1e9;
-    box-shadow:0 3px 12px rgba(121,81,161,.04);
-  }
-  .portal-btn.feedback-card .portal-icon { background:#eee7f5;border:1px solid #d9c9e8;color:#7951a1; }
-  .portal-btn.feedback-card .portal-title { color:#7951a1; }
-  .portal-btn.feedback-card .portal-arrow { background:#7951a1; }
-  .feedback-card .portal-domain { display:inline-block; margin-top:8px; color:#7951a1; font-size:.82rem; font-weight:750; }
-  .feedback-card .review-note { margin-top:5px; color:#756b7d; font-size:.72rem; line-height:1.35; }
-
-  @media(max-width:420px) {
-    .hero-nameplate { padding:10px 14px; gap:8px; }
-    .portal-btn { padding:14px 12px; gap:9px; }
-    .portal-icon { width:48px;height:48px; }
-    .portal-arrow { width:38px;height:38px;min-width:38px; }
-  }
-
-
-/* Unified Dil Ka Doctor premium brand system + responsive shared header */
-:root {
-  --brand-navy:#142c3d;
-  --brand-teal:#00646b;
-  --brand-teal-deep:#07545b;
-  --brand-mint:#75c9b5;
-  --brand-ivory:#f5f0e5;
-  --brand-ink:#183544;
-  --brand-muted:#52666b;
-  --brand-border:rgba(117,201,181,.32);
-}
-html, body { max-width:100%; overflow-x:hidden; }
-.topbar {
-  box-sizing:border-box;
-  width:100%;
-  min-height:66px;
-  padding:10px clamp(12px,3vw,22px);
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px 12px;
-  background:rgba(20,44,61,.98);
-  border-bottom:1px solid var(--brand-border);
-}
-.brand-mini {
-  flex:1 1 145px;
-  min-width:0;
-  max-width:100%;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  line-height:1.15;
-}
-.brand-mini span {
-  display:block;
-  min-width:0;
-  max-width:100%;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap !important;
-  overflow-wrap:normal;
-  word-break:normal;
-  font-size:clamp(.92rem,2.8vw,1.02rem);
-  font-weight:800;
-  letter-spacing:-.02em;
-}
-.brand-pulse { flex:0 0 38px; width:38px; height:38px; border-radius:11px; }
-.top-actions, .top-controls {
-  display:flex;
-  flex:0 1 auto;
-  min-width:0;
-  max-width:100%;
-  align-items:center;
-  justify-content:flex-end;
-  flex-wrap:wrap;
-  gap:7px;
-}
-.lang-switch { flex:0 0 auto; white-space:nowrap; }
-.lang-btn { padding:7px 11px; min-height:36px; font-size:.84rem; }
-.share-btn, .size-btn, .icon-btn, .reset-top-btn, .exit-btn {
-  flex:0 0 auto;
-  min-height:36px;
-  white-space:nowrap;
-}
-.topbar button { touch-action:manipulation; }
-.progress-wrap { width:100%; }
-@media (max-width:520px) {
-  .topbar {
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-    justify-content:stretch;
-    gap:8px;
-    padding:9px 12px 10px;
-  }
-  .brand-mini { width:100%; flex:initial; min-height:38px; }
-  .brand-mini span { font-size:.98rem; }
-  .top-actions, .top-controls {
-    width:100%;
-    flex:initial;
-    justify-content:flex-end;
-    gap:6px;
-  }
-  .lang-btn { padding:6px 10px; min-width:58px; }
-  .top-actions button, .top-controls button { font-size:.82rem; }
-}
-@media (max-width:360px) {
-  .topbar { padding-left:10px; padding-right:10px; }
-  .top-actions, .top-controls { gap:5px; }
-  .lang-btn { padding:6px 8px; min-width:52px; }
-  .top-actions .icon-btn, .top-controls .reset-top-btn { padding-left:8px; padding-right:8px; }
-}
-
-
-/* Final Android-first layout refinements */
-.hero { padding: 22px 16px 22px; }
-.hero-badge { margin-bottom: 10px; }
-.hero-mascot {
-  display:block; width:clamp(108px, 30vw, 154px); height:auto;
-  max-height:150px; object-fit:contain; margin:10px auto 8px;
-  filter:drop-shadow(0 8px 14px rgba(0,0,0,.18));
-}
-.hero-program { margin:6px 0 10px; line-height:1.25; }
-.hero-nameplate { max-width:100%; text-align:center; white-space:normal; line-height:1.25; }
-.topbar { flex-wrap:wrap; row-gap:8px; }
-.top-actions { margin-left:auto; }
-.link-stack { display:grid; gap:12px; }
-.portal-btn {
-  min-height:148px; height:148px; box-sizing:border-box;
-  padding:14px 14px; align-items:center; gap:10px; overflow:hidden;
-}
-.portal-left { height:100%; align-items:center; gap:10px; min-width:0; }
-.portal-icon { width:48px; height:48px; min-width:48px; }
-.portal-text { min-width:0; display:flex; flex-direction:column; justify-content:center; overflow:hidden; }
-.portal-title {
-  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
-  overflow:hidden; line-height:1.28; max-height:2.56em;
-}
-.portal-sub {
-  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
-  overflow:hidden; line-height:1.35; max-height:2.7em;
-}
-.portal-domain { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.portal-arrow { width:38px; height:38px; min-width:38px; }
-.feedback-card { min-height:148px; height:148px; }
-.feedback-card .review-note { display:none; }
-.share-bottom-wrap { display:flex; justify-content:center; padding:8px 0 2px; }
-.share-bottom-wrap .share-btn {
-  width:auto; min-width:190px; height:44px; padding:0 18px;
-  gap:9px; border-radius:12px; font-weight:750;
-}
-@media(max-width:420px) {
-  .topbar { padding:10px 12px; }
-  .brand-mini { flex:1 1 100%; }
-  .top-actions { width:100%; justify-content:flex-end; }
-  .hero { padding:18px 13px 18px; }
-  .hero-nameplate { padding:10px 12px; font-size:clamp(1rem,4.2vw,1.35rem); }
-  .portal-btn, .feedback-card { height:142px; min-height:142px; padding:12px 10px; }
-  .portal-icon { width:44px; height:44px; min-width:44px; }
-  .portal-arrow { width:34px; height:34px; min-width:34px; }
-}
-
-
-/* Six-card premium 3D flip carousel */
-.resource-carousel{position:relative;padding:8px 0 14px;perspective:1200px;overflow:hidden}
-.carousel-stage{position:relative;height:310px;max-width:620px;margin:0 auto;transform-style:preserve-3d;touch-action:pan-y;}
-.carousel-card{position:absolute;left:50%;top:4px;width:min(84%,500px);height:286px;min-height:286px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:24px 20px;border-radius:22px;text-align:left;text-decoration:none;color:inherit;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .5s ease,filter .5s ease;box-shadow:0 16px 34px rgba(10,35,45,.13);}
-.carousel-card .portal-left{flex:1;min-width:0;display:flex;align-items:center;gap:15px}
-.carousel-card .portal-icon{width:68px;height:68px;min-width:68px;border-radius:19px;font-size:2rem}
-.carousel-card .portal-text{flex:1;min-width:0;overflow:visible}
-.carousel-card .portal-title{font-size:clamp(1.1rem,3.8vw,1.38rem);line-height:1.3;max-height:2.6em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.carousel-card .portal-sub{font-size:clamp(.94rem,3.2vw,1.08rem);line-height:1.48;max-height:4.45em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.carousel-card .portal-arrow{width:46px;height:46px;min-width:46px;border-radius:15px;font-size:1.35rem}
-.carousel-card.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:3;transform:translateX(-50%) rotateY(0) scale(1);filter:none}
-.carousel-card.is-prev{opacity:.48;visibility:visible;pointer-events:auto;z-index:2;transform:translateX(-137%) rotateY(27deg) scale(.82);filter:saturate(.82)}
-.carousel-card.is-next{opacity:.48;visibility:visible;pointer-events:auto;z-index:2;transform:translateX(37%) rotateY(-27deg) scale(.82);filter:saturate(.82)}
-.carousel-card.is-hidden-left{opacity:0;visibility:hidden;transform:translateX(-210%) rotateY(55deg) scale(.7)}
-.carousel-card.is-hidden-right{opacity:0;visibility:hidden;transform:translateX(110%) rotateY(-55deg) scale(.7)}
-.carousel-card:focus-visible,.carousel-nav:focus-visible,.carousel-dots button:focus-visible{outline:3px solid #75c9b5;outline-offset:4px}
-.carousel-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:5px auto 0}
-.carousel-nav{width:42px;height:42px;border-radius:50%;border:1px solid rgba(117,201,181,.65);background:#123b48;color:#dff8ef;font-size:1.8rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14)}
-.carousel-dots{display:flex;align-items:center;gap:9px}
-.carousel-dots button{width:9px;height:9px;border:0;border-radius:50%;background:#b7c8c3;opacity:.65;cursor:pointer;padding:0;transition:all .25s}
-.carousel-dots button.active{width:24px;border-radius:8px;background:#087f78;opacity:1}
-.carousel-hint{text-align:center;color:var(--text-muted);font-size:.78rem;margin-top:9px;opacity:.8}
-.carousel-card.whatsapp-card{background:linear-gradient(135deg,#eef9f3,#dff3e9);border:1px solid #b7ddc8;color:#075e4d}
-.carousel-card.whatsapp-card .portal-icon{background:#d9f2e3;border:1px solid #b4dfc6;color:#087c54}
-.carousel-card.whatsapp-card .portal-title{color:#08704e}
-.carousel-card.whatsapp-card .portal-arrow{background:#087c54;color:white;border:0}
-@media(max-width:480px){.carousel-stage{height:306px;margin:0 -4px}.carousel-card{width:86%;height:282px;min-height:282px;padding:19px 14px;gap:9px}.carousel-card .portal-left{gap:10px}.carousel-card .portal-icon{width:56px;height:56px;min-width:56px;border-radius:16px;font-size:1.7rem}.carousel-card .portal-arrow{width:38px;height:38px;min-width:38px}.carousel-card.is-prev{transform:translateX(-147%) rotateY(23deg) scale(.78)}.carousel-card.is-next{transform:translateX(47%) rotateY(-23deg) scale(.78)}.carousel-card .portal-sub{-webkit-line-clamp:3;max-height:4.35em}}
-@media(prefers-reduced-motion:reduce){.carousel-card{transition:none!important}}
-
-
-/* Compact premium home hero: show patient resources immediately */
-.hero.hero-compact{padding:16px 18px 18px;text-align:left;min-height:0;background:linear-gradient(118deg,#073b49 0%,#00646b 72%,#087d78 100%)}
-.hero-identity{display:flex;align-items:center;justify-content:center;gap:16px;max-width:700px;margin:0 auto}
-.hero-compact .hero-mascot{width:clamp(88px,23vw,126px);height:clamp(88px,23vw,126px);max-height:126px;object-fit:contain;flex:0 0 auto;margin:0;filter:drop-shadow(0 7px 12px rgba(0,0,0,.2))}
-.hero-copy{min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-.hero-kicker{font-size:clamp(.68rem,2.7vw,.82rem);font-weight:700;letter-spacing:.02em;color:#a5e5d7;line-height:1.3}
-.hero-compact .hero-program{font-size:clamp(1rem,4vw,1.38rem);font-weight:800;color:#fff;line-height:1.22;margin:0}
-.hero-compact .hero-nameplate{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:7px 11px;border-radius:12px;background:linear-gradient(135deg,#fff8ed,#f6e9dc);color:#8e293f;font-size:clamp(.76rem,3vw,1rem);font-weight:800;line-height:1.25;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.12)}
-.hero-compact .hero-heart{font-size:1.1em;flex:0 0 auto}
-#secResources{margin-top:2px}
-.resource-carousel{padding-top:4px}
-.carousel-stage{height:318px}
-.carousel-card{height:294px;min-height:294px}
-@media(max-width:480px){
- .hero.hero-compact{padding:13px 12px 15px}
- .hero-identity{gap:10px}
- .hero-compact .hero-mascot{width:92px;height:92px;max-height:92px}
- .hero-copy{gap:6px}
- .hero-kicker{font-size:.66rem}
- .hero-compact .hero-program{font-size:clamp(.94rem,4.1vw,1.14rem)}
- .hero-compact .hero-nameplate{font-size:clamp(.72rem,3.1vw,.88rem);padding:6px 8px}
- .carousel-stage{height:310px;margin:0 -4px}
- .carousel-card{height:288px;min-height:288px;width:84%;padding:18px 13px}
- .carousel-card .portal-sub{-webkit-line-clamp:4;max-height:5.8em}
-}
-@media(max-width:350px){.hero-compact .hero-mascot{width:78px;height:78px}.hero-identity{gap:8px}.hero-compact .hero-nameplate{font-size:.68rem}}
-.page-scroll-indicator{position:fixed;right:4px;top:29%;height:112px;width:4px;border-radius:9px;background:rgba(117,201,181,.22);z-index:60;pointer-events:none;opacity:.9}
-.page-scroll-indicator span{display:block;width:100%;height:28px;border-radius:9px;background:#75c9b5;box-shadow:0 0 8px rgba(117,201,181,.45);transform:translateY(0);transition:transform .12s linear}
-@media(min-width:800px){.page-scroll-indicator{right:calc((100vw - 780px)/2 - 10px)}}
-@media(prefers-reduced-motion:reduce){.page-scroll-indicator span{transition:none}}
 </style>
-
-<style>
-.ios-guide-backdrop{display:none;position:fixed;inset:0;z-index:9999;background:rgba(8,25,36,.72);backdrop-filter:blur(5px);padding:16px;align-items:center;justify-content:center}
-.ios-guide-backdrop.open{display:flex}
-.ios-guide-dialog{position:relative;width:min(100%,430px);max-height:min(92vh,820px);overflow:auto;background:#fff;border-radius:25px;padding:25px 22px 20px;box-shadow:0 24px 80px rgba(0,0,0,.28);color:#17323b;text-align:center}
-.ios-guide-close{position:absolute;right:13px;top:10px;border:0;background:#edf4f3;border-radius:50%;width:34px;height:34px;font-size:25px;line-height:1;color:#25434a;cursor:pointer}
-.ios-guide-kicker{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#087d78;margin:2px 35px 8px}
-.ios-guide-dialog h2{font-size:1.35rem;line-height:1.25;margin:0 22px 8px;color:#12343d}
-.ios-guide-intro{font-size:.9rem;color:#61747a;margin:0 0 15px}
-.ios-guide-progress{display:flex;gap:7px;justify-content:center;margin:12px 0 16px}.ios-guide-progress span{height:5px;width:38px;border-radius:8px;background:#dce8e6}.ios-guide-progress span.active{background:#07847d}
-.ios-guide-visual{height:218px;border-radius:18px;background:linear-gradient(145deg,#eaf7f4,#f4f7fb);display:flex;align-items:center;justify-content:center;padding:13px;margin-bottom:13px;overflow:hidden}
-.ios-mock-phone{width:145px;height:190px;border:5px solid #263b43;border-radius:23px;background:#fff;box-shadow:0 5px 12px #18313b25;position:relative;padding:17px 9px 8px}
-.ios-mock-notch{position:absolute;top:4px;left:48px;width:42px;height:8px;border-radius:8px;background:#263b43}
-.ios-mock-top{font-size:8px;color:#51666b;text-align:center;margin:3px 0 10px}
-.ios-mock-page{height:95px;border-radius:8px;background:linear-gradient(145deg,#e0f3ed,#f6fbf9);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#086f70;font-weight:800;font-size:10px;gap:5px}
-.ios-mock-heart{font-size:31px}.ios-mock-toolbar{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:space-around;color:#1678d2;font-size:18px}
-.ios-mock-share{font-size:30px;color:#087bd2;position:relative}.ios-mock-share:after{content:'↓';position:absolute;font-size:18px;left:9px;top:1px;color:#087bd2}
-.ios-mock-menu{width:176px;background:#fff;border-radius:15px;padding:9px;box-shadow:0 5px 20px #17323b30;text-align:left;font-size:10px;color:#273e45}
-.ios-mock-menu div{padding:7px 5px;border-bottom:1px solid #edf1f2}.ios-mock-menu div:last-child{border:0}.ios-mock-menu .chosen{background:#e5f4ff;border-radius:7px;color:#075ea8;font-weight:800}
-.ios-guide-pointer{font-size:28px;color:#e28b24;font-weight:900;display:inline-block;vertical-align:middle;margin:0 6px}
-.ios-guide-stepcount{font-size:.75rem;font-weight:800;color:#07847d;letter-spacing:.06em;text-transform:uppercase}
-.ios-guide-dialog h3{font-size:1.12rem;margin:5px 0;color:#173b43}.ios-guide-dialog #iosGuideStepText{font-size:.91rem;line-height:1.45;color:#526970;min-height:42px;margin:0 auto 14px;max-width:330px}
-.ios-guide-actions{display:flex;gap:10px}.ios-guide-actions button{flex:1;border:0;border-radius:12px;padding:12px 14px;font-weight:800;font-size:.92rem;cursor:pointer}.ios-guide-secondary{background:#edf3f2;color:#37535a}.ios-guide-secondary:disabled{opacity:.4}.ios-guide-primary{background:#087f79;color:#fff}
-.ios-guide-note{font-size:.75rem;color:#78898e;margin:12px 0 0;line-height:1.35}
-@media(max-height:700px){.ios-guide-dialog{padding:20px 18px 15px}.ios-guide-visual{height:175px}.ios-mock-phone{transform:scale(.86)}}
-</style>
-
 </head>
 <body>
 
 <header class="topbar">
   <div class="brand-mini">
     <div class="brand-pulse">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75C9B5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#75C9B5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
       </svg>
     </div>
@@ -880,40 +686,154 @@ html, body { max-width:100%; overflow-x:hidden; }
   </div>
   <div class="top-actions">
     <div class="lang-switch" role="group" aria-label="Language Switch">
-      <button class="lang-btn active" id="btnHi" onclick="setLang('hi')">हिंदी</button>
-      <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+      <button class="lang-btn active" id="btnHi" type="button" onclick="setLang('hi')">हिंदी</button>
+      <button class="lang-btn" id="btnEn" type="button" onclick="setLang('en')">English</button>
     </div>
-
-    <button class="size-btn" id="sizeBtn" onclick="cycleSize()" aria-label="Text size">A+</button>
+    <button class="size-btn" id="sizeBtn" type="button" onclick="cycleSize()" aria-label="Text size">A+</button>
   </div>
 </header>
-<div class="page-scroll-indicator" aria-hidden="true"><span id="pageScrollThumb"></span></div>
+
+<div class="update-banner" id="updateBanner" role="status" aria-live="polite">
+  <span id="updateBannerText">नया अपडेट उपलब्ध है • New version ready</span>
+  <button class="update-now-btn" id="updateNowBtn" type="button">Update Now</button>
+</div>
 
 <main class="stage">
   <div class="app-shell">
 
-    <section class="hero hero-compact">
-      <div class="hero-identity">
-        <img class="hero-mascot" src="./dil-kumar-mascot.png" alt="Dil Kumar, the heart health mascot" loading="eager">
-        <div class="hero-copy">
-          <div class="hero-kicker" id="heroBadge">✦ Heart Health • Patient Education</div>
-          <div class="hero-program" id="heroProgram">Heart Health Awareness Program</div>
-          <div class="hero-nameplate"><span class="hero-heart" aria-hidden="true">♡</span><span id="heroDoctor">An initiative by Dr. Himanshu Parashar</span></div>
-        </div>
+    <!-- Hero with Dil Kumar 3D Mascot -->
+    <section class="hero">
+      <div class="mascot-wrap">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar 3D Heart Mascot">
+      </div>
+      <div class="hero-copy">
+        <div class="hero-badge" id="heroBadge">✦ हृदय स्वास्थ्य • जन-जागरूकता</div>
+        <h1 class="hero-program" id="heroProgram">हृदय स्वास्थ्य जागरूकता कार्यक्रम</h1>
+        <div class="hero-doctor-pill" id="heroDoctor">डॉ. हिमांशु पाराशर की एक पहल</div>
       </div>
     </section>
 
-    <section class="content-wrap">
+    <!-- PWA Install Banner (Android & iOS) -->
+    <section class="install-card" id="installCard">
+      <div>
+        <strong style="color:var(--navy); font-size:calc(0.94rem * var(--font-scale));" id="instTitle">📲 फ़ोन की Home Screen पर ऐप इंस्टॉल करें</strong>
+        <div style="font-size:calc(0.82rem * var(--font-scale)); color:var(--text-muted);" id="instSub">एक टैप में 'दिल का डॉक्टर' पोर्टल खोलें</div>
+      </div>
+      <button class="install-btn" id="installBtn" type="button">Install App</button>
+    </section>
 
-      <div class="install-card" id="installCard">
-        <div>
-          <strong style="color:var(--navy); font-size:0.98rem;" id="instTitle">📲 फ़ोन की Home Screen पर ऐप इंस्टॉल करें</strong>
-          <div style="font-size:0.88rem; color:var(--text-muted);" id="instSub">एक टैप में 'दिल का डॉक्टर' पोर्टल खोलें</div>
-        </div>
-        <button class="install-btn" id="installBtn">Install App</button>
+    <!-- 3D Portrait Resource Carousel -->
+    <section class="carousel-section" aria-label="Patient Resources 3D Carousel">
+      <div class="sec-header-row">
+        <div class="section-label" id="secResources">मरीज़ों के लिए उपयोगी कार्ड • Patient Resources</div>
+        <div class="card-counter" id="cardCounter">1 / 6</div>
       </div>
 
-      <div class="ios-guide-backdrop" id="iosGuide" aria-hidden="true">
+      <div class="carousel-viewport" id="resourceCarousel">
+        <!-- 1. Dil Ki Baatein -->
+        <a class="portrait-card is-active" data-card="0" href="./book.html" id="cardLinkBook">
+          <div class="card-icon-badge">📖</div>
+          <div class="card-copy-group">
+            <h2 class="card-title" id="b1Title">दिल की बातें</h2>
+            <p class="card-desc" id="b1Sub">हार्ट अटैक के लक्षण, Golden Hour, ब्लॉकेज डेमो, स्टेंट की जानकारी और स्वस्थ जीवनशैली की पुस्तिका।</p>
+          </div>
+          <div class="card-cta-btn"><span id="b1Cta">पुस्तिका पढ़ें</span> <span>→</span></div>
+        </a>
+
+        <!-- 2. Check Your Heart Health -->
+        <a class="portrait-card is-next" data-card="1" href="./check.html" id="cardLinkCheck">
+          <div class="card-icon-badge">🩺</div>
+          <div class="card-copy-group">
+            <h2 class="card-title" id="b2Title">अपने दिल की जाँच करें</h2>
+            <p class="card-desc" id="b2Sub">सरल सवालों के जवाब देकर अपने लक्षणों व जोखिम के अनुसार उपयोगी हृदय जाँच (ECG, ECHO, TMT) जानें।</p>
+          </div>
+          <div class="card-cta-btn"><span id="b2Cta">जाँच शुरू करें</span> <span>→</span></div>
+        </a>
+
+        <!-- 3. Post-Angioplasty (PTCA) & Stent Care -->
+        <a class="portrait-card is-far-next" data-card="2" href="./care.html" id="cardLinkCare">
+          <div class="card-icon-badge">❤️‍🩹</div>
+          <div class="card-copy-group">
+            <h2 class="card-title" id="b3Title">एंजियोप्लास्टी और स्टेंट देखभाल</h2>
+            <p class="card-desc" id="b3Sub">डिस्चार्ज के बाद दवाओं के नियम, कलाई/जांघ की देखभाल, वॉक और 3 महीने भारी वजन से बचाव।</p>
+          </div>
+          <div class="card-cta-btn"><span id="b3Cta">देखभाल गाइड</span> <span>→</span></div>
+        </a>
+
+        <!-- 4. Official Website -->
+        <a class="portrait-card is-hidden" data-card="3" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener" id="cardLinkWeb">
+          <div class="card-icon-badge">🌐</div>
+          <div class="card-copy-group">
+            <h2 class="card-title" id="b4Title">Official Website</h2>
+            <p class="card-desc" id="b4Sub">डॉ. हिमांशु पाराशर की आधिकारिक वेबसाइट — कार्डियोलॉजी सेवाएं और क्लिनिक जानकारी।</p>
+          </div>
+          <div class="card-cta-btn"><span id="b4Cta">वेबसाइट खोलें</span> <span>↗</span></div>
+        </a>
+
+        <!-- 5. Patient Feedback -->
+        <a class="portrait-card is-hidden" data-card="4" href="https://g.page/r/CfhSiBFOt7mSEAI/review" target="_blank" rel="noopener noreferrer" id="cardLinkReview">
+          <div class="card-icon-badge">✦</div>
+          <div class="card-copy-group">
+            <h2 class="card-title" id="reviewTitle">Patient Feedback</h2>
+            <p class="card-desc" id="reviewDesc">अपना वास्तविक अनुभव और ईमानदार सुझाव Google समीक्षा के माध्यम से साझा करें।</p>
+          </div>
+          <div class="card-cta-btn"><span id="reviewBtnText">समीक्षा लिखें</span> <span>↗</span></div>
+        </a>
+
+        <!-- 6. Share Dil Ka Doctor -->
+        <button class="portrait-card is-far-prev" data-card="5" id="shareBtn" type="button" onclick="shareOnWhatsApp()">
+          <div class="card-icon-badge">💬</div>
+          <div class="card-copy-group">
+            <h2 class="card-title" id="shareCardTitle">Share Dil Ka Doctor</h2>
+            <p class="card-desc" id="shareCardSub">WhatsApp के माध्यम से दिल का डॉक्टर ऐप अपने परिवार और मित्रों के साथ साझा करें।</p>
+          </div>
+          <div class="card-cta-btn"><span id="shareCta">WhatsApp शेयर</span> <span>↗</span></div>
+        </button>
+
+        <div class="carousel-dais" aria-hidden="true"></div>
+      </div>
+
+      <div class="carousel-controls">
+        <button type="button" class="carousel-nav" id="carouselPrev" aria-label="Previous card">‹</button>
+        <div class="carousel-dots" id="carouselDots" aria-label="Card indicators">
+          <button type="button" aria-label="Card 1" class="active"></button>
+          <button type="button" aria-label="Card 2"></button>
+          <button type="button" aria-label="Card 3"></button>
+          <button type="button" aria-label="Card 4"></button>
+          <button type="button" aria-label="Card 5"></button>
+          <button type="button" aria-label="Card 6"></button>
+        </div>
+        <button type="button" class="carousel-nav" id="carouselNext" aria-label="Next card">›</button>
+      </div>
+      <p class="carousel-hint" id="carouselHint">स्वाइप करें या तीर दबाएँ • सभी 6 कार्ड देखें</p>
+    </section>
+
+    <!-- Contact & Clinic Strip -->
+    <section class="contact-panel">
+      <div class="doc-card">
+        <div class="doc-card-name">Dr. Himanshu Parashar</div>
+        <div class="doc-card-qual">MBBS, MD (Medicine), DrNB (Cardiology) • Senior Consultant &amp; Interventional Cardiologist</div>
+        <div class="doc-card-affil">Affiliations: MCSI • MACC • IMA Karnal &nbsp;|&nbsp; HMC: HN-22695</div>
+        <div class="doc-card-addr" id="hospBox">
+          <strong>Gajraj Hospital, Karnal</strong><br>
+          Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana<br>
+          सोमवार – शनिवार (Mon–Sat) • 24×7 Cardiac Emergency &amp; Cath Lab • 📱 <strong>890-143-1430</strong>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <a class="action-btn btn-call" href="tel:8901431430">📞 Call: 890-143-1430</a>
+        <a class="action-btn btn-map" id="mapBtn" href="https://www.google.com/maps/place/Dr+Himanshu+Parashar+%7C+Cardiologist/@29.6945204,76.9933184,19z/data=!3m1!4b1!4m6!3m5!1s0x390e7bcde8e76f21:0x92b9b74e118852f8!8m2!3d29.6945192!4d76.9939621!16s%2Fg%2F11msm04ndh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">📍 Google Maps लोकेशन</a>
+        <a class="action-btn btn-emerg" id="ambBtn" href="tel:112">🚑 Ambulance: 112 / 108</a>
+      </div>
+
+      <div class="footer-note" id="footerNote">दिल का डॉक्टर • Gajraj Hospital, Karnal • 890-143-1430</div>
+    </section>
+
+  </div>
+</main>
+
+<div class="ios-guide-backdrop" id="iosGuide" aria-hidden="true">
         <section class="ios-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="iosGuideTitle">
           <button class="ios-guide-close" id="iosGuideClose" type="button" aria-label="Close">×</button>
           <div class="ios-guide-kicker" id="iosGuideKicker">iPhone & iPad setup</div>
@@ -1009,7 +929,6 @@ html, body { max-width:100%; overflow-x:hidden; }
 
     </section>
   </div>
-</main>
 
 <script>
   let currentLang = 'hi';
@@ -1020,116 +939,152 @@ html, body { max-width:100%; overflow-x:hidden; }
       heroBadge: "✦ हृदय स्वास्थ्य • जन-जागरूकता",
       heroProgram: "हृदय स्वास्थ्य जागरूकता कार्यक्रम",
       heroDoctor: "डॉ. हिमांशु पाराशर की एक पहल",
-      shareText: "WhatsApp पर साझा करें",
-      shareCardTitle: "WhatsApp पर साझा करें",
-      shareCardSub: "दिल का डॉक्टर ऐप अपने परिवार और दोस्तों तक पहुँचाएँ।",
-      carouselHint: "सभी छह उपयोगी कार्ड देखने के लिए स्वाइप करें",
+      secResources: "मरीज़ों के लिए उपयोगी कार्ड • Patient Resources",
+      b1Title: "दिल की बातें",
+      b1Sub: "हार्ट अटैक के लक्षण, Golden Hour, ब्लॉकेज डेमो, स्टेंट की जानकारी और स्वस्थ जीवनशैली की पुस्तिका।",
+      b1Cta: "पुस्तिका पढ़ें",
+      b2Title: "अपने दिल की जाँच करें",
+      b2Sub: "सरल सवालों के जवाब देकर अपने लक्षणों व जोखिम के अनुसार उपयोगी हृदय जाँच (ECG, ECHO, TMT) जानें।",
+      b2Cta: "जाँच शुरू करें",
+      b3Title: "एंजियोप्लास्टी और स्टेंट देखभाल",
+      b3Sub: "डिस्चार्ज के बाद दवाओं के नियम, कलाई/जांघ की देखभाल, वॉक और 3 महीने भारी वजन से बचाव।",
+      b3Cta: "देखभाल गाइड",
+      b4Title: "Official Website",
+      b4Sub: "डॉ. हिमांशु पाराशर की आधिकारिक वेबसाइट — कार्डियोलॉजी सेवाएं और क्लिनिक जानकारी।",
+      b4Cta: "वेबसाइट खोलें",
+      reviewTitle: "Patient Feedback",
+      reviewDesc: "अपना वास्तविक अनुभव और ईमानदार सुझाव Google समीक्षा के माध्यम से साझा करें।",
+      reviewBtnText: "समीक्षा लिखें",
+      shareCardTitle: "Share Dil Ka Doctor",
+      shareCardSub: "WhatsApp के माध्यम से दिल का डॉक्टर ऐप अपने परिवार और मित्रों के साथ साझा करें।",
+      shareCta: "WhatsApp शेयर",
+      carouselHint: "स्वाइप करें या तीर दबाएँ • सभी 6 कार्ड देखें",
       shareMessage: "दिल का डॉक्टर – Dr. Himanshu Parashar का Heart Health Awareness ऐप देखें:",
-      heroSub: "",
       instTitle: "📲 फ़ोन की Home Screen पर ऐप इंस्टॉल करें",
       instSub: "एक टैप में 'दिल का डॉक्टर' पोर्टल खोलें",
-      secResources: "मरीज़ों के लिए उपयोगी लिंक • Patient Resources",
-      b1Title: "दिल की बातें",
-      b1Sub: "एक छोटी, आसान हृदय पुस्तिका — हार्ट अटैक से बचाव, सही जाँच, स्टेंट और स्वस्थ जीवनशैली की ज़रूरी बातें।",
-      b2Title: "अपने दिल की जाँच करें",
-      b2Sub: "कुछ आसान सवालों के जवाब दें और अपने लक्षणों व जोखिम कारकों के आधार पर जानें कि कौन-सी हृदय जाँच उपयोगी हो सकती है।",
-      b3Title: "एंजियोप्लास्टी (PTCA) और स्टेंट के बाद देखभाल",
-      b3Sub: "डिस्चार्ज के बाद दवाओं के नियम, कलाई/जांघ की देखभाल, वॉक और 3 महीने भारी वजन से बचाव",
-      b4Title: "Official website",
-      b4Sub: "कार्डियोलॉजी सेवाएं, डॉक्टर प्रोफ़ाइल और क्लिनिक की संपूर्ण जानकारी",
-      reviewTitle: "Google पर अपना अनुभव साझा करें",
-      reviewDesc: "अपना वास्तविक अनुभव और ईमानदार सुझाव साझा करें। आपकी प्रतिक्रिया हमारे लिए उपयोगी है।",
-      reviewBtnText: "Google पर समीक्षा लिखें",
-      reviewNote: "ईमानदार प्रतिक्रिया और अपनी पसंद की रेटिंग साझा करें।",
-      secContact: "संपर्क एवं क्लिनिक पता • Contact & Address",
-      hospBox: "<strong>Dr. Himanshu Parashar</strong><br>सोमवार – शनिवार (Mon–Sat) • Emergency: Call 112 / 108 & Cath Lab<br>📱 Phone / Appointment: <strong>890-143-1430</strong>",
+      hospBox: "<strong>Gajraj Hospital, Karnal</strong><br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana<br>सोमवार – शनिवार (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab • 📱 <strong>890-143-1430</strong>",
       mapBtn: "📍 Google Maps लोकेशन",
       ambBtn: "🚑 आपातकालीन एम्बुलेंस: 112",
-      footerNote: "दिल का डॉक्टर • Dr. Himanshu Parashar • Cardiology Care: 890-143-1430"
+      footerNote: "दिल का डॉक्टर • Gajraj Hospital, Karnal • 890-143-1430",
+      updateReady: "नया अपडेट तैयार है • New app update available",
+      updateBtn: "Update Now"
     },
     en: {
       topBrand: "Dil Ka Doctor",
       heroBadge: "✦ Heart Health • Patient Education",
       heroProgram: "Heart Health Awareness Program",
       heroDoctor: "An initiative by Dr. Himanshu Parashar",
-      shareText: "Share on WhatsApp",
-      shareCardTitle: "Share on WhatsApp",
-      shareCardSub: "Share Dil Ka Doctor with your family and friends.",
-      carouselHint: "Swipe to explore all six resources",
-      shareMessage: "Explore Dil Ka Doctor – the heart health awareness app by Dr. Himanshu Parashar:",
-      heroSub: "",
-      instTitle: "📲 Install App on Your Phone Home Screen",
-      instSub: "Access 'Dil Ka Doctor' patient portal in one tap",
       secResources: "Patient Resources & Guides",
       b1Title: "Dil Ki Baatein",
-      b1Sub: "A handy, easy-to-read booklet covering heart attack prevention, important tests, stents and healthy living.",
+      b1Sub: "Heart attack warning signs, Golden Hour rule, artery blockage demo, stent facts & healthy living guide.",
+      b1Cta: "Read Booklet",
       b2Title: "Check Your Heart Health",
-      b2Sub: "Answer a few simple questions to assess your heart health and understand which cardiac tests may be useful.",
-      b3Title: "Post-Angioplasty (PTCA) & Stent Discharge Care",
-      b3Sub: "Blood thinner rules, wrist/groin puncture care, walking milestones & 3-month lifting precautions",
-      b4Title: "Official website",
-      b4Sub: "Cardiology services, doctor credentials, and complete cardiology information",
-      reviewTitle: "Share Your Experience on Google",
-      reviewDesc: "Share your genuine experience and honest feedback. Your response is valuable to us.",
-      reviewBtnText: "Write a Google Review",
-      reviewNote: "Please share an honest review and your own rating.",
-      secContact: "Contact & Clinic Address",
-      hospBox: "<strong>Dr. Himanshu Parashar</strong><br>Monday – Saturday (Mon–Sat) • Emergency: Call 112 / 108 & Cath Lab<br>📱 Phone / Appointment: <strong>890-143-1430</strong>",
+      b2Sub: "Answer simple questions to check your symptoms and risk factors for ECG, 2D ECHO, or TMT guidance.",
+      b2Cta: "Start Check",
+      b3Title: "Post-Angioplasty & Stent Care",
+      b3Sub: "Blood thinner rules, wrist/groin site care, walking milestones & 3-month lifting precautions.",
+      b3Cta: "Care Guide",
+      b4Title: "Official Website",
+      b4Sub: "Dr. Himanshu Parashar's official website — cardiology services and clinic details.",
+      b4Cta: "Visit Website",
+      reviewTitle: "Patient Feedback",
+      reviewDesc: "Share your genuine experience and honest feedback through Google Review.",
+      reviewBtnText: "Write Review",
+      shareCardTitle: "Share Dil Ka Doctor",
+      shareCardSub: "Share the Dil Ka Doctor patient portal with family and friends on WhatsApp.",
+      shareCta: "Share WhatsApp",
+      carouselHint: "Swipe or tap arrows • Explore all 6 cards",
+      shareMessage: "Explore Dil Ka Doctor – the heart health awareness app by Dr. Himanshu Parashar:",
+      instTitle: "📲 Install App on Your Phone Home Screen",
+      instSub: "Access 'Dil Ka Doctor' patient portal in one tap",
+      hospBox: "<strong>Gajraj Hospital, Karnal</strong><br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana<br>Monday – Saturday (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab • 📱 <strong>890-143-1430</strong>",
       mapBtn: "📍 Google Maps Location",
       ambBtn: "🚑 Emergency Ambulance: 112",
-      footerNote: "Dil Ka Doctor • Dr. Himanshu Parashar • Cardiology Care: 890-143-1430"
+      footerNote: "Dil Ka Doctor • Gajraj Hospital, Karnal • 890-143-1430",
+      updateReady: "New app version ready to install",
+      updateBtn: "Update Now"
     }
   };
 
-
-  // Looping, swipeable 3D carousel: pauses briefly after direct interaction.
-  const carouselCards = Array.from(document.querySelectorAll('.carousel-card'));
+  /* 3D Looping Portrait Card Carousel */
+  const carouselCards = Array.from(document.querySelectorAll('.portrait-card'));
   const carouselDots = Array.from(document.querySelectorAll('#carouselDots button'));
-  let carouselIndex = 0, carouselPauseUntil = 0, carouselTimer = null, touchStartX = null;
-  function renderCarousel(){
-    const n=carouselCards.length;
-    carouselCards.forEach((card,i)=>{
-      card.classList.remove('is-active','is-prev','is-next','is-hidden-left','is-hidden-right');
-      const d=(i-carouselIndex+n)%n;
-      if(d===0) card.classList.add('is-active');
-      else if(d===1) card.classList.add('is-next');
-      else if(d===n-1) card.classList.add('is-prev');
-      else if(d<n/2) card.classList.add('is-hidden-right');
-      else card.classList.add('is-hidden-left');
-      card.setAttribute('aria-hidden', d===0?'false':'true');
-    });
-    carouselDots.forEach((dot,i)=>dot.classList.toggle('active',i===carouselIndex));
-  }
-  function goCarousel(index, userAction=true){carouselIndex=(index+carouselCards.length)%carouselCards.length;renderCarousel();if(userAction)carouselPauseUntil=Date.now()+12000;}
-  document.getElementById('carouselPrev').addEventListener('click',()=>goCarousel(carouselIndex-1));
-  document.getElementById('carouselNext').addEventListener('click',()=>goCarousel(carouselIndex+1));
-  carouselDots.forEach((dot,i)=>dot.addEventListener('click',()=>goCarousel(i)));
-  const carouselStage=document.getElementById('resourceCarousel');
-  carouselStage.addEventListener('pointerdown',e=>{touchStartX=e.clientX;carouselPauseUntil=Date.now()+12000;});
-  carouselStage.addEventListener('pointerup',e=>{if(touchStartX===null)return;const dx=e.clientX-touchStartX;if(Math.abs(dx)>45)goCarousel(carouselIndex+(dx<0?1:-1));touchStartX=null;});
-  carouselStage.addEventListener('pointercancel',()=>touchStartX=null);
-  carouselStage.addEventListener('mouseenter',()=>carouselPauseUntil=Date.now()+12000);
-  carouselStage.addEventListener('focusin',()=>carouselPauseUntil=Date.now()+12000);
-  renderCarousel();
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){carouselTimer=setInterval(()=>{if(Date.now()>=carouselPauseUntil)goCarousel(carouselIndex+1,false);},6500);}
+  const cardCounter = document.getElementById('cardCounter');
+  let carouselIndex = 0;
+  let pointerStartX = null;
+  let pointerMoved = false;
 
-  // Slim right-edge page progress cue for mobile users.
-  const scrollThumb=document.getElementById('pageScrollThumb');
-  function updatePageScrollCue(){
-    const maxScroll=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-    const track=112, thumb=28, progress=Math.min(1,Math.max(0,window.scrollY/maxScroll));
-    scrollThumb.style.transform=`translateY(${progress*(track-thumb)}px)`;
+  function renderCarousel() {
+    const n = carouselCards.length;
+    carouselCards.forEach((card, i) => {
+      card.classList.remove('is-active', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next', 'is-hidden');
+      const offset = (i - carouselIndex + n) % n;
+      if (offset === 0) card.classList.add('is-active');
+      else if (offset === 1) card.classList.add('is-next');
+      else if (offset === 2) card.classList.add('is-far-next');
+      else if (offset === n - 1) card.classList.add('is-prev');
+      else if (offset === n - 2) card.classList.add('is-far-prev');
+      else card.classList.add('is-hidden');
+      card.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
+    });
+    carouselDots.forEach((dot, i) => dot.classList.toggle('active', i === carouselIndex));
+    if (cardCounter) cardCounter.textContent = `${carouselIndex + 1} / ${n}`;
   }
-  window.addEventListener('scroll',updatePageScrollCue,{passive:true});
-  window.addEventListener('resize',updatePageScrollCue);
-  updatePageScrollCue();
+
+  function goCarousel(index) {
+    const n = carouselCards.length;
+    carouselIndex = ((index % n) + n) % n;
+    renderCarousel();
+  }
+
+  document.getElementById('carouselPrev').addEventListener('click', () => goCarousel(carouselIndex - 1));
+  document.getElementById('carouselNext').addEventListener('click', () => goCarousel(carouselIndex + 1));
+  carouselDots.forEach((dot, i) => dot.addEventListener('click', () => goCarousel(i)));
+
+  const carouselViewport = document.getElementById('resourceCarousel');
+  carouselViewport.addEventListener('pointerdown', (e) => {
+    pointerStartX = e.clientX;
+    pointerMoved = false;
+  });
+  carouselViewport.addEventListener('pointermove', (e) => {
+    if (pointerStartX !== null && Math.abs(e.clientX - pointerStartX) > 12) {
+      pointerMoved = true;
+    }
+  });
+  carouselViewport.addEventListener('pointerup', (e) => {
+    if (pointerStartX === null) return;
+    const dx = e.clientX - pointerStartX;
+    if (Math.abs(dx) > 40) {
+      goCarousel(carouselIndex + (dx < 0 ? 1 : -1));
+    }
+    pointerStartX = null;
+  });
+  carouselViewport.addEventListener('pointercancel', () => {
+    pointerStartX = null;
+    pointerMoved = false;
+  });
+
+  carouselCards.forEach((card, i) => {
+    card.addEventListener('click', (e) => {
+      if (pointerMoved) {
+        e.preventDefault();
+        pointerMoved = false;
+        return;
+      }
+      if (i !== carouselIndex) {
+        e.preventDefault();
+        goCarousel(i);
+      }
+    });
+  });
+
+  renderCarousel();
 
   function shareOnWhatsApp() {
-    const c = copy[currentLang] || copy.en;
+    const c = copy[currentLang] || copy.hi;
     const appUrl = 'https://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/';
     const message = `${c.shareMessage} ${appUrl}`;
-    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   }
 
   function setLang(lang) {
@@ -1143,44 +1098,52 @@ html, body { max-width:100%; overflow-x:hidden; }
     document.getElementById('heroBadge').textContent = c.heroBadge;
     document.getElementById('heroProgram').textContent = c.heroProgram;
     document.getElementById('heroDoctor').textContent = c.heroDoctor;
-    document.getElementById('shareBtn').title = c.shareText;
-    document.getElementById('shareCardTitle').textContent = c.shareCardTitle;
-    document.getElementById('shareCardSub').textContent = c.shareCardSub;
-    document.getElementById('carouselHint').textContent = c.carouselHint;
-    document.getElementById('shareBtn').setAttribute('aria-label', c.shareText);
-    document.getElementById('instTitle').textContent = c.instTitle;
-    document.getElementById('instSub').textContent = c.instSub;
     document.getElementById('secResources').textContent = c.secResources;
     document.getElementById('b1Title').textContent = c.b1Title;
     document.getElementById('b1Sub').textContent = c.b1Sub;
+    document.getElementById('b1Cta').textContent = c.b1Cta;
     document.getElementById('b2Title').textContent = c.b2Title;
     document.getElementById('b2Sub').textContent = c.b2Sub;
+    document.getElementById('b2Cta').textContent = c.b2Cta;
     document.getElementById('b3Title').textContent = c.b3Title;
     document.getElementById('b3Sub').textContent = c.b3Sub;
+    document.getElementById('b3Cta').textContent = c.b3Cta;
     document.getElementById('b4Title').textContent = c.b4Title;
     document.getElementById('b4Sub').textContent = c.b4Sub;
+    document.getElementById('b4Cta').textContent = c.b4Cta;
     document.getElementById('reviewTitle').textContent = c.reviewTitle;
     document.getElementById('reviewDesc').textContent = c.reviewDesc;
     document.getElementById('reviewBtnText').textContent = c.reviewBtnText;
-    document.getElementById('reviewNote').textContent = c.reviewNote;
-    document.getElementById('secContact').textContent = c.secContact;
+    document.getElementById('shareCardTitle').textContent = c.shareCardTitle;
+    document.getElementById('shareCardSub').textContent = c.shareCardSub;
+    document.getElementById('shareCta').textContent = c.shareCta;
+    document.getElementById('carouselHint').textContent = c.carouselHint;
+    document.getElementById('instTitle').textContent = c.instTitle;
+    document.getElementById('instSub').textContent = c.instSub;
     document.getElementById('hospBox').innerHTML = c.hospBox;
     document.getElementById('mapBtn').textContent = c.mapBtn;
     document.getElementById('ambBtn').textContent = c.ambBtn;
     document.getElementById('footerNote').textContent = c.footerNote;
+    document.getElementById('updateBannerText').textContent = c.updateReady;
+    document.getElementById('updateNowBtn').textContent = c.updateBtn;
 
     const sb = document.getElementById('sizeBtn');
     if (sb) sb.title = lang === 'hi' ? 'अक्षर का आकार' : 'Text size';
+
     saveHubState();
     updateResourceLinks(lang);
     updateInstallCopy();
   }
 
   function updateResourceLinks(lang) {
-    const pages = ['book.html', 'check.html', 'care.html'];
-    pages.forEach((page) => {
-      const link = document.querySelector('a[href^="./' + page + '"]');
-      if (link) link.href = './' + page + '?lang=' + encodeURIComponent(lang);
+    const map = [
+      ['cardLinkBook', './book.html'],
+      ['cardLinkCheck', './check.html'],
+      ['cardLinkCare', './care.html']
+    ];
+    map.forEach(([id, base]) => {
+      const el = document.getElementById(id);
+      if (el) el.href = `${base}?lang=${encodeURIComponent(lang)}`;
     });
   }
 
@@ -1211,9 +1174,7 @@ html, body { max-width:100%; overflow-x:hidden; }
   document.getElementById('btnHi').setAttribute('aria-label', 'हिंदी');
   document.getElementById('btnEn').setAttribute('aria-label', 'English');
 
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-  }
+  /* PWA Install & iOS Guide */
   let deferredPrompt;
   const installCard = document.getElementById('installCard');
   const installBtn = document.getElementById('installBtn');
@@ -1223,29 +1184,26 @@ html, body { max-width:100%; overflow-x:hidden; }
     window.navigator.standalone === true;
 
   function updateInstallCopy() {
-    const appleDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const standalone = window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone === true;
-    if (!appleDevice || standalone) return;
-    const card = document.getElementById('installCard');
-    const button = document.getElementById('installBtn');
-    if (!card || !button) return;
-    card.style.display = 'flex';
-    document.getElementById('instTitle').textContent = currentLang === 'hi'
-      ? '📲 iPhone / iPad पर ऐप जोड़ें'
-      : '📲 Add Dil Ka Doctor to iPhone / iPad';
-    document.getElementById('instSub').textContent = currentLang === 'hi'
-      ? 'Safari में Share बटन दबाकर “Add to Home Screen” चुनें'
-      : 'In Safari, tap Share, then choose “Add to Home Screen”.';
-    button.textContent = currentLang === 'hi' ? 'जोड़ने का तरीका' : 'How to Add';
+    if (isAppleMobile && !isStandalone) {
+      installCard.style.display = 'flex';
+      document.getElementById('instTitle').textContent = currentLang === 'hi'
+        ? '📲 iPhone / iPad पर ऐप जोड़ें'
+        : '📲 Add Dil Ka Doctor to iPhone / iPad';
+      document.getElementById('instSub').textContent = currentLang === 'hi'
+        ? 'Safari में Share बटन दबाकर “Add to Home Screen” चुनें'
+        : 'In Safari, tap Share, then choose “Add to Home Screen”.';
+      installBtn.textContent = currentLang === 'hi' ? 'जोड़ने का तरीका' : 'How to Add';
+    } else if (deferredPrompt) {
+      installCard.style.display = 'flex';
+      installBtn.textContent = currentLang === 'hi' ? 'Install App' : 'Install App';
+    }
   }
 
   updateInstallCopy();
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    installCard.style.display = 'flex';
+    updateInstallCopy();
   });
 
   let iosGuideStep = 0;
@@ -1297,10 +1255,12 @@ html, body { max-width:100%; overflow-x:hidden; }
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden','true');
   }
-  document.getElementById('iosGuideClose').addEventListener('click',closeIOSGuide);
-  document.getElementById('iosGuideBack').addEventListener('click',()=>{if(iosGuideStep>0){iosGuideStep--;renderIOSGuide();}});
-  document.getElementById('iosGuideNext').addEventListener('click',()=>{if(iosGuideStep<3){iosGuideStep++;renderIOSGuide();}else closeIOSGuide();});
-  document.getElementById('iosGuide').addEventListener('click',(e)=>{if(e.target.id==='iosGuide')closeIOSGuide();});
+  if (document.getElementById('iosGuideClose')) {
+    document.getElementById('iosGuideClose').addEventListener('click', closeIOSGuide);
+    document.getElementById('iosGuideBack').addEventListener('click', () => { if (iosGuideStep > 0) { iosGuideStep--; renderIOSGuide(); } });
+    document.getElementById('iosGuideNext').addEventListener('click', () => { if (iosGuideStep < 3) { iosGuideStep++; renderIOSGuide(); } else closeIOSGuide(); });
+    document.getElementById('iosGuide').addEventListener('click', (e) => { if (e.target.id === 'iosGuide') closeIOSGuide(); });
+  }
 
   installBtn.addEventListener('click', async () => {
     if (isAppleMobile && !isStandalone) {
@@ -1313,79 +1273,79 @@ html, body { max-width:100%; overflow-x:hidden; }
     deferredPrompt = null;
     installCard.style.display = 'none';
   });
-</script>
 
-<script>
-/* Dil Ka Doctor: quiet PWA update checks.
-   Checks at startup, when the app returns to the foreground, and at least every 24 hours.
-   A newly activated worker refreshes the page only after the user returns from background. */
-(function () {
-  if (!('serviceWorker' in navigator)) return;
-  var registration = null;
-  var updatePending = false;
-  var wasHidden = document.visibilityState === 'hidden';
-  var reloadKey = 'dkd-sw-reloaded';
+  /* Automatic PWA Update Mechanism (On Load, Resume & Every 24 Hours) */
+  let swRegistration = null;
+  let pendingUpdateWorker = null;
+  const updateBanner = document.getElementById('updateBanner');
+  const updateNowBtn = document.getElementById('updateNowBtn');
 
-  function safeReloadOnReturn() {
-    if (updatePending && wasHidden && document.visibilityState === 'visible') {
-      updatePending = false;
-      if (sessionStorage.getItem(reloadKey) !== '1') {
-        sessionStorage.setItem(reloadKey, '1');
-        window.location.reload();
-      }
+  function showUpdateReady(worker) {
+    pendingUpdateWorker = worker || (swRegistration && swRegistration.waiting);
+    if (pendingUpdateWorker) {
+      updateBanner.classList.add('show');
     }
   }
 
-  navigator.serviceWorker.addEventListener('controllerchange', function () {
-    updatePending = true;
-    safeReloadOnReturn();
-  });
-
-  function checkForUpdate() {
-    if (!registration || !navigator.onLine) return;
-    var now = Date.now();
-    var last = Number(localStorage.getItem('dkd-last-update-check') || 0);
-    if (now - last >= 24 * 60 * 60 * 1000) {
-      localStorage.setItem('dkd-last-update-check', String(now));
-      registration.update().catch(function () {});
+  function triggerSafeUpdate() {
+    const worker = pendingUpdateWorker || (swRegistration && swRegistration.waiting);
+    if (worker) {
+      worker.postMessage({ type: 'SKIP_WAITING' });
     } else {
-      /* Still ask the browser to check when the app is opened or resumed. */
-      registration.update().catch(function () {});
+      window.location.reload();
     }
   }
 
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js')
-      .then(function (reg) {
-        registration = reg;
-        checkForUpdate();
-        reg.addEventListener('updatefound', function () {
-          var installing = reg.installing;
+  updateNowBtn.addEventListener('click', triggerSafeUpdate);
+
+  async function checkForAppUpdate() {
+    if (swRegistration && typeof swRegistration.update === 'function') {
+      try {
+        await swRegistration.update();
+      } catch (e) {}
+    }
+  }
+
+  if ('serviceWorker' in navigator) {
+    let refreshingForUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshingForUpdate) return;
+      refreshingForUpdate = true;
+      window.location.reload();
+    });
+
+    window.addEventListener('load', async () => {
+      try {
+        swRegistration = await navigator.serviceWorker.register('./sw.js');
+        if (swRegistration.waiting) {
+          showUpdateReady(swRegistration.waiting);
+        }
+        swRegistration.addEventListener('updatefound', () => {
+          const installing = swRegistration.installing;
           if (!installing) return;
-          installing.addEventListener('statechange', function () {
+          installing.addEventListener('statechange', () => {
             if (installing.state === 'installed' && navigator.serviceWorker.controller) {
-              /* The worker activates itself; reload is deferred until the next return. */
-              updatePending = true;
+              showUpdateReady(installing);
             }
           });
         });
-      }).catch(function () {});
-  });
+        checkForAppUpdate();
+      } catch (e) {}
+    });
 
-  window.addEventListener('pageshow', checkForUpdate);
-  window.addEventListener('focus', checkForUpdate);
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') {
-      wasHidden = true;
-      sessionStorage.removeItem(reloadKey);
-    } else {
-      checkForUpdate();
-      if (wasHidden) safeReloadOnReturn();
-      wasHidden = false;
-    }
-  });
-})();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkForAppUpdate();
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      checkForAppUpdate();
+    });
+
+    // Periodic check every 24 hours while active
+    setInterval(checkForAppUpdate, 24 * 60 * 60 * 1000);
+  }
 </script>
-
 </body>
 </html>
