@@ -504,7 +504,7 @@
 
     <section class="hero">
       <div class="hero-badge" id="heroBadge">✦ दिल का डॉक्टर • Dil Ka Doctor</div>
-      <div class="doc-name">Awareness program by Dr. Himanshu Parashar</div>
+      <div class="doc-name" id="docName">जागरूकता कार्यक्रम — डॉ. हिमांशु पाराशर</div>
       
     </section>
 
@@ -608,6 +608,7 @@
     hi: {
       topBrand: "दिल का डॉक्टर • Dr. Himanshu",
       heroBadge: "✦ दिल का डॉक्टर • Dil Ka Doctor",
+      docName: "जागरूकता कार्यक्रम — डॉ. हिमांशु पाराशर",
       shareText: "WhatsApp पर साझा करें",
       shareMessage: "दिल का डॉक्टर – Dr. Himanshu Parashar का Heart Health Awareness ऐप देखें:",
       heroSub: "",
@@ -631,6 +632,7 @@
     en: {
       topBrand: "Dil Ka Doctor • Dr. Himanshu",
       heroBadge: "✦ Dil Ka Doctor • Heart Health Awareness",
+      docName: "Awareness Program by Dr. Himanshu Parashar",
       shareText: "Share on WhatsApp",
       shareMessage: "Explore Dil Ka Doctor – the heart health awareness app by Dr. Himanshu Parashar:",
       heroSub: "",
@@ -684,6 +686,7 @@
     const c = copy[lang];
     document.getElementById('topBrand').textContent = c.topBrand;
     document.getElementById('heroBadge').textContent = c.heroBadge;
+    document.getElementById('docName').textContent = c.docName;
     document.getElementById('shareBtn').title = c.shareText;
     document.getElementById('shareBtn').setAttribute('aria-label', c.shareText);
     document.getElementById('heroSub').textContent = '';
