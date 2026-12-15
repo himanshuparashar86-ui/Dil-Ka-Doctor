@@ -316,18 +316,24 @@
     flex: 1;
     max-width: 72px;
     height: 1.5px;
-    background: linear-gradient(90deg, transparent, #6CAFA3);
+    background: linear-gradient(90deg, transparent, #FAF8F3);
   }
 
   .section-heading-line.right {
-    background: linear-gradient(270deg, transparent, #6CAFA3);
+    background: linear-gradient(270deg, transparent, #FAF8F3);
   }
 
   .section-heading-text {
-    font-size: calc(1.12rem * var(--font-scale));
+    font-size: calc(1.16rem * var(--font-scale));
     font-weight: 800;
-    color: #0E3742;
-    letter-spacing: -0.01em;
+    color: #FAF8F3;
+    background: linear-gradient(135deg, #142C3D 0%, #00646B 100%);
+    border: 1.5px solid #75C9B5;
+    padding: 5px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(20, 44, 61, 0.22);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    letter-spacing: 0.01em;
     white-space: nowrap;
   }
 
@@ -741,6 +747,336 @@
   }
 
 
+
+.ios-guide-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 25, 36, 0.72);
+  backdrop-filter: blur(5px);
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.ios-guide-backdrop.open {
+  display: flex;
+}
+.ios-guide-dialog {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: 90vh;
+  overflow: auto;
+  background: #F7F1E7;
+  border: 2px solid #75C9B5;
+  border-radius: 22px;
+  padding: 22px 18px 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  color: #142C3D;
+  text-align: center;
+}
+.ios-guide-close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: none;
+  background: #E2F2EE;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+  line-height: 1;
+  color: #142C3D;
+  cursor: pointer;
+}
+.ios-guide-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #00646B;
+  margin-bottom: 6px;
+}
+.ios-guide-dialog h2 {
+  font-size: 1.24rem;
+  line-height: 1.25;
+  color: #142C3D;
+  margin-bottom: 6px;
+}
+.ios-guide-intro {
+  font-size: 0.88rem;
+  color: #384F5E;
+  margin-bottom: 12px;
+}
+.ios-guide-progress {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 10px 0 14px;
+}
+.ios-guide-progress span {
+  height: 5px;
+  width: 36px;
+  border-radius: 8px;
+  background: #CBE2DC;
+}
+.ios-guide-progress span.active {
+  background: #00646B;
+}
+.ios-guide-visual {
+  height: 170px;
+  border-radius: 16px;
+  background: #EEF8F5;
+  border: 1px solid #BFE3D8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.ios-mock-phone {
+  width: 128px;
+  height: 152px;
+  border: 4px solid #142C3D;
+  border-radius: 20px;
+  background: #FFFFFF;
+  position: relative;
+  padding: 14px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.ios-mock-notch {
+  width: 38px;
+  height: 6px;
+  border-radius: 6px;
+  background: #142C3D;
+}
+.ios-mock-top {
+  font-size: 9px;
+  color: #384F5E;
+  font-weight: 700;
+}
+.ios-mock-page {
+  width: 100%;
+  height: 76px;
+  border-radius: 8px;
+  background: #E8F6F2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #00646B;
+  font-weight: 800;
+  font-size: 10px;
+  gap: 3px;
+}
+.ios-mock-heart {
+  font-size: 22px;
+  color: #9E1B32;
+}
+.ios-mock-toolbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  color: #00646B;
+  font-size: 14px;
+  font-weight: 800;
+}
+.ios-mock-menu {
+  width: 168px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 8px 20px rgba(20, 44, 61, 0.14);
+  text-align: left;
+  font-size: 11px;
+  color: #142C3D;
+}
+.ios-mock-menu div {
+  padding: 6px;
+  border-bottom: 1px solid #EAF0EF;
+}
+.ios-mock-menu div:last-child {
+  border-bottom: none;
+}
+.ios-mock-menu .chosen {
+  background: #DDF3EC;
+  border-radius: 7px;
+  color: #00646B;
+  font-weight: 800;
+}
+.ios-guide-pointer {
+  color: #9E1B32;
+  font-weight: 900;
+}
+.ios-guide-stepcount {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #00646B;
+  text-transform: uppercase;
+}
+.ios-guide-dialog h3 {
+  font-size: 1.06rem;
+  margin: 4px 0;
+  color: #142C3D;
+}
+.ios-guide-dialog #iosGuideStepText {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #384F5E;
+  margin: 0 auto 12px;
+  max-width: 340px;
+}
+.ios-guide-actions {
+  display: flex;
+  gap: 10px;
+}
+.ios-guide-actions button {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.ios-guide-secondary {
+  background: #E2ECE9;
+  color: #142C3D;
+}
+.ios-guide-secondary:disabled {
+  opacity: 0.4;
+}
+.ios-guide-primary {
+  background: #00646B;
+  color: #FFFFFF;
+}
+.ios-guide-note {
+  font-size: 0.75rem;
+  color: #52666B;
+  margin-top: 10px;
+  line-height: 1.35;
+}
+
+/* Lower Clinic, Credentials, Address, Location & WhatsApp Message Card */
+.lower-clinic-card {
+  margin-top: 12px;
+  background: linear-gradient(145deg, #142C3D 0%, #00585E 100%);
+  color: #F7F1E7;
+  border: 2px solid #75C9B5;
+  border-radius: 20px;
+  padding: 16px 16px 18px;
+  box-shadow: 0 14px 30px rgba(10, 44, 56, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.doc-profile-header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.doc-profile-name {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+  font-size: calc(1.18rem * var(--font-scale));
+  font-weight: 800;
+  color: #75C9B5;
+  line-height: 1.25;
+}
+
+.doc-profile-deg {
+  font-size: calc(0.86rem * var(--font-scale));
+  color: #FFFFFF;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.doc-profile-affil {
+  font-size: calc(0.8rem * var(--font-scale));
+  font-weight: 700;
+  color: #B7EFE4;
+  line-height: 1.4;
+}
+
+.hospital-address-box {
+  background: rgba(247, 241, 231, 0.1);
+  border: 1px solid rgba(117, 201, 181, 0.35);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: calc(0.86rem * var(--font-scale));
+  color: #F7F1E7;
+  line-height: 1.55;
+}
+
+.wa-direct-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #15803D;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: calc(0.92rem * var(--font-scale));
+  border: 1.5px solid #86EFAC;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.wa-direct-btn:hover {
+  background: #166534;
+  transform: translateY(-1px);
+}
+
+.lower-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+.lower-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 9px 8px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: calc(0.76rem * var(--font-scale));
+  line-height: 1.22;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.btn-call-clinic {
+  background: #00646B;
+  color: #FFFFFF;
+  border: 1.5px solid #75C9B5;
+}
+
+.btn-loc-map {
+  background: #F7F1E7;
+  color: #142C3D;
+  border: 1.5px solid #75C9B5;
+}
+
+.btn-amb-112 {
+  background: #F9ECEF;
+  color: #9E1B32;
+  border: 1.5px solid #9E1B32;
+}
+
 </style>
 </head>
 <body>
@@ -889,7 +1225,7 @@
         <button class="p-card pos-left-1" data-card="5" id="shareBtn" type="button" onclick="shareOnWhatsApp()">
           <div class="card-art-ring">📲</div>
           <div class="card-body-block">
-            <h3 class="card-heading" id="shareCardTitle">Share “Dil Ka Doctor”</h3>
+            <h3 class="card-heading" id="shareCardTitle">Share on WhatsApp</h3>
             <p class="card-sub" id="shareCardSub">इस उपयोगी जानकारी को अपने परिजनों के साथ साझा करें</p>
             <ul class="tick-list" id="b6Ticks">
               <li><span class="tick-mark">✓</span><span id="t6a">परिवार व मित्रों को भेजें</span></li>
@@ -935,19 +1271,24 @@
       </div>
     </section>
 
-    <!-- Clinic & Emergency Strip -->
-    <section class="clinic-meta-bar" aria-label="Clinic & Emergency">
-      <div id="clinicMetaText">
-        <strong>Dr. Himanshu Parashar</strong> • MBBS, MD, DrNB (Cardiology) • Mon–Sat
+    <!-- Lower Portion: Doctor Credentials, Affiliations, Hospital Address, WhatsApp Message & Location -->
+    <section class="lower-clinic-card" aria-label="Doctor Credentials, Hospital Address & Contact">
+      <div class="doc-profile-header">
+        <div class="doc-profile-name">Dr. Himanshu Parashar</div>
+        <div class="doc-profile-deg">MBBS, MD (Medicine), DrNB (Cardiology) • Senior Consultant &amp; Interventional Cardiologist</div>
+        <div class="doc-profile-affil">Affiliations: MCSI • MACC • IMA Karnal &nbsp;|&nbsp; HMC: HN-22695</div>
       </div>
-      <div class="clinic-meta-links">
-        <a href="tel:8901431430">📞 890-143-1430</a>
-        <a id="mapLink" href="https://www.google.com/maps/place/Dr+Himanshu+Parashar+%7C+Cardiologist/@29.6945204,76.9933184,19z/data=!3m1!4b1!4m6!3m5!1s0x390e7bcde8e76f21:0x92b9b74e118852f8!8m2!3d29.6945192!4d76.9939621!16s%2Fg%2F11msm04ndh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" id="mapLabel">📍 Map</a>
-        <a href="tel:112" style="color:#8F1D32;" id="ambLabel">🚑 112 / 108</a>
+
+      <div class="hospital-address-box" id="hospBox"><strong>Gajraj Hospital</strong><br>Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand hotel), Karnal 132001<br>सोमवार – शनिवार (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab</div>
+<div class="lower-action-grid">
+        <a class="lower-action-btn btn-call-clinic" href="tel:8901431430" id="callDrBtn" aria-label="Call Dr. Himanshu 890-143-1430">📞 Call Dr. Himanshu</a>
+        <a class="lower-action-btn btn-loc-map" id="mapLink" href="https://www.google.com/maps/place/Dr+Himanshu+Parashar+%7C+Cardiologist/@29.6945204,76.9933184,19z/data=!3m1!4b1!4m6!3m5!1s0x390e7bcde8e76f21:0x92b9b74e118852f8!8m2!3d29.6945192!4d76.9939621!16s%2Fg%2F11msm04ndh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" id="mapLabel">📍 Hospital Address</a>
+        <a class="lower-action-btn btn-amb-112" href="tel:112" id="ambLabel">🚑 Call 112 / 108</a>
       </div>
     </section>
 
   </div>
+</main></div>
 </main>
 
 <div class="ios-guide-backdrop" id="iosGuide" aria-hidden="true">
@@ -1010,8 +1351,8 @@
       t5b: "ईमानदार सुझाव दें",
       t5c: "मरीज़ मार्गदर्शन में सहायक",
       reviewBtnText: "समीक्षा लिखें",
-      shareCardTitle: "Share “Dil Ka Doctor”",
-      shareCardSub: "दिल की सेहत की उपयोगी जानकारी और ऐप अपने परिवार व मित्रों तक पहुँचाएँ।",
+      shareCardTitle: "Share on WhatsApp",
+      shareCardSub: "इस उपयोगी जानकारी को अपने परिजनों के साथ साझा करें",
       t6a: "परिवार व मित्रों को भेजें",
       t6b: "जागरूकता बढ़ाने में मदद",
       t6c: "एक टैप में WhatsApp शेयर",
@@ -1023,8 +1364,10 @@
       tr1: "विश्वसनीय<br>जानकारी",
       tr2: "रोगी-हितैषी<br>(Patient-Friendly)",
       tr3: "दिल की बेहतर<br>सेहत के लिए",
-      mapLabel: "📍 नक्शा देखें",
-      ambLabel: "🚑 एम्बुलेंस 112 / 108",
+      hospBox: "<strong>Gajraj Hospital</strong><br>Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand hotel), Karnal 132001<br>सोमवार – शनिवार (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab",
+      mapLabel: "📍 Hospital Address",
+      callDrBtn: "📞 Call Dr. Himanshu",
+      ambLabel: "🚑 Call 112 / 108",
       updateReady: "नया अपडेट तैयार है • New version ready",
       updateBtn: "Update Now"
     },
@@ -1035,38 +1378,38 @@
       heroDoctor: "Dr. Himanshu Parashar",
       secResources: "Patient Resources & Guides",
       b1Title: "Dil Ki Baatein",
-      b1Sub: "दिल से जुड़ी पूरी जानकारी आसान भाषा में",
-      t1a: "दिल के दौरे से बचाव",
-      t1b: "ज़रूरी जाँचें",
-      t1c: "स्टेंट (Stent) की जानकारी और देखभाल",
-      t1d: "और दिल की सेहत के टिप्स",
-      b1Cta: "जानकारी पढ़ें",
+      b1Sub: "Complete heart health guide in simple language",
+      t1a: "Heart attack prevention",
+      t1b: "Essential cardiac tests",
+      t1c: "Stent (PTCA) facts & care",
+      t1d: "Daily heart-healthy tips",
+      b1Cta: "Read Guide",
       b2Title: "Check Your Heart Health",
-      b2Sub: "कुछ सरल सवालों के जवाब देकर अपने हृदय के जोखिम को जानें",
+      b2Sub: "Answer simple questions to check your heart risk",
       t2a: "Symptom & risk check",
       t2b: "ECG, ECHO & TMT guidance",
       t2c: "Bilingual Hindi & English",
       b2Cta: "Start Check",
       b3Title: "PTCA & Stent Care",
-      b3Sub: "एंजियोप्लास्टी (स्टेंट) के बाद देखभाल और स्वस्थ जीवन के सुझाव",
+      b3Sub: "Post-angioplasty care & healthy recovery tips",
       t3a: "Daily medicine adherence",
       t3b: "Wrist/groin & walk guide",
       t3c: "Emergency warning signs",
       b3Cta: "Care Guide",
       b4Title: "Official Website",
-      b4Sub: "अधिक जानकारी, लेख और अन्य उपयोगी संसाधन",
+      b4Sub: "More articles, services & clinic resources",
       t4a: "Dr. Himanshu Parashar profile",
       t4b: "Cardiology services",
       t4c: "Clinic contact details",
       b4Cta: "Visit Website",
       reviewTitle: "Patient Feedback",
-      reviewDesc: "अपने अनुभव और सुझाव हमसे साझा करें",
+      reviewDesc: "Share your experience and feedback with us",
       t5a: "Share Google Review",
       t5b: "Give honest feedback",
       t5c: "Helps guide patients",
       reviewBtnText: "Write Review",
-      shareCardTitle: "Share “Dil Ka Doctor”",
-      shareCardSub: "Share this heart-health app with your family and friends.",
+      shareCardTitle: "Share on WhatsApp",
+      shareCardSub: "Share this helpful guide with family & friends",
       t6a: "Share with family & friends",
       t6b: "Spread heart awareness",
       t6c: "Instant WhatsApp share",
@@ -1078,8 +1421,10 @@
       tr1: "विश्वसनीय<br>जानकारी",
       tr2: "रोगी-हितैषी<br>(Patient-Friendly)",
       tr3: "दिल की बेहतर<br>सेहत के लिए",
-      mapLabel: "📍 Map",
-      ambLabel: "🚑 112 / 108",
+      hospBox: "<strong>Gajraj Hospital</strong><br>Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand hotel), Karnal 132001<br>Monday – Saturday (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab",
+      mapLabel: "📍 Hospital Address",
+      callDrBtn: "📞 Call Dr. Himanshu",
+      ambLabel: "🚑 Call 112 / 108",
       updateReady: "New version ready • नया अपडेट उपलब्ध है",
       updateBtn: "Update Now"
     }
@@ -1174,7 +1519,7 @@
     document.getElementById('btnEn').classList.toggle('active', lang === 'en');
 
     const c = copy[lang] || copy.en;
-    const idsToHtml = ['heroProgram', 'tr1', 'tr2', 'tr3'];
+    const idsToHtml = ['heroProgram', 'tr1', 'tr2', 'tr3', 'hospBox'];
     Object.keys(c).forEach((key) => {
       const el = document.getElementById(key);
       if (!el) return;
