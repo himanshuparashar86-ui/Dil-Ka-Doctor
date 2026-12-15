@@ -42,3 +42,12 @@ The service-worker cache version is v5 so deployed clients can refresh the updat
 
 
 Version 7: Fixed language switching on the home page. Removed a JavaScript reference to a missing heroSub element that stopped setLang() before patient-resource labels could update. Cache version bumped to v7.
+
+
+## Premium Dil Kumar update
+- Updated 3D heart mascot app icon assets (192, 512, Apple touch, favicon).
+- Added matching in-app Dil Kumar mascot artwork.
+- Home screen WhatsApp share action moved below the content; A+ remains in the header.
+- Home hero now clearly identifies the program as an initiative by Dr. Himanshu Parashar.
+- Home resource cards use a consistent Android-first height, spacing and text clamp.
+- Service worker cache version bumped to v15.

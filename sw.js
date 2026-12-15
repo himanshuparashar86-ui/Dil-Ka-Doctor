@@ -1,8 +1,8 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v14-unified-brand';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v15-dil-kumar-premium';
 const APP_SHELL = [
   './', './index.html', './book.html', './check.html', './care.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './apple-touch-icon.png', './favicon-64.png'
+  './apple-touch-icon.png', './favicon-64.png', './dil-kumar-mascot.png', './icon-master.png'
 ];
 
 self.addEventListener('install', event => {
