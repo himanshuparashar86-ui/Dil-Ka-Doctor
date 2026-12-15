@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v32-android-install-fixed';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v25-hospital-address-label';
 const APP_SHELL = [
   './', './index.html', './book.html', './check.html', './care.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
