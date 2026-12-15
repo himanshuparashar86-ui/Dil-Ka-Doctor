@@ -62,3 +62,13 @@ Version 7: Fixed language switching on the home page. Removed a JavaScript refer
 - Preserved the bilingual Hindi/English content, existing resource destinations, Google review link, WhatsApp sharing, and PWA install guidance.
 - Applied compact, consistent Android-first header refinements to the booklet, heart-check, and post-PTCA pages.
 - Updated the service-worker cache version so installed copies can fetch this release.
+
+
+## Android installation reliability (v32)
+- The Install App card is now visible on Android even when Chrome does not dispatch `beforeinstallprompt`.
+- When the native prompt is available, the button launches it.
+- If it is unavailable, the button explains the Chrome menu route: ⋮ → Install app / Add to Home screen.
+- iPhone/iPad Safari installation guidance is preserved.
+- Service-worker cache name bumped to v32 to refresh installed copies after deployment.
+
+Use the published HTTPS URL in Google Chrome on Android. If the app is already installed, the install card is intentionally hidden in standalone mode.
