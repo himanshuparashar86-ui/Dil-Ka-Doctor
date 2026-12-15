@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi"> 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -657,7 +657,7 @@
 
   function shareOnWhatsApp() {
     const c = copy[currentLang] || copy.en;
-    const appUrl = window.location.href.split('#')[0];
+    const appUrl = 'https://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/';
     const message = `${c.shareMessage} ${appUrl}`;
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
