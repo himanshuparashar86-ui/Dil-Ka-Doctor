@@ -1273,12 +1273,7 @@
         Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana<br>
         सोमवार – शनिवार (Mon–Sat) • 24×7 Cardiac Emergency &amp; Cath Lab • 📱 <strong>890-143-1430</strong>
       </div>
-
-      <a class="wa-direct-btn" id="waMessageBtn" href="https://wa.me/918901431430?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Dr.%20Himanshu%20Parashar%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%B9%E0%A5%83%E0%A4%A6%E0%A4%AF%20%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A5%8D%E0%A4%AF%20%E0%A4%AA%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%B6%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A4%82%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%95%20%E0%A4%95%E0%A4%B0%20%E0%A4%B0%E0%A4%B9%E0%A4%BE/%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener noreferrer">
-        <span id="waDirectLabel">💬 WhatsApp पर संदेश भेजें (890-143-1430)</span>
-      </a>
-
-      <div class="lower-action-grid">
+<div class="lower-action-grid">
         <a class="lower-action-btn btn-call-clinic" href="tel:8901431430">📞 890-143-1430</a>
         <a class="lower-action-btn btn-loc-map" id="mapLink" href="https://www.google.com/maps/place/Dr+Himanshu+Parashar+%7C+Cardiologist/@29.6945204,76.9933184,19z/data=!3m1!4b1!4m6!3m5!1s0x390e7bcde8e76f21:0x92b9b74e118852f8!8m2!3d29.6945192!4d76.9939621!16s%2Fg%2F11msm04ndh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" id="mapLabel">📍 Location Map</a>
         <a class="lower-action-btn btn-amb-112" href="tel:112" id="ambLabel">🚑 112 / 108</a>
@@ -1363,7 +1358,6 @@
       tr2: "रोगी-हितैषी<br>(Patient-Friendly)",
       tr3: "दिल की बेहतर<br>सेहत के लिए",
       hospBox: "<strong>Gajraj Hospital, Karnal</strong> (Managed by Syros Healthcare)<br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana<br>सोमवार – शनिवार (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab • 📱 <strong>890-143-1430</strong>",
-      waDirectLabel: "💬 WhatsApp पर संदेश भेजें (890-143-1430)",
       mapLabel: "📍 लोकेशन मैप",
       ambLabel: "🚑 एम्बुलेंस 112 / 108",
       updateReady: "नया अपडेट तैयार है • New version ready",
@@ -1420,7 +1414,6 @@
       tr2: "रोगी-हितैषी<br>(Patient-Friendly)",
       tr3: "दिल की बेहतर<br>सेहत के लिए",
       hospBox: "<strong>Gajraj Hospital, Karnal</strong> (Managed by Syros Healthcare)<br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana<br>Monday – Saturday (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab • 📱 <strong>890-143-1430</strong>",
-      waDirectLabel: "💬 Message Dr. Himanshu on WhatsApp",
       mapLabel: "📍 Location Map",
       ambLabel: "🚑 112 / 108",
       updateReady: "New version ready • नया अपडेट उपलब्ध है",
@@ -1517,7 +1510,7 @@
     document.getElementById('btnEn').classList.toggle('active', lang === 'en');
 
     const c = copy[lang] || copy.en;
-    const idsToHtml = ['heroProgram', 'tr1', 'tr2', 'tr3'];
+    const idsToHtml = ['heroProgram', 'tr1', 'tr2', 'tr3', 'hospBox'];
     Object.keys(c).forEach((key) => {
       const el = document.getElementById(key);
       if (!el) return;
