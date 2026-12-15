@@ -544,6 +544,96 @@
     }
   }
 
+
+  /* Minimal premium resource system */
+  .hero { padding: 34px 22px 30px; }
+  .hero-program {
+    color: rgba(245,250,248,.88);
+    font-size: clamp(1.05rem, 3.5vw, 1.35rem);
+    font-weight: 650;
+    letter-spacing: .02em;
+    margin: 8px 0 18px;
+  }
+  .doc-name { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .hero-nameplate {
+    display:inline-flex; align-items:center; justify-content:center; gap:12px;
+    max-width:100%; padding:11px 22px;
+    border:1px solid rgba(201,151,153,.85); border-radius:14px;
+    background:linear-gradient(180deg,#fffaf2 0%,#f5e9dc 100%);
+    color:#842b3b; font-weight:800;
+    font-size:clamp(1.2rem,4.4vw,1.85rem);
+    letter-spacing:-.02em;
+    box-shadow:0 3px 0 rgba(90,35,45,.10);
+  }
+  .hero-heart { font-size:1.25em; line-height:1; color:#9a3447; }
+  .portal-btn {
+    border-width:1px; border-radius:17px; padding:17px 16px;
+    box-shadow:0 3px 12px rgba(20,44,61,.045);
+    min-height:138px;
+  }
+  .portal-btn:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(20,44,61,.075); }
+  .portal-title { font-weight:750; letter-spacing:-.015em; }
+  .portal-sub { line-height:1.48; }
+  .portal-icon {
+    width:54px; height:54px; border-radius:15px;
+    box-shadow:none; font-size:1.65rem;
+  }
+  .portal-arrow { width:42px; height:42px; min-width:42px; border-radius:13px; }
+  .portal-btn.book-card {
+    min-height:138px; padding:17px 16px 17px 18px;
+    border:1px solid #d8bfc0; border-left:5px solid #8f2635;
+    border-radius:16px; background:#fbf6ef;
+    box-shadow:0 3px 12px rgba(80,38,43,.045);
+  }
+  .portal-btn.book-card::after { content:none; }
+  .portal-btn.book-card .portal-icon {
+    width:54px;height:54px;border-radius:14px;
+    background:#f4e7e5;border:1px solid #dfc4c5;box-shadow:none;
+  }
+  .portal-btn.book-card .portal-sub { color:#64585a; }
+  .portal-btn.assessment-card {
+    min-height:138px; border:1px solid #b9dcd2;
+    border-radius:16px; background:#f0f8f5; box-shadow:0 3px 12px rgba(0,100,107,.045);
+  }
+  .portal-btn.assessment-card .portal-icon {
+    width:54px;height:54px;border-radius:14px;
+    background:#e0f1eb;border:1px solid #b7ddd1;
+  }
+  .portal-btn.assessment-card .portal-sub { color:#506766; }
+
+  .portal-btn.care-card {
+    background:#f3f6fb; border:1px solid #cbd8e9;
+    box-shadow:0 3px 12px rgba(49,93,145,.045);
+  }
+  .portal-btn.care-card .portal-icon { background:#e7eef8;border:1px solid #cfdaea;color:#315d91; }
+  .portal-btn.care-card .portal-title { color:#315d91; }
+  .portal-btn.care-card .portal-arrow { background:#315d91; }
+
+  .portal-btn.website-card {
+    background:#faf6ed; border:1px solid #e6d7b9;
+    box-shadow:0 3px 12px rgba(166,106,34,.04);
+  }
+  .portal-btn.website-card .portal-icon { background:#f5ecd9;border:1px solid #e8d8b7;color:#9a6a2c; }
+  .portal-btn.website-card .portal-title { color:#926326; }
+  .portal-btn.website-card .portal-arrow { background:#926326; }
+
+  .portal-btn.feedback-card {
+    background:#f7f4fa; border:1px solid #ddd1e9;
+    box-shadow:0 3px 12px rgba(121,81,161,.04);
+  }
+  .portal-btn.feedback-card .portal-icon { background:#eee7f5;border:1px solid #d9c9e8;color:#7951a1; }
+  .portal-btn.feedback-card .portal-title { color:#7951a1; }
+  .portal-btn.feedback-card .portal-arrow { background:#7951a1; }
+  .feedback-card .portal-domain { display:inline-block; margin-top:8px; color:#7951a1; font-size:.82rem; font-weight:750; }
+  .feedback-card .review-note { margin-top:5px; color:#756b7d; font-size:.72rem; line-height:1.35; }
+
+  @media(max-width:420px) {
+    .hero-nameplate { padding:10px 14px; gap:8px; }
+    .portal-btn { padding:14px 12px; gap:9px; }
+    .portal-icon { width:48px;height:48px; }
+    .portal-arrow { width:38px;height:38px;min-width:38px; }
+  }
+
 </style>
 
 <style>
@@ -601,7 +691,10 @@
 
     <section class="hero">
       <div class="hero-badge" id="heroBadge">✦ दिल का डॉक्टर • Dil Ka Doctor</div>
-      <div class="doc-name" id="docName">जागरूकता कार्यक्रम — डॉ. हिमांशु पाराशर</div>
+      <div class="doc-name">
+        <div class="hero-program" id="heroProgram">जागरूकता कार्यक्रम</div>
+        <div class="hero-nameplate"><span class="hero-heart" aria-hidden="true">♡</span><span id="heroDoctor">डॉ. हिमांशु पाराशर</span></div>
+      </div>
       
     </section>
 
@@ -659,7 +752,7 @@
           <div class="portal-arrow">→</div>
         </a>
 
-        <a class="portal-btn" href="./care.html">
+        <a class="portal-btn care-card" href="./care.html">
           <div class="portal-left">
             <div class="portal-icon">❤️‍🩹</div>
             <div class="portal-text">
@@ -670,7 +763,7 @@
           <div class="portal-arrow">→</div>
         </a>
 
-        <a class="portal-btn" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener">
+        <a class="portal-btn website-card" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener">
           <div class="portal-left">
             <div class="portal-icon">🌐</div>
             <div class="portal-text">
@@ -684,17 +777,18 @@
       </div>
 
 
-      <section class="review-card" aria-labelledby="reviewTitle">
-        <div class="review-card-head">
-          <div class="review-card-icon" aria-hidden="true">⭐</div>
-          <div><h3 id="reviewTitle">Google पर अपना अनुभव साझा करें</h3></div>
+      <a class="portal-btn feedback-card" href="https://g.page/r/CfhSiBFOt7mSEAI/review" target="_blank" rel="noopener noreferrer" aria-label="Write a Google Review">
+        <div class="portal-left">
+          <div class="portal-icon">✦</div>
+          <div class="portal-text">
+            <div class="portal-title" id="reviewTitle">Google पर अपना अनुभव साझा करें</div>
+            <div class="portal-sub" id="reviewDesc">अपना वास्तविक अनुभव और ईमानदार सुझाव साझा करें। आपकी प्रतिक्रिया हमारे लिए उपयोगी है।</div>
+            <span class="portal-domain" id="reviewBtnText">Google पर समीक्षा लिखें ↗</span>
+            <div class="review-note" id="reviewNote">ईमानदार प्रतिक्रिया और अपनी पसंद की रेटिंग साझा करें।</div>
+          </div>
         </div>
-        <p id="reviewDesc">यदि आपने हमारी सेवाओं का उपयोग किया है, तो कृपया अपना वास्तविक अनुभव और ईमानदार सुझाव साझा करें। हर प्रतिक्रिया हमारे लिए उपयोगी है।</p>
-        <a id="reviewLink" href="https://g.page/r/CfhSiBFOt7mSEAI/review" target="_blank" rel="noopener noreferrer">
-          <span id="reviewBtnText">Write a Google Review</span> <span aria-hidden="true">↗</span>
-        </a>
-        <div class="review-note" id="reviewNote">आप अपनी पसंद के अनुसार 1 से 5 स्टार की रेटिंग दे सकते हैं।</div>
-      </section>
+        <div class="portal-arrow">↗</div>
+      </a>
 
       <div class="section-label" id="secContact">संपर्क एवं क्लिनिक पता • Contact &amp; Address</div>
 
@@ -737,7 +831,8 @@
     hi: {
       topBrand: "दिल का डॉक्टर • Dr. Himanshu",
       heroBadge: "✦ दिल का डॉक्टर • Dil Ka Doctor",
-      docName: "जागरूकता कार्यक्रम — डॉ. हिमांशु पाराशर",
+      heroProgram: "जागरूकता कार्यक्रम",
+      heroDoctor: "डॉ. हिमांशु पाराशर",
       shareText: "WhatsApp पर साझा करें",
       shareMessage: "दिल का डॉक्टर – Dr. Himanshu Parashar का Heart Health Awareness ऐप देखें:",
       heroSub: "",
@@ -753,9 +848,9 @@
       b4Title: "Official website",
       b4Sub: "कार्डियोलॉजी सेवाएं, डॉक्टर प्रोफ़ाइल और क्लिनिक की संपूर्ण जानकारी",
       reviewTitle: "Google पर अपना अनुभव साझा करें",
-      reviewDesc: "यदि आपने हमारी सेवाओं का उपयोग किया है, तो कृपया अपना वास्तविक अनुभव और ईमानदार सुझाव साझा करें। हर प्रतिक्रिया हमारे लिए उपयोगी है।",
+      reviewDesc: "अपना वास्तविक अनुभव और ईमानदार सुझाव साझा करें। आपकी प्रतिक्रिया हमारे लिए उपयोगी है।",
       reviewBtnText: "Google पर समीक्षा लिखें",
-      reviewNote: "आप अपनी पसंद के अनुसार 1 से 5 स्टार की रेटिंग दे सकते हैं।",
+      reviewNote: "ईमानदार प्रतिक्रिया और अपनी पसंद की रेटिंग साझा करें।",
       secContact: "संपर्क एवं क्लिनिक पता • Contact & Address",
       hospBox: "<strong>Dr. Himanshu Parashar</strong><br>सोमवार – शनिवार (Mon–Sat) • Emergency: Call 112 / 108 & Cath Lab<br>📱 Phone / Appointment: <strong>890-143-1430</strong>",
       mapBtn: "📍 Google Maps लोकेशन",
@@ -765,7 +860,8 @@
     en: {
       topBrand: "Dil Ka Doctor • Dr. Himanshu",
       heroBadge: "✦ Dil Ka Doctor • Heart Health Awareness",
-      docName: "Awareness Program by Dr. Himanshu Parashar",
+      heroProgram: "Awareness Program",
+      heroDoctor: "Dr. Himanshu Parashar",
       shareText: "Share on WhatsApp",
       shareMessage: "Explore Dil Ka Doctor – the heart health awareness app by Dr. Himanshu Parashar:",
       heroSub: "",
@@ -781,9 +877,9 @@
       b4Title: "Official website",
       b4Sub: "Cardiology services, doctor credentials, and complete cardiology information",
       reviewTitle: "Share Your Experience on Google",
-      reviewDesc: "If you have used our services, please share your genuine experience and honest feedback. Every response is valuable to us.",
+      reviewDesc: "Share your genuine experience and honest feedback. Your response is valuable to us.",
       reviewBtnText: "Write a Google Review",
-      reviewNote: "You are welcome to leave an honest rating from 1 to 5 stars.",
+      reviewNote: "Please share an honest review and your own rating.",
       secContact: "Contact & Clinic Address",
       hospBox: "<strong>Dr. Himanshu Parashar</strong><br>Monday – Saturday (Mon–Sat) • Emergency: Call 112 / 108 & Cath Lab<br>📱 Phone / Appointment: <strong>890-143-1430</strong>",
       mapBtn: "📍 Google Maps Location",
@@ -809,7 +905,8 @@
     const c = copy[lang];
     document.getElementById('topBrand').textContent = c.topBrand;
     document.getElementById('heroBadge').textContent = c.heroBadge;
-    document.getElementById('docName').textContent = c.docName;
+    document.getElementById('heroProgram').textContent = c.heroProgram;
+    document.getElementById('heroDoctor').textContent = c.heroDoctor;
     document.getElementById('shareBtn').title = c.shareText;
     document.getElementById('shareBtn').setAttribute('aria-label', c.shareText);
     document.getElementById('instTitle').textContent = c.instTitle;
