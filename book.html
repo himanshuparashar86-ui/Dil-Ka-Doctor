@@ -2115,8 +2115,78 @@
   updateAllPageProgress();
 
 </script>
+
 <script>
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+/* Dil Ka Doctor: quiet PWA update checks.
+   Checks at startup, when the app returns to the foreground, and at least every 24 hours.
+   A newly activated worker refreshes the page only after the user returns from background. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var registration = null;
+  var updatePending = false;
+  var wasHidden = document.visibilityState === 'hidden';
+  var reloadKey = 'dkd-sw-reloaded';
+
+  function safeReloadOnReturn() {
+    if (updatePending && wasHidden && document.visibilityState === 'visible') {
+      updatePending = false;
+      if (sessionStorage.getItem(reloadKey) !== '1') {
+        sessionStorage.setItem(reloadKey, '1');
+        window.location.reload();
+      }
+    }
+  }
+
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    updatePending = true;
+    safeReloadOnReturn();
+  });
+
+  function checkForUpdate() {
+    if (!registration || !navigator.onLine) return;
+    var now = Date.now();
+    var last = Number(localStorage.getItem('dkd-last-update-check') || 0);
+    if (now - last >= 24 * 60 * 60 * 1000) {
+      localStorage.setItem('dkd-last-update-check', String(now));
+      registration.update().catch(function () {});
+    } else {
+      /* Still ask the browser to check when the app is opened or resumed. */
+      registration.update().catch(function () {});
+    }
+  }
+
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js')
+      .then(function (reg) {
+        registration = reg;
+        checkForUpdate();
+        reg.addEventListener('updatefound', function () {
+          var installing = reg.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', function () {
+            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+              /* The worker activates itself; reload is deferred until the next return. */
+              updatePending = true;
+            }
+          });
+        });
+      }).catch(function () {});
+  });
+
+  window.addEventListener('pageshow', checkForUpdate);
+  window.addEventListener('focus', checkForUpdate);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      wasHidden = true;
+      sessionStorage.removeItem(reloadKey);
+    } else {
+      checkForUpdate();
+      if (wasHidden) safeReloadOnReturn();
+      wasHidden = false;
+    }
+  });
+})();
 </script>
+
 </body>
 </html>

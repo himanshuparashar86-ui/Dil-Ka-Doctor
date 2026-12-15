@@ -474,6 +474,8 @@
   .review-card a:active{transform:scale(.98)}
   .review-card .review-note{margin:10px 0 0;font-size:.76rem;color:var(--text-muted);text-align:center}
 
+
+  #b1Title{color:#8f2635 !important;}
 </style>
 
 <style>
@@ -571,8 +573,8 @@
           <div class="portal-left">
             <div class="portal-icon">📖</div>
             <div class="portal-text">
-              <div class="portal-title" id="b1Title">दिल की बातें — हृदय पुस्तिका</div>
-              <div class="portal-sub" id="b1Sub">हार्ट अटैक के लक्षण, Golden Hour, ब्लॉकेज डेमो, स्टेंट के भ्रम व सच्चाई, और सही खान-पान</div>
+              <div class="portal-title" id="b1Title">दिल की बातें</div>
+              <div class="portal-sub" id="b1Sub">एक छोटी, आसान हृदय पुस्तिका — हार्ट अटैक से बचाव, सही जाँच, स्टेंट और स्वस्थ जीवनशैली की ज़रूरी बातें।</div>
             </div>
           </div>
           <div class="portal-arrow">→</div>
@@ -582,8 +584,8 @@
           <div class="portal-left">
             <div class="portal-icon">🩺</div>
             <div class="portal-text">
-              <div class="portal-title" id="b2Title">दिल की जाँच करें</div>
-              <div class="portal-sub" id="b2Sub">अपने लक्षणों और BP/शुगर/कोलेस्ट्रॉल के आधार पर जानें कौन-सी जांच (ECG, ECHO, TMT) उपयोगी है</div>
+              <div class="portal-title" id="b2Title">अपने दिल की जाँच करें</div>
+              <div class="portal-sub" id="b2Sub">कुछ आसान सवालों के जवाब दें और अपने लक्षणों व जोखिम कारकों के आधार पर जानें कि कौन-सी हृदय जाँच उपयोगी हो सकती है।</div>
             </div>
           </div>
           <div class="portal-arrow">→</div>
@@ -674,10 +676,10 @@
       instTitle: "📲 फ़ोन की Home Screen पर ऐप इंस्टॉल करें",
       instSub: "एक टैप में 'दिल का डॉक्टर' पोर्टल खोलें",
       secResources: "मरीज़ों के लिए उपयोगी लिंक • Patient Resources",
-      b1Title: "दिल की बातें — हृदय पुस्तिका",
-      b1Sub: "हार्ट अटैक के लक्षण, Golden Hour, ब्लॉकेज डेमो, स्टेंट के भ्रम व सच्चाई, और सही खान-पान",
-      b2Title: "दिल की जाँच करें",
-      b2Sub: "अपने लक्षणों और BP/शुगर/कोलेस्ट्रॉल के आधार पर जानें कौन-सी जांच (ECG, ECHO, TMT) उपयोगी है",
+      b1Title: "दिल की बातें",
+      b1Sub: "एक छोटी, आसान हृदय पुस्तिका — हार्ट अटैक से बचाव, सही जाँच, स्टेंट और स्वस्थ जीवनशैली की ज़रूरी बातें।",
+      b2Title: "अपने दिल की जाँच करें",
+      b2Sub: "कुछ आसान सवालों के जवाब दें और अपने लक्षणों व जोखिम कारकों के आधार पर जानें कि कौन-सी हृदय जाँच उपयोगी हो सकती है।",
       b3Title: "एंजियोप्लास्टी (PTCA) और स्टेंट के बाद देखभाल",
       b3Sub: "डिस्चार्ज के बाद दवाओं के नियम, कलाई/जांघ की देखभाल, वॉक और 3 महीने भारी वजन से बचाव",
       b4Title: "Official website",
@@ -702,10 +704,10 @@
       instTitle: "📲 Install App on Your Phone Home Screen",
       instSub: "Access 'Dil Ka Doctor' patient portal in one tap",
       secResources: "Patient Resources & Guides",
-      b1Title: "Heart Health Booklet — Dil Ki Baatein",
-      b1Sub: "Heart attack warning signs, Golden Hour rule, artery blockage demo, stent myths vs. facts & diet",
+      b1Title: "Dil Ki Baatein",
+      b1Sub: "A handy, easy-to-read booklet covering heart attack prevention, important tests, stents and healthy living.",
       b2Title: "Check Your Heart Health",
-      b2Sub: "Check which primary cardiac tests (ECG, 2D ECHO, TMT) match your symptoms and health profile",
+      b2Sub: "Answer a few simple questions to assess your heart health and understand which cardiac tests may be useful.",
       b3Title: "Post-Angioplasty (PTCA) & Stent Discharge Care",
       b3Sub: "Blood thinner rules, wrist/groin puncture care, walking milestones & 3-month lifting precautions",
       b4Title: "Official website",
@@ -908,5 +910,78 @@
     installCard.style.display = 'none';
   });
 </script>
+
+<script>
+/* Dil Ka Doctor: quiet PWA update checks.
+   Checks at startup, when the app returns to the foreground, and at least every 24 hours.
+   A newly activated worker refreshes the page only after the user returns from background. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var registration = null;
+  var updatePending = false;
+  var wasHidden = document.visibilityState === 'hidden';
+  var reloadKey = 'dkd-sw-reloaded';
+
+  function safeReloadOnReturn() {
+    if (updatePending && wasHidden && document.visibilityState === 'visible') {
+      updatePending = false;
+      if (sessionStorage.getItem(reloadKey) !== '1') {
+        sessionStorage.setItem(reloadKey, '1');
+        window.location.reload();
+      }
+    }
+  }
+
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    updatePending = true;
+    safeReloadOnReturn();
+  });
+
+  function checkForUpdate() {
+    if (!registration || !navigator.onLine) return;
+    var now = Date.now();
+    var last = Number(localStorage.getItem('dkd-last-update-check') || 0);
+    if (now - last >= 24 * 60 * 60 * 1000) {
+      localStorage.setItem('dkd-last-update-check', String(now));
+      registration.update().catch(function () {});
+    } else {
+      /* Still ask the browser to check when the app is opened or resumed. */
+      registration.update().catch(function () {});
+    }
+  }
+
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js')
+      .then(function (reg) {
+        registration = reg;
+        checkForUpdate();
+        reg.addEventListener('updatefound', function () {
+          var installing = reg.installing;
+          if (!installing) return;
+          installing.addEventListener('statechange', function () {
+            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
+              /* The worker activates itself; reload is deferred until the next return. */
+              updatePending = true;
+            }
+          });
+        });
+      }).catch(function () {});
+  });
+
+  window.addEventListener('pageshow', checkForUpdate);
+  window.addEventListener('focus', checkForUpdate);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      wasHidden = true;
+      sessionStorage.removeItem(reloadKey);
+    } else {
+      checkForUpdate();
+      if (wasHidden) safeReloadOnReturn();
+      wasHidden = false;
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
