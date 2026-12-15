@@ -476,6 +476,74 @@
 
 
   #b1Title{color:#8f2635 !important;}
+
+  /* Primary resource cards: distinct, full-card visual identities */
+  .portal-btn.book-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 178px;
+    padding: 18px 18px 18px 22px;
+    border: 2px solid #b88a8f;
+    border-left: 9px solid #8f2635;
+    border-radius: 13px 19px 19px 13px;
+    background:
+      linear-gradient(90deg, rgba(143,38,53,.08) 0, rgba(143,38,53,.08) 12px, transparent 12px),
+      linear-gradient(145deg, #fffaf1 0%, #f4e9dc 100%);
+    box-shadow: 0 7px 0 rgba(111,31,44,.10), 0 12px 22px rgba(20,44,61,.07);
+  }
+  .portal-btn.book-card::after {
+    content: "📖";
+    position: absolute;
+    right: 62px;
+    top: 12px;
+    font-size: 1.05rem;
+    opacity: .75;
+    pointer-events: none;
+  }
+  .portal-btn.book-card .portal-left {
+    align-items: center;
+    gap: 14px;
+  }
+  .portal-btn.book-card .portal-icon {
+    width: 58px;
+    height: 64px;
+    border-radius: 8px 12px 12px 8px;
+    background: #f3dfe0;
+    border: 1.5px solid #c78d96;
+    box-shadow: inset 4px 0 0 rgba(143,38,53,.14);
+    font-size: 1.8rem;
+  }
+  .portal-btn.book-card #b1Title { color: #8f2635 !important; }
+  .portal-btn.book-card .portal-sub { color: #5e4a4a; }
+
+  .portal-btn.assessment-card {
+    min-height: 160px;
+    padding: 17px 16px;
+    border: 2px solid #9bcfc0;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #effaf6 0%, #e2f3ed 100%);
+    box-shadow: 0 6px 18px rgba(0,100,107,.08);
+  }
+  .portal-btn.assessment-card .portal-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #d5eee5;
+    border: 1.5px solid #75c9b5;
+    font-size: 1.8rem;
+  }
+  .portal-btn.assessment-card #b2Title { color: #00646b; }
+  .portal-btn.book-card:hover, .portal-btn.assessment-card:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.04);
+  }
+  @media (max-width: 420px) {
+    .portal-btn.book-card, .portal-btn.assessment-card { padding: 14px 12px 14px 16px; }
+    .portal-btn.book-card .portal-icon, .portal-btn.assessment-card .portal-icon {
+      width: 50px; height: 54px;
+    }
+  }
+
 </style>
 
 <style>
@@ -569,7 +637,7 @@
       <div class="section-label" id="secResources">मरीज़ों के लिए उपयोगी लिंक • Patient Resources</div>
 
       <div class="link-stack">
-        <a class="portal-btn" href="./book.html">
+        <a class="portal-btn book-card" href="./book.html">
           <div class="portal-left">
             <div class="portal-icon">📖</div>
             <div class="portal-text">
@@ -580,7 +648,7 @@
           <div class="portal-arrow">→</div>
         </a>
 
-        <a class="portal-btn" href="./check.html">
+        <a class="portal-btn assessment-card" href="./check.html">
           <div class="portal-left">
             <div class="portal-icon">🩺</div>
             <div class="portal-text">
