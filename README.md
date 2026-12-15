@@ -39,3 +39,6 @@ The home screen now includes a WhatsApp share button. It opens WhatsApp with a r
 A Close (✕) control is available in the top bar on the home screen, booklet, heart check and post-stent care pages. It asks for confirmation and attempts the browser close command. For security reasons, installed PWAs and browser tabs generally cannot force-close themselves; if the phone blocks the command, the app explains how to leave using the phone's Back/Home controls or Recent Apps.
 
 The service-worker cache version is v5 so deployed clients can refresh the updated interface.
+
+
+Version 7: Fixed language switching on the home page. Removed a JavaScript reference to a missing heroSub element that stopped setLang() before patient-resource labels could update. Cache version bumped to v7.
