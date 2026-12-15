@@ -778,33 +778,125 @@ html, body { max-width:100%; overflow-x:hidden; }
 }
 
 
-/* Six-card premium 3D flip carousel */
-.resource-carousel{position:relative;padding:8px 0 14px;perspective:1200px;overflow:hidden}
-.carousel-stage{position:relative;height:310px;max-width:620px;margin:0 auto;transform-style:preserve-3d;touch-action:pan-y;}
-.carousel-card{position:absolute;left:50%;top:4px;width:min(84%,500px);height:286px;min-height:286px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:24px 20px;border-radius:22px;text-align:left;text-decoration:none;color:inherit;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .5s ease,filter .5s ease;box-shadow:0 16px 34px rgba(10,35,45,.13);}
-.carousel-card .portal-left{flex:1;min-width:0;display:flex;align-items:center;gap:15px}
-.carousel-card .portal-icon{width:68px;height:68px;min-width:68px;border-radius:19px;font-size:2rem}
-.carousel-card .portal-text{flex:1;min-width:0;overflow:visible}
-.carousel-card .portal-title{font-size:clamp(1.1rem,3.8vw,1.38rem);line-height:1.3;max-height:2.6em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.carousel-card .portal-sub{font-size:clamp(.94rem,3.2vw,1.08rem);line-height:1.48;max-height:4.45em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.carousel-card .portal-arrow{width:46px;height:46px;min-width:46px;border-radius:15px;font-size:1.35rem}
-.carousel-card.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:3;transform:translateX(-50%) rotateY(0) scale(1);filter:none}
-.carousel-card.is-prev{opacity:.48;visibility:visible;pointer-events:auto;z-index:2;transform:translateX(-137%) rotateY(27deg) scale(.82);filter:saturate(.82)}
-.carousel-card.is-next{opacity:.48;visibility:visible;pointer-events:auto;z-index:2;transform:translateX(37%) rotateY(-27deg) scale(.82);filter:saturate(.82)}
-.carousel-card.is-hidden-left{opacity:0;visibility:hidden;transform:translateX(-210%) rotateY(55deg) scale(.7)}
-.carousel-card.is-hidden-right{opacity:0;visibility:hidden;transform:translateX(110%) rotateY(-55deg) scale(.7)}
-.carousel-card:focus-visible,.carousel-nav:focus-visible,.carousel-dots button:focus-visible{outline:3px solid #75c9b5;outline-offset:4px}
-.carousel-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:5px auto 0}
-.carousel-nav{width:42px;height:42px;border-radius:50%;border:1px solid rgba(117,201,181,.65);background:#123b48;color:#dff8ef;font-size:1.8rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+
+/* Portrait 3D resource deck — consistent, tall cards for phone screens */
+.resource-carousel{
+  position:relative; padding:14px 0 18px; perspective:1500px;
+  overflow:hidden; isolation:isolate;
+}
+.carousel-stage{
+  position:relative; height:520px; max-width:650px; margin:0 auto;
+  transform-style:preserve-3d; touch-action:pan-y;
+}
+.carousel-card{
+  position:absolute; left:50%; top:8px;
+  width:min(68%,340px); height:480px; min-height:480px;
+  transform:translateX(-50%) translateZ(-100px) rotateY(0deg) scale(.72);
+  display:flex; flex-direction:column; align-items:stretch; justify-content:center;
+  gap:18px; padding:26px 22px 24px; border-radius:26px;
+  text-align:center; text-decoration:none; color:inherit; cursor:pointer;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transform-style:preserve-3d; backface-visibility:hidden;
+  transition:transform .72s cubic-bezier(.2,.78,.2,1),opacity .55s ease,filter .55s ease,box-shadow .55s ease;
+  box-shadow:0 22px 46px rgba(5,34,43,.2), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.carousel-card .portal-left{
+  flex:1; min-width:0; width:100%; height:auto; display:flex;
+  flex-direction:column; align-items:center; justify-content:center; gap:18px;
+}
+.carousel-card .portal-icon{
+  width:104px; height:104px; min-width:104px; border-radius:28px;
+  font-size:3rem; flex-shrink:0; box-shadow:0 12px 22px rgba(20,44,61,.09);
+}
+.carousel-card .portal-text{
+  width:100%; flex:0 1 auto; min-width:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; overflow:hidden;
+}
+.carousel-card .portal-title{
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3;
+  overflow:hidden; max-height:3.9em; line-height:1.3;
+  font-size:clamp(1.18rem,4.2vw,1.5rem); font-weight:800; text-align:center;
+}
+.carousel-card .portal-sub{
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4;
+  overflow:hidden; max-height:6em; line-height:1.5; margin-top:12px;
+  font-size:clamp(.96rem,3.2vw,1.08rem); text-align:center;
+}
+.carousel-card .portal-domain{margin-top:10px}
+.carousel-card .portal-arrow{
+  width:54px;height:54px;min-width:54px;align-self:center;border-radius:18px;
+  font-size:1.65rem;box-shadow:0 7px 15px rgba(20,44,61,.15);
+}
+.carousel-card.is-active{
+  opacity:1;visibility:visible;pointer-events:auto;z-index:5;
+  transform:translateX(-50%) translateZ(70px) rotateY(0) scale(1);
+  filter:none;
+}
+.carousel-card.is-prev{
+  opacity:.78;visibility:visible;pointer-events:auto;z-index:3;
+  transform:translateX(-91%) translateZ(-70px) rotateY(24deg) scale(.82);
+  filter:saturate(.88) brightness(.96);
+}
+.carousel-card.is-next{
+  opacity:.78;visibility:visible;pointer-events:auto;z-index:3;
+  transform:translateX(-9%) translateZ(-70px) rotateY(-24deg) scale(.82);
+  filter:saturate(.88) brightness(.96);
+}
+.carousel-card.is-hidden-left{
+  opacity:0;visibility:hidden;pointer-events:none;z-index:1;
+  transform:translateX(-160%) translateZ(-180px) rotateY(55deg) scale(.65);
+}
+.carousel-card.is-hidden-right{
+  opacity:0;visibility:hidden;pointer-events:none;z-index:1;
+  transform:translateX(60%) translateZ(-180px) rotateY(-55deg) scale(.65);
+}
+.carousel-card:focus-visible,.carousel-nav:focus-visible,.carousel-dots button:focus-visible{
+  outline:3px solid #75c9b5;outline-offset:4px
+}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:4px auto 0}
+.carousel-nav{
+  width:48px;height:48px;border-radius:50%;border:1px solid rgba(117,201,181,.8);
+  background:linear-gradient(145deg,#07545b,#123b48);color:#e8fff7;
+  font-size:2rem;line-height:1;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.18)
+}
 .carousel-dots{display:flex;align-items:center;gap:9px}
-.carousel-dots button{width:9px;height:9px;border:0;border-radius:50%;background:#b7c8c3;opacity:.65;cursor:pointer;padding:0;transition:all .25s}
-.carousel-dots button.active{width:24px;border-radius:8px;background:#087f78;opacity:1}
-.carousel-hint{text-align:center;color:var(--text-muted);font-size:.78rem;margin-top:9px;opacity:.8}
-.carousel-card.whatsapp-card{background:linear-gradient(135deg,#eef9f3,#dff3e9);border:1px solid #b7ddc8;color:#075e4d}
+.carousel-dots button{
+  width:9px;height:9px;border:0;border-radius:50%;background:#b7c8c3;
+  opacity:.7;cursor:pointer;padding:0;transition:all .25s
+}
+.carousel-dots button.active{width:26px;border-radius:8px;background:#0b8b82;opacity:1}
+.carousel-hint{text-align:center;color:var(--text-muted);font-size:.82rem;margin-top:12px;opacity:.9}
+.carousel-card.whatsapp-card{background:linear-gradient(145deg,#effaf3,#dff3e9);border:1px solid #b7ddc8;color:#075e4d}
 .carousel-card.whatsapp-card .portal-icon{background:#d9f2e3;border:1px solid #b4dfc6;color:#087c54}
 .carousel-card.whatsapp-card .portal-title{color:#08704e}
 .carousel-card.whatsapp-card .portal-arrow{background:#087c54;color:white;border:0}
-@media(max-width:480px){.carousel-stage{height:306px;margin:0 -4px}.carousel-card{width:86%;height:282px;min-height:282px;padding:19px 14px;gap:9px}.carousel-card .portal-left{gap:10px}.carousel-card .portal-icon{width:56px;height:56px;min-width:56px;border-radius:16px;font-size:1.7rem}.carousel-card .portal-arrow{width:38px;height:38px;min-width:38px}.carousel-card.is-prev{transform:translateX(-147%) rotateY(23deg) scale(.78)}.carousel-card.is-next{transform:translateX(47%) rotateY(-23deg) scale(.78)}.carousel-card .portal-sub{-webkit-line-clamp:3;max-height:4.35em}}
+.carousel-card.book-card{background:linear-gradient(150deg,#fffaf3,#f5e9dc);border:1px solid #d8bfc0;border-top:7px solid #8f2635}
+.carousel-card.assessment-card{background:linear-gradient(150deg,#f2fbf7,#e0f3ec);border:1px solid #b9dcd2;border-top:7px solid #087f78}
+.carousel-card.care-card{background:linear-gradient(150deg,#f5f8fd,#e7eef8);border:1px solid #cbd8e9;border-top:7px solid #315d91}
+.carousel-card.website-card{background:linear-gradient(150deg,#fffaf0,#f5ecd9);border:1px solid #e6d7b9;border-top:7px solid #a87936}
+.carousel-card.feedback-card{background:linear-gradient(150deg,#fbf8ff,#eee7f5);border:1px solid #ddd1e9;border-top:7px solid #7951a1}
+.carousel-card.whatsapp-card{border-top:7px solid #087c54}
+@media(max-width:520px){
+  .resource-carousel{padding:8px 0 14px}
+  .carousel-stage{height:490px;margin:0 -2px}
+  .carousel-card{width:min(72%,310px);height:452px;min-height:452px;padding:22px 17px 20px;gap:14px;border-radius:23px}
+  .carousel-card .portal-icon{width:88px;height:88px;min-width:88px;border-radius:24px;font-size:2.6rem}
+  .carousel-card .portal-left{gap:15px}
+  .carousel-card .portal-title{font-size:1.2rem;line-height:1.32}
+  .carousel-card .portal-sub{font-size:.96rem;line-height:1.45;-webkit-line-clamp:4;max-height:5.8em}
+  .carousel-card .portal-arrow{width:48px;height:48px;min-width:48px}
+  .carousel-card.is-prev{transform:translateX(-88%) translateZ(-65px) rotateY(20deg) scale(.78)}
+  .carousel-card.is-next{transform:translateX(-12%) translateZ(-65px) rotateY(-20deg) scale(.78)}
+  .carousel-controls{gap:17px}
+}
+@media(max-width:370px){
+  .carousel-stage{height:465px}
+  .carousel-card{width:74%;height:430px;min-height:430px;padding:18px 14px}
+  .carousel-card .portal-icon{width:78px;height:78px;min-width:78px}
+  .carousel-card .portal-title{font-size:1.1rem}
+  .carousel-card .portal-sub{font-size:.9rem}
+  .carousel-nav{width:43px;height:43px}
+}
 @media(prefers-reduced-motion:reduce){.carousel-card{transition:none!important}}
 
 </style>
@@ -1077,6 +1169,14 @@ html, body { max-width:100%; overflow-x:hidden; }
   carouselStage.addEventListener('pointercancel',()=>touchStartX=null);
   carouselStage.addEventListener('mouseenter',()=>carouselPauseUntil=Date.now()+12000);
   carouselStage.addEventListener('focusin',()=>carouselPauseUntil=Date.now()+12000);
+  carouselCards.forEach((card,i)=>{
+    card.addEventListener('click',function(e){
+      if(i!==carouselIndex){
+        e.preventDefault();
+        goCarousel(i);
+      }
+    });
+  });
   renderCarousel();
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){carouselTimer=setInterval(()=>{if(Date.now()>=carouselPauseUntil)goCarousel(carouselIndex+1,false);},6500);}
 
