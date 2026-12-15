@@ -473,6 +473,16 @@
   }
   .exit-btn:active { transform: scale(0.96); }
 
+
+  .review-card{margin:18px 0;padding:18px;border:1px solid #d7e9e5;border-radius:18px;background:linear-gradient(135deg,#f1faf7,#ffffff);box-shadow:0 8px 22px rgba(0,70,65,.06)}
+  .review-card-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .review-card-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#fff3d7;font-size:25px;flex-shrink:0}
+  .review-card h3{margin:0;color:var(--navy);font-size:1.08rem}
+  .review-card p{margin:7px 0 14px;color:var(--text-muted);font-size:.91rem;line-height:1.5}
+  .review-card a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:12px;background:#087f73;color:#fff;text-decoration:none;font-weight:750}
+  .review-card a:active{transform:scale(.98)}
+  .review-card .review-note{margin:10px 0 0;font-size:.76rem;color:var(--text-muted);text-align:center}
+
 </style>
 
 <style>
@@ -613,6 +623,19 @@
         </a>
       </div>
 
+
+      <section class="review-card" aria-labelledby="reviewTitle">
+        <div class="review-card-head">
+          <div class="review-card-icon" aria-hidden="true">⭐</div>
+          <div><h3 id="reviewTitle">Google पर अपना अनुभव साझा करें</h3></div>
+        </div>
+        <p id="reviewDesc">यदि आपने हमारी सेवाओं का उपयोग किया है, तो कृपया अपना वास्तविक अनुभव और ईमानदार सुझाव साझा करें। हर प्रतिक्रिया हमारे लिए उपयोगी है।</p>
+        <a id="reviewLink" href="https://g.page/r/CfhSiBFOt7mSEAI/review" target="_blank" rel="noopener noreferrer">
+          <span id="reviewBtnText">Write a Google Review</span> <span aria-hidden="true">↗</span>
+        </a>
+        <div class="review-note" id="reviewNote">आप अपनी पसंद के अनुसार 1 से 5 स्टार की रेटिंग दे सकते हैं।</div>
+      </section>
+
       <div class="section-label" id="secContact">संपर्क एवं क्लिनिक पता • Contact &amp; Address</div>
 
       <div class="doc-card">
@@ -669,6 +692,10 @@
       b3Sub: "डिस्चार्ज के बाद दवाओं के नियम, कलाई/जांघ की देखभाल, वॉक और 3 महीने भारी वजन से बचाव",
       b4Title: "Official website",
       b4Sub: "कार्डियोलॉजी सेवाएं, डॉक्टर प्रोफ़ाइल और क्लिनिक की संपूर्ण जानकारी",
+      reviewTitle: "Google पर अपना अनुभव साझा करें",
+      reviewDesc: "यदि आपने हमारी सेवाओं का उपयोग किया है, तो कृपया अपना वास्तविक अनुभव और ईमानदार सुझाव साझा करें। हर प्रतिक्रिया हमारे लिए उपयोगी है।",
+      reviewBtnText: "Google पर समीक्षा लिखें",
+      reviewNote: "आप अपनी पसंद के अनुसार 1 से 5 स्टार की रेटिंग दे सकते हैं।",
       secContact: "संपर्क एवं क्लिनिक पता • Contact & Address",
       hospBox: "<strong>Dr. Himanshu Parashar</strong><br>सोमवार – शनिवार (Mon–Sat) • Emergency: Call 112 / 108 & Cath Lab<br>📱 Phone / Appointment: <strong>890-143-1430</strong>",
       mapBtn: "📍 Google Maps लोकेशन",
@@ -693,6 +720,10 @@
       b3Sub: "Blood thinner rules, wrist/groin puncture care, walking milestones & 3-month lifting precautions",
       b4Title: "Official website",
       b4Sub: "Cardiology services, doctor credentials, and complete cardiology information",
+      reviewTitle: "Share Your Experience on Google",
+      reviewDesc: "If you have used our services, please share your genuine experience and honest feedback. Every response is valuable to us.",
+      reviewBtnText: "Write a Google Review",
+      reviewNote: "You are welcome to leave an honest rating from 1 to 5 stars.",
       secContact: "Contact & Clinic Address",
       hospBox: "<strong>Dr. Himanshu Parashar</strong><br>Monday – Saturday (Mon–Sat) • Emergency: Call 112 / 108 & Cath Lab<br>📱 Phone / Appointment: <strong>890-143-1430</strong>",
       mapBtn: "📍 Google Maps Location",
@@ -746,6 +777,10 @@
     document.getElementById('b3Sub').textContent = c.b3Sub;
     document.getElementById('b4Title').textContent = c.b4Title;
     document.getElementById('b4Sub').textContent = c.b4Sub;
+    document.getElementById('reviewTitle').textContent = c.reviewTitle;
+    document.getElementById('reviewDesc').textContent = c.reviewDesc;
+    document.getElementById('reviewBtnText').textContent = c.reviewBtnText;
+    document.getElementById('reviewNote').textContent = c.reviewNote;
     document.getElementById('secContact').textContent = c.secContact;
     document.getElementById('hospBox').innerHTML = c.hospBox;
     document.getElementById('mapBtn').textContent = c.mapBtn;
