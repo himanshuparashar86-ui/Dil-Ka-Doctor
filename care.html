@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>एंजियोप्लास्टी के बाद देखभाल / Post-Angioplasty Discharge Care — Dr. Himanshu Parashar | Gajraj Hospital, Karnal</title>
+<meta name="description" content="Post-angioplasty and stent discharge care guide in Hindi and English for patients and families.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="एंजियोप्लास्टी के बाद देखभाल / Post-Angioplasty Care — Dr. Himanshu Parashar">
+<meta property="og:description" content="Post-angioplasty and stent discharge care guide in Hindi and English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00646B;
+    --teal-dark: #00474D;
+    --teal-light: #E6F4F5;
+    --navy: #0B1F3A;
+    --navy-deep: #071529;
+    --bone: #FAF8F5;
+    --ivory: #FFFFFF;
+    /* Crisp Aqua & Ice Cyan Theme */
+    --aqua: #00B4D8;
+    --aqua-bright: #38D2F2;
+    --cyan-ice: #90E0EF;
+    --cyan-mist: #EDF9FC;
+    --cyan-border: #BCEAF5;
+    --maroon: #9E1B32;
+    --maroon-soft: #FDF2F4;
+    --amber-soft: #FFF8EB;
+    --amber-border: #F5D08A;
+    --amber-text: #7A4B00;
+    --text-main: #162232;
+    --text-muted: #506073;
+    --border: #DCE6EB;
+    /* Fixed Large+ Typography Scale */
+    --font-scale: 1.18;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at 20% 10%, #0D3547 0%, var(--navy-deep) 80%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Control Bar */
+  .topbar {
+    background: rgba(7, 21, 41, 0.94);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid rgba(144, 224, 239, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.96rem;
+  }
+
+  .brand-pulse {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(0, 180, 216, 0.25), rgba(0, 100, 107, 0.45));
+    border: 1px solid var(--aqua);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(0, 180, 216, 0.35);
+    flex-shrink: 0;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(144, 224, 239, 0.35);
+    border-radius: 10px;
+    padding: 2px;
+  }
+
+  .lang-btn {
+    background: transparent;
+    color: var(--cyan-ice);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--aqua);
+    color: var(--navy-deep);
+    box-shadow: 0 2px 8px rgba(0, 180, 216, 0.4);
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.07);
+    color: #E8F8FC;
+    border: 1px solid rgba(144, 224, 239, 0.28);
+    padding: 7px 13px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .icon-btn:hover {
+    background: var(--aqua);
+    color: var(--navy-deep);
+    border-color: var(--aqua);
+  }
+
+  /* Progress Bar */
+  .progress-wrap {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--aqua-bright));
+    width: 14%;
+    transition: width 0.35s ease;
+    box-shadow: 0 0 10px var(--aqua);
+  }
+
+  /* Main Book Stage */
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px 96px;
+  }
+
+  .book-card {
+    background: var(--bone);
+    width: 100%;
+    max-width: 820px;
+    min-height: 630px;
+    border-radius: 22px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(144, 224, 239, 0.32);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    animation: pageFade 0.35s ease;
+  }
+
+  @keyframes pageFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .page.active {
+    display: flex;
+  }
+
+  /* Front Cover */
+  .cover-page {
+    background: radial-gradient(circle at top right, #007A85 0%, var(--navy) 65%, var(--navy-deep) 100%);
+    color: #fff;
+    padding: 32px 24px;
+    text-align: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .cover-page::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(144, 224, 239, 0.22);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 180, 216, 0.16);
+    border: 1px solid rgba(144, 224, 239, 0.55);
+    color: var(--cyan-ice);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .cover-title {
+    font-size: calc(2.1rem * var(--font-scale));
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    color: #FFFFFF;
+  }
+
+  .cover-subtitle {
+    font-size: calc(1.02rem * var(--font-scale));
+    color: #D4EEF3;
+    max-width: 590px;
+    margin: 0 auto 12px;
+    line-height: 1.6;
+  }
+
+  .mascot-hero {
+    margin: 6px auto 14px;
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.45));
+  }
+
+  .author-box {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(144, 224, 239, 0.4);
+    border-radius: 16px;
+    padding: 18px 20px;
+    max-width: 640px;
+    margin: 0 auto;
+    backdrop-filter: blur(8px);
+  }
+
+  .author-name {
+    font-size: calc(1.3rem * var(--font-scale));
+    font-weight: 800;
+    color: var(--cyan-ice);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .author-deg {
+    font-size: 0.94rem;
+    color: #FFFFFF;
+    margin-top: 3px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .author-affil {
+    font-size: 0.89rem;
+    color: #90E0EF;
+    margin-top: 3px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .author-hosp {
+    font-size: 0.92rem;
+    color: #D8EFF2;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(144, 224, 239, 0.22);
+    line-height: 1.55;
+  }
+
+  .author-contact-bar {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(144, 224, 239, 0.22);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .author-contact-bar a {
+    color: var(--aqua-bright);
+    text-decoration: none;
+  }
+
+  .cover-cta-group {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .start-btn {
+    background: linear-gradient(135deg, var(--aqua-bright) 0%, var(--aqua) 100%);
+    color: var(--navy-deep);
+    border: none;
+    padding: 13px 26px;
+    border-radius: 12px;
+    font-size: 1.04rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 180, 216, 0.4);
+    font-family: inherit;
+  }
+
+  /* Interior Pages */
+  .page-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    color: #fff;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 3px solid var(--aqua);
+  }
+
+  .chapter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 180, 216, 0.18);
+    border: 1px solid rgba(144, 224, 239, 0.45);
+    color: var(--cyan-ice);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    font-weight: 700;
+    padding: 3px 11px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .page-title {
+    font-size: calc(1.38rem * var(--font-scale));
+    font-weight: 800;
+    line-height: 1.3;
+    color: #FFFFFF;
+  }
+
+  .page-num-badge {
+    background: rgba(7, 21, 41, 0.65);
+    border: 1px solid var(--aqua);
+    color: var(--cyan-ice);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .page-body {
+    padding: 22px 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: calc(1rem * var(--font-scale));
+    line-height: 1.7;
+  }
+
+  .lead-text {
+    color: var(--text-main);
+    font-weight: 500;
+  }
+
+  .info-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .info-card h4 {
+    color: var(--navy);
+    font-size: calc(1.04rem * var(--font-scale));
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-card ul, .bullet-list {
+    padding-left: 20px;
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  /* Route Tabs */
+  .route-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .route-tab {
+    flex: 1;
+    min-width: 190px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--ivory);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.96rem;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+  }
+
+  .route-tab.active {
+    background: var(--cyan-mist);
+    border-color: var(--aqua);
+    color: var(--teal-dark);
+  }
+
+  .route-panel {
+    display: none;
+  }
+
+  .route-panel.active {
+    display: block;
+  }
+
+  /* Med Alert & Checklist */
+  .med-alert {
+    background: var(--amber-soft);
+    border: 1.5px solid var(--amber-border);
+    border-radius: 14px;
+    padding: 15px 16px;
+    color: var(--amber-text);
+  }
+
+  .chk-item {
+    background: var(--ivory);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .chk-item.done {
+    background: var(--cyan-mist);
+    border-color: var(--aqua);
+  }
+
+  .chk-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 2px solid #9FB3C8;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: transparent;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .chk-item.done .chk-box {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  /* Table */
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--ivory);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--cyan-border);
+    font-size: 0.96rem;
+  }
+
+  .clean-table th {
+    background: var(--navy);
+    color: var(--cyan-ice);
+    text-align: left;
+    padding: 11px 14px;
+  }
+
+  .clean-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .clean-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .time-badge {
+    background: var(--cyan-mist);
+    color: var(--teal-dark);
+    border: 1px solid var(--cyan-border);
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .alert-banner {
+    background: var(--maroon-soft);
+    border: 2px solid var(--maroon);
+    border-radius: 14px;
+    padding: 15px 16px;
+    color: #5E111B;
+  }
+
+  /* Dil Kumar Tip Box */
+  .dil-tip {
+    background: var(--ivory);
+    border: 1px solid var(--cyan-border);
+    border-left: 5px solid var(--aqua);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: auto;
+  }
+
+  .dil-tip-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--cyan-mist);
+    border: 1px solid var(--cyan-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    flex-shrink: 0;
+  }
+
+  .dil-tip-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+
+  /* Page Footer Contact Button */
+  .page-contact-footer {
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    justify-content: center;
+  }
+
+  .contact-dr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+    color: #FFFFFF;
+    text-decoration: none;
+    border: 1.5px solid var(--aqua);
+    padding: 11px 22px;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(0, 100, 107, 0.24);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+  }
+
+  .phone-pill {
+    background: var(--aqua);
+    color: var(--navy-deep);
+    padding: 3px 10px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+
+  /* Back Cover Credentials */
+  .back-credentials-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal-dark) 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 1.5px solid var(--aqua);
+  }
+
+  .back-credentials-card .doc-head {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: var(--cyan-ice);
+  }
+
+  .back-credentials-card .doc-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    color: #E2F1F2;
+    margin-top: 4px;
+  }
+
+  .back-credentials-card .doc-phones {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(144, 224, 239, 0.25);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .back-credentials-card a {
+    color: var(--aqua-bright);
+    text-decoration: none;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-whatsapp {
+    background: #1B8A5A;
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.96rem;
+    flex: 1;
+    min-width: 190px;
+  }
+
+  .btn-print {
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid var(--aqua);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.96rem;
+    flex: 1;
+    min-width: 190px;
+  }
+
+  /* Bottom Navigation Bar */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(7, 21, 41, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid rgba(144, 224, 239, 0.18);
+    z-index: 50;
+  }
+
+  .nav-btn {
+    background: rgba(0, 180, 216, 0.14);
+    color: #FFFFFF;
+    border: 1.5px solid var(--aqua);
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .nav-btn.primary-next {
+    background: var(--teal);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .nav-btn:not(:disabled):hover {
+    background: var(--aqua);
+    color: var(--navy-deep);
+  }
+
+  .page-indicator {
+    color: var(--cyan-ice);
+    font-weight: 700;
+    font-size: 0.98rem;
+    min-width: 98px;
+    text-align: center;
+  }
+
+  /* Chapters Drawer */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 90;
+  }
+
+  .drawer-backdrop.open {
+    display: block;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 300px;
+    height: 100%;
+    background: var(--navy-deep);
+    color: #fff;
+    z-index: 100;
+    padding: 20px;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+    border-right: 2px solid var(--aqua);
+  }
+
+  .drawer.open {
+    left: 0;
+  }
+
+  .drawer h3 {
+    color: var(--cyan-ice);
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .toc-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(144, 224, 239, 0.15);
+    color: #fff;
+    padding: 11px 13px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  .toc-item:hover, .toc-item.active {
+    background: var(--teal);
+    border-color: var(--aqua);
+  }
+
+  @media print {
+    body { background: #fff; }
+    .topbar, .bottom-nav, .progress-wrap, .drawer, .drawer-backdrop, .cta-row, .route-tabs { display: none !important; }
+    .stage { padding: 0; display: block; }
+    .book-card { box-shadow: none; max-width: 100%; border-radius: 0; }
+    .page { display: flex !important; page-break-after: always; min-height: 95vh; }
+    .route-panel { display: block !important; margin-bottom: 10px; }
+  }
+
+:root {
+  --teal: #00646B;
+  --teal-dark: #004A50;
+  --teal-light: #E4F2EF;
+  --navy: #142C3D;
+  --navy-deep: #0E1F2B;
+  --bone: #F5F2E9;
+  --ivory: #F5F2E9;
+  --aqua: #75C9B5;
+  --aqua-bright: #75C9B5;
+  --cyan-ice: #75C9B5;
+  --cyan-mist: #E6F4F0;
+  --cyan-border: #75C9B5;
+  --maroon: #9E1B32;
+  --maroon-soft: #F9ECEF;
+  --amber-soft: #FBF4E4;
+  --amber-border: #C99B3B;
+  --amber-text: #5E3B00;
+  --text-main: #142C3D;
+  --text-muted: #395061;
+  --border: #D9D5C9;
+}
+
+body {
+  background: linear-gradient(160deg, #142C3D 0%, #0E1F2B 60%, #004A50 100%);
+  color: var(--navy);
+}
+
+.topbar {
+  background: rgba(20, 44, 61, 0.96);
+  border-bottom: 1px solid rgba(117, 201, 181, 0.35);
+}
+
+.brand-pulse {
+  background: rgba(0, 100, 107, 0.45);
+  border: 1px solid #75C9B5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.lang-btn.active {
+  background: #00646B;
+  color: #F5F2E9;
+  box-shadow: none;
+}
+
+.icon-btn:hover, .icon-btn.active {
+  background: #00646B;
+  color: #F5F2E9;
+  border-color: #75C9B5;
+}
+
+.progress-wrap {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #00646B 0%, #75C9B5 100%);
+  box-shadow: none;
+}
+
+.book-card {
+  background: #F5F2E9;
+  box-shadow: 0 24px 60px rgba(14, 31, 43, 0.45), 0 0 0 1px rgba(117, 201, 181, 0.35);
+}
+
+.cover-page {
+  background: linear-gradient(155deg, #142C3D 0%, #00646B 100%);
+  color: #F5F2E9;
+}
+
+.cover-page::before {
+  border: 1px solid rgba(117, 201, 181, 0.35);
+}
+
+.cover-badge {
+  background: rgba(117, 201, 181, 0.16);
+  border: 1px solid #75C9B5;
+  color: #75C9B5;
+}
+
+.cover-subtitle {
+  color: #F5F2E9;
+}
+
+.author-box {
+  background: rgba(20, 44, 61, 0.55);
+  border: 1px solid rgba(117, 201, 181, 0.45);
+}
+
+.author-name {
+  color: #75C9B5;
+}
+
+.start-btn {
+  background: #00646B;
+  color: #F5F2E9;
+  border: 1.5px solid #75C9B5;
+  box-shadow: 0 8px 20px rgba(14, 31, 43, 0.3);
+}
+
+.start-btn:hover {
+  background: #75C9B5;
+  color: #142C3D;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #00646B 0%, #142C3D 100%);
+  color: #F5F2E9;
+  border-bottom: 3px solid #75C9B5;
+}
+
+.chapter-pill {
+  background: rgba(117, 201, 181, 0.18);
+  border: 1px solid #75C9B5;
+  color: #75C9B5;
+}
+
+.page-num-badge {
+  background: rgba(20, 44, 61, 0.75);
+  border: 1px solid #75C9B5;
+  color: #75C9B5;
+}
+
+.page-prog-strip {
+  background: #FAF8F3;
+  border: 1.5px solid #75C9B5;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(20, 44, 61, 0.05);
+}
+
+.cover-page .page-prog-strip {
+  background: rgba(20, 44, 61, 0.45);
+  border-color: rgba(117, 201, 181, 0.45);
+  max-width: 640px;
+  margin: 10px auto 0;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.page-prog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.page-prog-done {
+  color: #00646B;
+}
+
+.page-prog-rem {
+  color: #9E1B32;
+}
+
+.cover-page .page-prog-done {
+  color: #75C9B5;
+}
+
+.cover-page .page-prog-rem {
+  color: #FFD6DC;
+}
+
+.page-prog-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #DFDBD0;
+  overflow: hidden;
+  border: 1px solid #C8C3B4;
+}
+
+.cover-page .page-prog-track {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(117, 201, 181, 0.35);
+}
+
+.page-prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00646B 0%, #75C9B5 100%);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.info-card, .dil-tip, .chk-item, .clean-table {
+  background: #F5F2E9;
+  border-color: #D8D3C5;
+  box-shadow: 0 6px 18px rgba(20, 44, 61, 0.05);
+}
+
+.info-card h4, .lead-text, .page-body, .route-tab {
+  color: #142C3D;
+}
+
+.route-tab.active {
+  background: rgba(117, 201, 181, 0.24);
+  border-color: #00646B;
+  color: #00646B;
+}
+
+.chk-item.done {
+  background: rgba(117, 201, 181, 0.22);
+  border-color: #00646B;
+}
+
+.chk-item.done .chk-box {
+  background: #00646B;
+  border-color: #00646B;
+  color: #F5F2E9;
+}
+
+.dil-tip {
+  border-left: 5px solid #00646B;
+  border-top: 1px solid #75C9B5;
+  border-right: 1px solid #75C9B5;
+  border-bottom: 1px solid #75C9B5;
+}
+
+.dil-tip-icon {
+  background: rgba(117, 201, 181, 0.25);
+  border-color: #75C9B5;
+}
+
+.dil-tip-title {
+  color: #00646B;
+}
+
+.clean-table th {
+  background: #142C3D;
+  color: #F5F2E9;
+}
+
+.clean-table td {
+  border-bottom: 1px solid #D8D3C5;
+}
+
+.time-badge {
+  background: rgba(117, 201, 181, 0.25);
+  color: #00646B;
+  border: 1px solid #75C9B5;
+}
+
+.med-alert {
+  background: var(--amber-soft);
+  border: 1.5px solid var(--amber-border);
+  color: var(--amber-text);
+}
+
+.alert-banner {
+  background: #F9ECEF;
+  border: 1.5px solid #9E1B32;
+  color: #5E111B;
+}
+
+.contact-dr-btn {
+  background: #00646B;
+  color: #F5F2E9;
+  border: 1.5px solid #75C9B5;
+  box-shadow: 0 6px 16px rgba(20, 44, 61, 0.16);
+}
+
+.contact-dr-btn:hover {
+  background: #142C3D;
+  color: #F5F2E9;
+}
+
+.phone-pill {
+  background: #75C9B5;
+  color: #142C3D;
+}
+
+.back-credentials-card {
+  background: linear-gradient(135deg, #142C3D 0%, #00646B 100%);
+  color: #F5F2E9;
+  border: 1.5px solid #75C9B5;
+}
+
+.back-credentials-card .doc-head {
+  color: #75C9B5;
+}
+
+.back-credentials-card a {
+  color: #75C9B5;
+}
+
+.btn-whatsapp {
+  background: #00646B;
+  color: #F5F2E9;
+  border: 1.5px solid #75C9B5;
+}
+
+.btn-print {
+  background: #142C3D;
+  color: #F5F2E9;
+  border: 1.5px solid #75C9B5;
+}
+
+.bottom-nav {
+  background: rgba(20, 44, 61, 0.96);
+  border-top: 1px solid rgba(117, 201, 181, 0.35);
+}
+
+.nav-btn {
+  background: rgba(0, 100, 107, 0.35);
+  color: #F5F2E9;
+  border: 1.5px solid #75C9B5;
+}
+
+.nav-btn.primary-next {
+  background: #00646B;
+}
+
+.nav-btn:not(:disabled):hover {
+  background: #75C9B5;
+  color: #142C3D;
+}
+
+.page-indicator {
+  color: #75C9B5;
+}
+
+.drawer {
+  background: #142C3D;
+  color: #F5F2E9;
+  border-right: 2px solid #75C9B5;
+}
+
+.drawer h3 {
+  color: #75C9B5;
+}
+
+.toc-item:hover, .toc-item.active {
+  background: #00646B;
+  border-color: #75C9B5;
+}
+
+:focus-visible {
+  outline: 3px solid #75C9B5;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 520px) {
+  .stage { padding: 12px 8px 96px; }
+  .page-body { padding: 16px 14px; }
+  .cover-title { font-size: calc(1.85rem * var(--font-scale)); }
+}
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+
+.amb-emerg-box {
+  background: #F9ECEF;
+  border: 2px solid #9E1B32;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amb-emerg-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #9E1B32;
+  line-height: 1.4;
+}
+
+.amb-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.amb-call-btn {
+  flex: 1;
+  min-width: 170px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #9E1B32;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 11px 16px;
+  border-radius: 11px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  border: 1.5px solid #7D0E1B;
+  transition: transform 0.16s, background 0.16s;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+}
+
+.amb-call-btn:hover {
+  background: #7D0E1B;
+  transform: translateY(-1px);
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-mini">
+    <div class="brand-pulse">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75C9B5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+    </div>
+    <span id="brandTitle">दिल की बातें • Post-PTCA Care</span>
+  </div>
+  <div class="top-actions">
+    <div class="lang-switch" role="group" aria-label="Language Switch">
+      <button class="lang-btn active" id="btnHi" onclick="setLang('hi')">हिंदी</button>
+      <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+    </div>
+    <button class="icon-btn" id="sizeBtn" onclick="cycleSize()" aria-label="Text size">A+</button>
+    <button class="icon-btn" id="chapBtn" onclick="toggleDrawer()">☰ अध्याय</button>
+  </div>
+</header>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="drawer-backdrop" id="backdrop" onclick="toggleDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <h3><span id="tocHeading">विषय सूची</span> <button class="icon-btn" onclick="toggleDrawer()">✕</button></h3>
+  <div id="tocList"></div>
+</aside>
+
+<main class="stage" id="swipeArea">
+  <article class="book-card">
+
+    <!-- PAGE 0: FRONT COVER -->
+    <section class="page cover-page active" data-toc-hi="मुखपृष्ठ (Front Cover)" data-toc-en="Front Cover">
+      <div>
+        <div class="cover-badge" id="covBadge">✦ डिस्चार्ज एवं रिकवरी मार्गदर्शिका • Post-PTCA Care Guide</div>
+        <h1 class="cover-title" id="covTitle">एंजियोप्लास्टी के बाद देखभाल</h1>
+        <p class="cover-subtitle" id="covSub">स्टेंट (PTCA) के बाद दवाओं, कलाई/जांघ की देखभाल, खान-पान और सुरक्षित रिकवरी की आसान पुस्तिका</p>
+        <div class="page-prog-strip" id="careProg0" aria-live="polite"><div class="page-prog-meta"><span class="page-prog-done" id="careProgDone0"></span><span class="page-prog-rem" id="careProgRem0"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="careProgFill0" style="width:0%;"></div></div></div>
+      </div>
+
+      <div class="mascot-hero">
+        <svg width="142" height="142" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="heart3d" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FF6B7A"/>
+              <stop offset="55%" stop-color="#D92336"/>
+              <stop offset="100%" stop-color="#7D0E1B"/>
+            </radialGradient>
+            <linearGradient id="aquaRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#75C9B5"/>
+              <stop offset="100%" stop-color="#00646B"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="92" fill="rgba(0, 180, 216, 0.08)" stroke="url(#aquaRim)" stroke-width="2.5"/>
+          <path d="M100 162 C100 162 34 118 34 72 C34 48 53 32 74 32 C87 32 96 39 100 48 C104 39 113 32 126 32 C147 32 166 48 166 72 C166 118 100 162 100 162 Z" fill="url(#heart3d)"/>
+          <ellipse cx="64" cy="62" rx="12" ry="7" transform="rotate(-25 64 62)" fill="rgba(255,255,255,0.45)"/>
+          <circle cx="82" cy="84" r="8" fill="#FFFFFF"/>
+          <circle cx="118" cy="84" r="8" fill="#FFFFFF"/>
+          <circle cx="84" cy="84" r="4" fill="#0B1F3A"/>
+          <circle cx="120" cy="84" r="4" fill="#0B1F3A"/>
+          <path d="M84 104 Q100 120 116 104" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M65 112 Q100 144 135 112" stroke="#90E0EF" stroke-width="4" fill="none"/>
+          <circle cx="100" cy="132" r="8" fill="#0B1F3A" stroke="#75C9B5" stroke-width="2.5"/>
+        </svg>
+        <div style="font-size:0.9rem; color:#90E0EF; font-weight:700; margin-top:2px;" id="covMascot">स्वस्थ रिकवरी की शुभकामनाएं — दिल कुमार ❤️</div>
+      </div>
+
+      <div>
+        <div class="author-box" style="padding: 16px 22px;">
+          <div class="author-name" id="covByline" style="font-size: calc(1.18rem * var(--font-scale));">Awareness program by Dr. Himanshu Parashar</div>
+        </div>
+
+        <div class="cover-cta-group">
+          <button class="start-btn" id="btnStart" onclick="goToPage(1)">निर्देशिका पढ़ना शुरू करें →</button>
+          <a class="contact-dr-btn" id="waLastPageBtn" style="display:inline-flex;" href="https://wa.me/918901431430?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Dr.%20Himanshu%20Parashar%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%8F%E0%A4%82%E0%A4%9C%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%AA%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%80%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%A6%20%E0%A4%AB%E0%A5%89%E0%A4%B2%E0%A5%8B-%E0%A4%85%E0%A4%AA%20%E0%A4%AA%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%B6%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A4%82%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%95%20%E0%A4%95%E0%A4%B0%20%E0%A4%B0%E0%A4%B9%E0%A4%BE/%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener">
+            <span>💬 Contact Dr. Himanshu Parashar</span>
+            <span class="phone-pill">890-143-1430</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 1: ACCESS SITE CARE -->
+    <section class="page" data-toc-hi="1. कलाई / जांघ की देखभाल" data-toc-en="1. Wrist / Groin Site Care">
+      <div class="page-header">
+        <div>
+          <div class="chapter-pill" id="p1Pill">✦ अध्याय 1 • पहले 7 दिन (First 7 Days)</div>
+          <h2 class="page-title" id="p1Title">कलाई (Radial) या जांघ (Femoral) की देखभाल</h2>
+        </div>
+        <div class="page-num-badge" id="p1Num">पृष्ठ 1 / 6</div>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip" id="careProg1" aria-live="polite"><div class="page-prog-meta"><span class="page-prog-done" id="careProgDone1"></span><span class="page-prog-rem" id="careProgRem1"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="careProgFill1" style="width:0%;"></div></div></div>
+        <p class="lead-text" id="p1Lead">एंजियोप्लास्टी जिस नस के रास्ते से हुई है, उसका विकल्प नीचे चुनें:</p>
+
+        <div class="route-tabs">
+          <button class="route-tab active" id="tabRadial" onclick="switchRoute('radial')">🖐️ कलाई से हुई जांच (Radial Route)</button>
+          <button class="route-tab" id="tabFemoral" onclick="switchRoute('femoral')">🦵 जांघ से हुई जांच (Femoral Route)</button>
+        </div>
+
+        <div class="info-card route-panel active" id="panelRadial">
+          <ul class="bullet-list" id="listRadial"></ul>
+        </div>
+
+        <div class="info-card route-panel" id="panelFemoral">
+          <ul class="bullet-list" id="listFemoral"></ul>
+        </div>
+
+        <div class="dil-tip">
+          <div class="dil-tip-icon">🩹</div>
+          <div>
+            <div class="dil-tip-title" id="tipTitle1">दिल कुमार की सलाह</div>
+            <div id="tipText1">कलाई या जांघ पर हल्का नीला निशान (Bruising) सामान्य है और 1–2 हफ्ते में अपने आप गायब हो जाता है।</div>
+          </div>
+        </div>
+</div>
+    </section>
+
+    <!-- PAGE 2: MEDICATION ADHERENCE -->
+    <section class="page" data-toc-hi="2. दवाओं के जीवनरक्षक नियम" data-toc-en="2. Medication Rules">
+      <div class="page-header">
+        <div>
+          <div class="chapter-pill" id="p2Pill">✦ अध्याय 2 • सबसे महत्वपूर्ण सुरक्षा</div>
+          <h2 class="page-title" id="p2Title">दवाओं के नियम (खून पतला करने की दवा)</h2>
+        </div>
+        <div class="page-num-badge" id="p2Num">पृष्ठ 2 / 6</div>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip" id="careProg2" aria-live="polite"><div class="page-prog-meta"><span class="page-prog-done" id="careProgDone2"></span><span class="page-prog-rem" id="careProgRem2"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="careProgFill2" style="width:0%;"></div></div></div>
+        <div class="med-alert" id="medAlert"></div>
+
+        <div class="grid-2">
+          <div class="chk-item" onclick="this.classList.toggle('done')">
+            <div class="chk-box">✓</div>
+            <div id="chk1"></div>
+          </div>
+          <div class="chk-item" onclick="this.classList.toggle('done')">
+            <div class="chk-box">✓</div>
+            <div id="chk2"></div>
+          </div>
+          <div class="chk-item" onclick="this.classList.toggle('done')">
+            <div class="chk-box">✓</div>
+            <div id="chk3"></div>
+          </div>
+          <div class="chk-item" onclick="this.classList.toggle('done')">
+            <div class="chk-box">✓</div>
+            <div id="chk4"></div>
+          </div>
+        </div>
+
+        <div class="dil-tip">
+          <div class="dil-tip-icon">💊</div>
+          <div>
+            <div class="dil-tip-title" id="tipTitle2">दिल कुमार की सलाह</div>
+            <div id="tipText2">दवा खत्म होने से कम से कम 5 दिन पहले नई पट्टी खरीद कर रखें। यात्रा पर जाते समय दवाएं हमेशा अपने हैंड-बैग में साथ रखें।</div>
+          </div>
+        </div>
+</div>
+    </section>
+
+    <!-- PAGE 3: ACTIVITY & 3-MONTH HEAVY LIFTING RULE -->
+    <section class="page" data-toc-hi="3. वॉक, ड्राइविंग और भारी वजन" data-toc-en="3. Walking, Driving & Lifting">
+      <div class="page-header">
+        <div>
+          <div class="chapter-pill" id="p3Pill">✦ अध्याय 3 • रिकवरी कैलेंडर</div>
+          <h2 class="page-title" id="p3Title">चलना-फिरना, ड्राइविंग और भारी वजन</h2>
+        </div>
+        <div class="page-num-badge" id="p3Num">पृष्ठ 3 / 6</div>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip" id="careProg3" aria-live="polite"><div class="page-prog-meta"><span class="page-prog-done" id="careProgDone3"></span><span class="page-prog-rem" id="careProgRem3"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="careProgFill3" style="width:0%;"></div></div></div>
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th id="thTime">समय अवधि</th>
+              <th id="thAllowed">अनुमत गतिविधियां और सावधानियां</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="time-badge" id="t1">दिन 1 – 3</span></td>
+              <td id="d1"></td>
+            </tr>
+            <tr>
+              <td><span class="time-badge" id="t2">दिन 4 – 14</span></td>
+              <td id="d2"></td>
+            </tr>
+            <tr>
+              <td><span class="time-badge" id="t3">3 – 4 सप्ताह</span></td>
+              <td id="d3"></td>
+            </tr>
+            <tr>
+              <td><span class="time-badge" id="t4">3 महीने तक</span></td>
+              <td id="d4"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="dil-tip">
+          <div class="dil-tip-icon">🚶</div>
+          <div>
+            <div class="dil-tip-title" id="tipTitle3">दिल कुमार की सलाह</div>
+            <div id="tipText3">वॉक करते समय इतनी ही रफ़्तार रखें कि आप आराम से बात कर सकें। यदि सांस फूले या थकान लगे तो तुरंत रुककर आराम करें।</div>
+          </div>
+        </div>
+</div>
+    </section>
+
+    <!-- PAGE 4: DIET & FOLLOW-UP -->
+    <section class="page" data-toc-hi="4. खान-पान और फॉलो-अप" data-toc-en="4. Diet & OPD Follow-Up">
+      <div class="page-header">
+        <div>
+          <div class="chapter-pill" id="p4Pill">✦ अध्याय 4 • खान-पान और जांच</div>
+          <h2 class="page-title" id="p4Title">दिल के अनुकूल खान-पान और OPD फॉलो-अप</h2>
+        </div>
+        <div class="page-num-badge" id="p4Num">पृष्ठ 4 / 6</div>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip" id="careProg4" aria-live="polite"><div class="page-prog-meta"><span class="page-prog-done" id="careProgDone4"></span><span class="page-prog-rem" id="careProgRem4"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="careProgFill4" style="width:0%;"></div></div></div>
+        <div class="info-card">
+          <ul class="bullet-list" id="listDiet"></ul>
+        </div>
+
+        <div class="dil-tip">
+          <div class="dil-tip-icon">🥗</div>
+          <div>
+            <div class="dil-tip-title" id="tipTitle4">दिल कुमार की सलाह</div>
+            <div id="tipText4">स्टेंट डलने के बाद LDL (खराब कोलेस्ट्रॉल) को <span style='font-weight:800;color:var(--navy);'>50–70 mg/dL</span> के लक्ष्य में रखना भविष्य में नए ब्लॉकेज से बचाता है।</div>
+          </div>
+        </div>
+</div>
+    </section>
+
+    <!-- PAGE 5: WARNING SIGNS -->
+    <section class="page" data-toc-hi="5. खतरे के संकेत (Warning Signs)" data-toc-en="5. Emergency Warning Signs">
+      <div class="page-header">
+        <div>
+          <div class="chapter-pill" id="p5Pill">✦ अध्याय 5 • आपातकालीन सावधानी</div>
+          <h2 class="page-title" id="p5Title">कब तुरंत डॉक्टर से संपर्क करें?</h2>
+        </div>
+        <div class="page-num-badge" id="p5Num">पृष्ठ 5 / 6</div>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip" id="careProg5" aria-live="polite"><div class="page-prog-meta"><span class="page-prog-done" id="careProgDone5"></span><span class="page-prog-rem" id="careProgRem5"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="careProgFill5" style="width:0%;"></div></div></div>
+        <div class="alert-banner">
+          <h4 style="color:var(--maroon); margin-bottom:8px;" id="emergTitle">🚨 इन लक्षणों को नज़रअंदाज़ न करें:</h4>
+          <ul class="bullet-list" id="listEmerg"></ul>
+        </div>
+
+        <div class="amb-emerg-box" id="ambBoxP5" role="region" aria-label="Emergency Ambulance"><div class="amb-emerg-title" id="ambBoxP5Title">🚨 In case of emergency, call ambulance:</div><div class="amb-btn-row"><a class="amb-call-btn" id="ambBoxP5Btn112" href="tel:112">🚑 Call Ambulance 112</a><a class="amb-call-btn" id="ambBoxP5Btn108" href="tel:108">🚑 Call Ambulance 108</a></div></div>
+
+        <div class="dil-tip">
+          <div class="dil-tip-icon">🚑</div>
+          <div>
+            <div class="dil-tip-title" id="tipTitle5">दिल कुमार की सलाह</div>
+            <div id="tipText5">किसी भी आपातकालीन लक्षण में स्वयं गाड़ी न चलाएं—तुरंत <span style='font-weight:800;color:var(--navy);'>एम्बुलेंस (Ambulance)</span> बुलाएं या परिवार के सदस्य की मदद से Gajraj Hospital, Karnal (24×7 Cardiac Emergency) पहुँचें।</div>
+          </div>
+        </div>
+</div>
+    </section>
+
+    <!-- PAGE 6: BACK COVER & CLINIC GUIDE -->
+    <section class="page" data-toc-hi="6. क्लिनिक संपर्क एवं शेयर (Back Cover)" data-toc-en="6. Clinic Contact & Share (Back Cover)">
+      <div class="page-header">
+        <div>
+          <div class="chapter-pill" id="p6Pill">✦ अध्याय 6 • Back Cover</div>
+          <h2 class="page-title" id="p6Title">क्लिनिक मार्गदर्शन एवं संपर्क सूत्र</h2>
+        </div>
+        <div class="page-num-badge" id="p6Num">पृष्ठ 6 / 6</div>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip" id="careProg6" aria-live="polite"><div class="page-prog-meta"><span class="page-prog-done" id="careProgDone6"></span><span class="page-prog-rem" id="careProgRem6"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="careProgFill6" style="width:0%;"></div></div></div>
+        <div class="amb-emerg-box" id="ambBoxP6" role="region" aria-label="Emergency Ambulance"><div class="amb-emerg-title" id="ambBoxP6Title">🚨 In case of emergency, call ambulance:</div><div class="amb-btn-row"><a class="amb-call-btn" id="ambBoxP6Btn112" href="tel:112">🚑 Call Ambulance 112</a><a class="amb-call-btn" id="ambBoxP6Btn108" href="tel:108">🚑 Call Ambulance 108</a></div></div>
+
+        <div class="back-credentials-card">
+          <div class="doc-head">Dr. Himanshu Parashar</div>
+          <div class="doc-sub">MBBS, MD (Medicine), DrNB (Cardiology) • Senior Consultant & Interventional Cardiologist</div>
+          <div class="doc-sub" style="color:#90E0EF; font-weight:600;">Affiliations: MCSI (Cardiological Society of India) • MACC (American College of Cardiology) • IMA Karnal</div>
+          <div class="doc-phones">
+            <span>📱 Mobile: <a href="tel:8901431430">890-143-1430</a></span>
+            <span>🌐 <a href="https://drhimanshucardiocare.in/" target="_blank">drhimanshucardiocare.in</a></span>
+          </div>
+        </div>
+
+        <div class="info-card" style="border-left: 4px solid var(--aqua);">
+          <h4>🏥 Gajraj Hospital, Karnal (Managed by Syros Healthcare)</h4>
+          <p id="hospDetail"><strong>सोमवार – शनिवार (Mon–Sat) | 24×7 Cardiac Emergency & Cath Lab Services</strong><br>
+          Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana</p>
+        </div>
+
+        <div class="page-contact-footer" style="display:flex;">
+          <a class="contact-dr-btn" style="display:inline-flex;" href="https://wa.me/918901431430?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20Dr.%20Himanshu%20Parashar%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%8F%E0%A4%82%E0%A4%9C%E0%A4%BF%E0%A4%AF%E0%A5%8B%E0%A4%AA%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%80%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%A6%20%E0%A4%AB%E0%A5%89%E0%A4%B2%E0%A5%8B-%E0%A4%85%E0%A4%AA%20%E0%A4%AA%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%B6%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B8%E0%A4%82%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%95%20%E0%A4%95%E0%A4%B0%20%E0%A4%B0%E0%A4%B9%E0%A4%BE/%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener">
+            <span>💬 Contact Dr. Himanshu Parashar</span>
+            <span class="phone-pill">890-143-1430</span>
+          </a>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-whatsapp" id="shareBtn" onclick="shareWhatsApp()">📲 पुस्तिका WhatsApp पर साझा करें</button>
+          <button class="btn-print" id="printBtn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+          <button class="btn-print" id="closeGuideBtn" style="background:var(--ivory); color:var(--maroon); border:1.5px solid var(--maroon);" onclick="closeGuide()">✕ बंद करें (Close)</button>
+        </div>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer class="bottom-nav">
+  <button class="nav-btn" id="prevBtn" onclick="changePage(-1)">← पिछला</button>
+  <span class="page-indicator" id="pageIndicator">मुखपृष्ठ</span>
+  <button class="nav-btn primary-next" id="nextBtn" onclick="changePage(1)">अगला →</button>
+</footer>
+
+<script>
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const tocList = document.getElementById('tocList');
+  let currentPage = 0;
+  let currentLang = 'hi';
+
+  const i18n = {
+    hi: {
+      brandTitle: "दिल की बातें • Post-PTCA Care",
+      chapBtn: "☰ अध्याय",
+      tocHeading: "विषय सूची",
+      covBadge: "✦ डिस्चार्ज एवं रिकवरी मार्गदर्शिका • Post-PTCA Care Guide",
+      covTitle: "एंजियोप्लास्टी के बाद देखभाल",
+      covSub: "स्टेंट (PTCA) के बाद दवाओं, कलाई/जांघ की देखभाल, खान-पान और सुरक्षित रिकवरी की आसान पुस्तिका",
+      covMascot: "स्वस्थ रिकवरी की शुभकामनाएं — दिल कुमार ❤️",
+      btnStart: "निर्देशिका पढ़ना शुरू करें →",
+      p1Pill: "✦ अध्याय 1 • पहले 7 दिन (First 7 Days)",
+      p1Title: "कलाई (Radial) या जांघ (Femoral) की देखभाल",
+      p1Lead: "एंजियोप्लास्टी जिस नस के रास्ते से हुई है, उसका विकल्प नीचे चुनें:",
+      tabRadial: "🖐️ कलाई से हुई जांच (Radial Route)",
+      tabFemoral: "🦵 जांघ से हुई जांच (Femoral Route)",
+      listRadial: [
+        "<strong>पट्टी (Dressing):</strong> डिस्चार्ज के अगले दिन डॉक्टर के निर्देशानुसार पट्टी हटा दें। जगह को साफ और सूखा रखें।",
+        "<strong>हाथ को आराम दें:</strong> पहले <strong>5–7 दिनों</strong> तक उस हाथ से भारी सामान (2–3 किलो से अधिक) न उठाएं, न ही मोटरसाइकिल/स्कूटर का हैंडल कसकर पकड़ें।",
+        "<strong>नहाना:</strong> 24 घंटे बाद सामान्य पानी से नहा सकते हैं, लेकिन घाव वाली जगह को रगड़ें नहीं।"
+      ],
+      listFemoral: [
+        "<strong>पट्टी और सफाई:</strong> 24–48 घंटे बाद पट्टी हटाकर जगह को साफ व सूखा रखें; कोई क्रीम या पाउडर न लगाएं।",
+        "<strong>सीढ़ियां और झुकना:</strong> पहले <strong>5–7 दिनों</strong> तक तेज़ सीढ़ियां न चढ़ें, ज़मीन पर पालथी मारकर या उकड़ूं (Squat) न बैठें, और खांसते या छींकते समय जांघ को हल्के हाथ से सहारा दें।",
+        "<strong>वजन उठाना:</strong> कम से कम 2 हफ्ते तक कोई भारी वजन न उठाएं।"
+      ],
+      tipTitle: "दिल कुमार की सलाह",
+      tipText1: "कलाई या जांघ पर हल्का नीला निशान (Bruising) सामान्य है और 1–2 हफ्ते में अपने आप गायब हो जाता है।",
+      p2Pill: "✦ अध्याय 2 • सबसे महत्वपूर्ण सुरक्षा",
+      p2Title: "दवाओं के नियम (खून पतला करने की दवा)",
+      medAlert: "<strong>⚠️ जीवनरक्षक नियम:</strong> स्टेंट के अंदर खून का थक्का (Stent Thrombosis) न जमे, इसके लिए दी गई <strong>खून पतला करने की दवा (Antiplatelet — Aspirin, Clopidogrel, Ticagrelor या Prasugrel)</strong> और <strong>कोलेस्ट्रॉल की दवा (Statin)</strong> एक भी दिन न छोड़ें। बिना डॉक्टर की सलाह के दवा बंद करना जानलेवा हो सकता है।",
+      chk: [
+        "<strong>सुबह की दवाएं:</strong> नाश्ते के बाद निर्धारित समय पर ली गईं",
+        "<strong>रात की दवाएं:</strong> कोलेस्ट्रॉल (Statin) व रात की खुराक ली गई",
+        "<strong>बैकअप स्टॉक:</strong> कम से कम 7 दिन की दवा घर में उपलब्ध है",
+        "<strong>सर्जरी/दांत Alert:</strong> किसी भी ऑपरेशन से पहले कार्डियोलॉजिस्ट से पूछा"
+      ],
+      tipText2: "दवा खत्म होने से कम से कम 5 दिन पहले नई पट्टी खरीद कर रखें। यात्रा पर जाते समय दवाएं हमेशा अपने हैंड-बैग में साथ रखें।",
+      p3Pill: "✦ अध्याय 3 • रिकवरी कैलेंडर",
+      p3Title: "चलना-फिरना, ड्राइविंग और भारी वजन",
+      thTime: "समय अवधि",
+      thAllowed: "अनुमत गतिविधियां और सावधानियां",
+      t1: "दिन 1 – 3",
+      d1: "घर के अंदर आराम से टहलें, हल्का भोजन लें और पर्याप्त नींद लें। सीढ़ियां केवल आवश्यकता होने पर धीरे-धीरे चढ़ें।",
+      t2: "दिन 4 – 14",
+      d2: "सुबह या शाम समतल जगह पर <strong>15–20 मिनट</strong> धीमी वॉक शुरू करें। यदि STEMI (हार्ट अटैक) नहीं हुआ था, तो 2 हफ्ते बाद हल्के ऑफिस कार्य शुरू कर सकते हैं।",
+      t3: "3 – 4 सप्ताह",
+      d3: "डॉक्टर की जांच के बाद वॉक को <strong>30 मिनट</strong> तक बढ़ाएं। <strong>कार/बाइक ड्राइविंग और सीढ़ियां चढ़ना 4th week (4 हफ्ते) के बाद</strong> शुरू करें।",
+      t4: "3 महीने तक",
+      d4: "<strong>भारी वजन उठाने से परहेज़:</strong> एंजियोप्लास्टी के बाद <strong>3 महीने तक</strong> भारी बाल्टी, गैस सिलेंडर, या ज़्यादा वजन उठाने और कठिन कसरत से बचें।",
+      tipText3: "वॉक करते समय इतनी ही रफ़्तार रखें कि आप आराम से बात कर सकें। यदि सांस फूले या थकान लगे तो तुरंत रुककर आराम करें।",
+      p4Pill: "✦ अध्याय 4 • खान-पान और जांच",
+      p4Title: "दिल के अनुकूल खान-पान और OPD फॉलो-अप",
+      listDiet: [
+        "<strong>कम नमक और कम चिकनाई:</strong> दिन भर में 1 छोटे चम्मच (5 ग्राम) से कम नमक लें। तली हुई चीज़ें, मलाई, ज़्यादा घी और पैक्ड नमकीन से बचें।",
+        "<strong>फाइबर और प्रोटीन:</strong> हरी सब्ज़ियां, सलाद, अंकुरित दालें, चोकर युक्त आटा और मौसमी फल शामिल करें।",
+        "<strong>तम्बाकू पूर्णतः बंद:</strong> बीड़ी, सिगरेट, हुक्का और तम्बाकू का सेवन पूरी तरह बंद रखें—यह स्टेंट को दोबारा बंद होने से बचाने के लिए सबसे ज़रूरी है।",
+        "<strong>पहला फॉलो-अप:</strong> डिस्चार्ज के <strong>5th day (5वें दिन)</strong> पर अपनी डिस्चार्ज फाइल और दवाओं के साथ Gajraj Hospital, Karnal में ज़रूर दिखाएं।"
+      ],
+      tipText4: "स्टेंट डलने के बाद LDL (खराब कोलेस्ट्रॉल) को <span style='font-weight:800;color:var(--navy);'>50–70 mg/dL</span> के लक्ष्य में रखना भविष्य में नए ब्लॉकेज से बचाता है।",
+      p5Pill: "✦ अध्याय 5 • आपातकालीन सावधानी",
+      p5Title: "कब तुरंत डॉक्टर से संपर्क करें?",
+      emergTitle: "🚨 इन लक्षणों को नज़रअंदाज़ न करें:",
+      listEmerg: [
+        "सीने में दोबारा भारीपन, दबाव, जकड़न, घबराहट या सांस फूलना",
+        "कलाई या जांघ के घाव से लगातार खून बहना, तेज़ सूजन आना, या हाथ/पैर का ठंडा व सुन्न पड़ना",
+        "मसूड़ों से अत्यधिक खून आना, काले रंग का मल (Black Stool) या पेशाब में खून दिखना",
+        "चक्कर आना या बेहोशी महसूस होना"
+      ],
+      tipText5: "किसी भी आपातकालीन लक्षण में स्वयं गाड़ी न चलाएं—तुरंत <span style='font-weight:800;color:var(--navy);'>एम्बुलेंस (Ambulance)</span> बुलाएं या परिवार के सदस्य की मदद से Gajraj Hospital, Karnal (24×7 Cardiac Emergency) पहुँचें।",
+      p6Pill: "✦ अध्याय 6 • Back Cover",
+      p6Title: "क्लिनिक मार्गदर्शन एवं संपर्क सूत्र",
+      hospDetail: "<strong>सोमवार – शनिवार (Mon–Sat) | 24×7 Cardiac Emergency & Cath Lab Services</strong><br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana",
+      shareBtn: "📲 पुस्तिका WhatsApp पर साझा करें",
+      printBtn: "🖨️ Print / Save as PDF",
+      closeGuideBtn: "✕ बंद करें (Close)",
+      prevBtn: "← पिछला",
+      nextBtn: "अगला →",
+      coverLabel: "मुखपृष्ठ",
+      pageWord: "पृष्ठ"
+    },
+    en: {
+      brandTitle: "Dil Ki Baatein • Post-PTCA Care",
+      chapBtn: "☰ Chapters",
+      tocHeading: "Table of Contents",
+      covBadge: "✦ Post-PTCA & Stent Discharge Care Guide",
+      covTitle: "Care After Angioplasty & Stenting",
+      covSub: "A simple patient recovery booklet covering medications, wrist/groin access care, diet, and daily milestones after discharge.",
+      covMascot: "Wishing you a healthy recovery — Dil Kumar ❤️",
+      btnStart: "Start Reading Guide →",
+      p1Pill: "✦ Chapter 1 • First 7 Days",
+      p1Title: "Wrist (Radial) or Groin (Femoral) Site Care",
+      p1Lead: "Select the access route used for your angioplasty below:",
+      tabRadial: "🖐️ Wrist Access (Radial Route)",
+      tabFemoral: "🦵 Groin Access (Femoral Route)",
+      listRadial: [
+        "<strong>Dressing Removal:</strong> Remove the bandage the day after discharge as instructed. Keep the puncture site clean and dry.",
+        "<strong>Rest the Arm:</strong> For the first <strong>5–7 days</strong>, avoid lifting heavy objects (over 2–3 kg) with that hand or tightly gripping a two-wheeler handle.",
+        "<strong>Bathing:</strong> You may bathe normally after 24 hours, but avoid scrubbing directly over the puncture site."
+      ],
+      listFemoral: [
+        "<strong>Dressing & Hygiene:</strong> Remove the bandage after 24–48 hours and keep the groin area clean and dry; avoid applying creams or powders.",
+        "<strong>Stairs & Bending:</strong> For the first <strong>5–7 days</strong>, avoid rapid stair climbing, sitting cross-legged or squatting on the floor, and support the groin gently when coughing or sneezing.",
+        "<strong>Heavy Lifting:</strong> Avoid lifting heavy weights for at least 2 weeks."
+      ],
+      tipTitle: "Tip from Dil Kumar",
+      tipText1: "Mild bluish or yellowish bruising around the wrist or groin is common and fades naturally within 1–2 weeks.",
+      p2Pill: "✦ Chapter 2 • Critical Protection",
+      p2Title: "Medication Rules (Blood Thinners & Statins)",
+      medAlert: "<strong>⚠️ Life-Saving Rule:</strong> Never miss a single dose of your prescribed <strong>blood thinners (Antiplatelets — Aspirin, Clopidogrel, Ticagrelor, or Prasugrel)</strong> and <strong>cholesterol medication (Statin)</strong>. Stopping these medicines without your cardiologist's approval can cause a sudden clot inside the stent.",
+      chk: [
+        "<strong>Morning Medications:</strong> Taken on time after breakfast",
+        "<strong>Night Medications:</strong> Cholesterol (Statin) and evening dose taken",
+        "<strong>Buffer Stock:</strong> At least 7 days of medicines kept in reserve at home",
+        "<strong>Procedure Alert:</strong> Consult cardiologist before any dental work or surgery"
+      ],
+      tipText2: "Refill your prescription at least 5 days before running out, and always carry medicines in your hand luggage while traveling.",
+      p3Pill: "✦ Chapter 3 • Recovery Timeline",
+      p3Title: "Walking, Driving & Heavy Lifting",
+      thTime: "Timeframe",
+      thAllowed: "Permitted Activities & Precautions",
+      t1: "Days 1 – 3",
+      d1: "Walk comfortably indoors, eat light meals, and get adequate rest. Climb stairs slowly only when necessary.",
+      t2: "Days 4 – 14",
+      d2: "Start <strong>15–20 minutes</strong> of slow walking on flat ground morning or evening. If there was no STEMI (heart attack), light office work may resume after 2 weeks.",
+      t3: "Weeks 3 – 4",
+      d3: "After follow-up clearance, gradually increase walking to <strong>30 minutes</strong>. Resume <strong>car/bike driving and climbing stairs after the 4th week</strong>.",
+      t4: "Up to 3 Months",
+      d4: "<strong>Heavy Lifting Restriction:</strong> Avoid lifting heavy buckets, gas cylinders, or performing strenuous exertion for <strong>3 months</strong> after angioplasty.",
+      tipText3: "Keep your walking pace comfortable enough to hold a conversation. Stop and rest immediately if you feel breathless or fatigued.",
+      p4Pill: "✦ Chapter 4 • Diet & Follow-Up",
+      p4Title: "Heart-Healthy Diet & OPD Follow-Up",
+      listDiet: [
+        "<strong>Low Salt & Low Saturated Fat:</strong> Restrict salt to less than 1 teaspoon (5 g) daily. Avoid fried snacks, cream, excess ghee, and packaged salty foods.",
+        "<strong>High Fiber & Lean Protein:</strong> Include green vegetables, salads, sprouted pulses, whole-grain/bran chapatis, and seasonal fruits.",
+        "<strong>Complete Tobacco Cessation:</strong> Strictly avoid smoking, bidi, hookah, and chewing tobacco—this is essential to prevent stent re-narrowing.",
+        "<strong>First Follow-Up Visit:</strong> Visit Gajraj Hospital, Karnal on the <strong>5th day after discharge</strong> with your discharge summary and current medicines."
+      ],
+      tipText4: "Keeping LDL (bad cholesterol) at <span style='font-weight:800;color:var(--navy);'>50–70 mg/dL</span> after stenting protects your arteries from future blockages.",
+      p5Pill: "✦ Chapter 5 • Emergency Precautions",
+      p5Title: "When to Contact Your Doctor Immediately",
+      emergTitle: "🚨 Do Not Ignore These Warning Signs:",
+      listEmerg: [
+        "Recurrent chest heaviness, pressure, tightness, restlessness, or shortness of breath",
+        "Active bleeding, rapidly growing swelling, or coldness/numbness at the wrist or groin site",
+        "Unusual gum bleeding, black tarry stools, or blood in the urine",
+        "Dizziness, lightheadedness, or fainting"
+      ],
+      tipText5: "Do not drive yourself during an emergency—call an <span style='font-weight:800;color:var(--navy);'>ambulance</span> immediately or have a family member bring you to Gajraj Hospital, Karnal (24×7 Cardiac Emergency).",
+      p6Pill: "✦ Chapter 6 • Back Cover",
+      p6Title: "Clinic Directory & Contact Details",
+      hospDetail: "<strong>Monday – Saturday (Mon–Sat) | 24×7 Cardiac Emergency & Cath Lab Services</strong><br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana",
+      shareBtn: "📲 Share Booklet on WhatsApp",
+      printBtn: "🖨️ Print / Save as PDF",
+      prevBtn: "← Prev",
+      nextBtn: "Next →",
+      coverLabel: "Cover",
+      pageWord: "Page"
+    }
+  };
+
+  function buildTOC() {
+    tocList.innerHTML = '';
+    pages.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'toc-item' + (idx === currentPage ? ' active' : '');
+      btn.textContent = p.getAttribute(currentLang === 'hi' ? 'data-toc-hi' : 'data-toc-en');
+      btn.onclick = () => {
+        goToPage(idx);
+        toggleDrawer();
+      };
+      tocList.appendChild(btn);
+    });
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+
+    const c = i18n[lang];
+    document.getElementById('brandTitle').textContent = c.brandTitle;
+    document.getElementById('chapBtn').textContent = c.chapBtn;
+    document.getElementById('tocHeading').textContent = c.tocHeading;
+    document.getElementById('covBadge').textContent = c.covBadge;
+    document.getElementById('covTitle').textContent = c.covTitle;
+    document.getElementById('covSub').textContent = c.covSub;
+    document.getElementById('covMascot').textContent = c.covMascot;
+    document.getElementById('btnStart').textContent = c.btnStart;
+
+    document.getElementById('p1Pill').textContent = c.p1Pill;
+    document.getElementById('p1Title').textContent = c.p1Title;
+    document.getElementById('p1Lead').textContent = c.p1Lead;
+    document.getElementById('tabRadial').textContent = c.tabRadial;
+    document.getElementById('tabFemoral').textContent = c.tabFemoral;
+    document.getElementById('listRadial').innerHTML = c.listRadial.map(i => `<li>${i}</li>`).join('');
+    document.getElementById('listFemoral').innerHTML = c.listFemoral.map(i => `<li>${i}</li>`).join('');
+
+    document.getElementById('p2Pill').textContent = c.p2Pill;
+    document.getElementById('p2Title').textContent = c.p2Title;
+    document.getElementById('medAlert').innerHTML = c.medAlert;
+    document.getElementById('chk1').innerHTML = c.chk[0];
+    document.getElementById('chk2').innerHTML = c.chk[1];
+    document.getElementById('chk3').innerHTML = c.chk[2];
+    document.getElementById('chk4').innerHTML = c.chk[3];
+
+    document.getElementById('p3Pill').textContent = c.p3Pill;
+    document.getElementById('p3Title').textContent = c.p3Title;
+    document.getElementById('thTime').textContent = c.thTime;
+    document.getElementById('thAllowed').textContent = c.thAllowed;
+    document.getElementById('t1').textContent = c.t1;
+    document.getElementById('d1').innerHTML = c.d1;
+    document.getElementById('t2').textContent = c.t2;
+    document.getElementById('d2').innerHTML = c.d2;
+    document.getElementById('t3').textContent = c.t3;
+    document.getElementById('d3').innerHTML = c.d3;
+    document.getElementById('t4').textContent = c.t4;
+    document.getElementById('d4').innerHTML = c.d4;
+
+    document.getElementById('p4Pill').textContent = c.p4Pill;
+    document.getElementById('p4Title').textContent = c.p4Title;
+    document.getElementById('listDiet').innerHTML = c.listDiet.map(i => `<li>${i}</li>`).join('');
+
+    document.getElementById('p5Pill').textContent = c.p5Pill;
+    document.getElementById('p5Title').textContent = c.p5Title;
+    document.getElementById('emergTitle').textContent = c.emergTitle;
+    document.getElementById('listEmerg').innerHTML = c.listEmerg.map(i => `<li>${i}</li>`).join('');
+
+    document.getElementById('p6Pill').textContent = c.p6Pill;
+    document.getElementById('p6Title').textContent = c.p6Title;
+    document.getElementById('hospDetail').innerHTML = c.hospDetail;
+    document.getElementById('shareBtn').textContent = c.shareBtn;
+    document.getElementById('printBtn').textContent = c.printBtn;
+    document.getElementById('closeGuideBtn').textContent = c.closeGuideBtn;
+
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById('tipTitle' + i).textContent = c.tipTitle;
+      document.getElementById('tipText' + i).innerHTML = c['tipText' + i];
+    }
+
+    for (let i = 1; i <= 6; i++) {
+      document.getElementById('p' + i + 'Num').textContent = `${c.pageWord} ${i} / 6`;
+    }
+
+    document.getElementById('prevBtn').textContent = c.prevBtn;
+    document.getElementById('nextBtn').textContent = c.nextBtn;
+
+    buildTOC();
+    updatePageIndicator();
+  }
+
+  function updatePageIndicator() {
+    const c = i18n[currentLang];
+    document.getElementById('pageIndicator').textContent =
+      currentPage === 0 ? c.coverLabel : `${c.pageWord} ${currentPage} / ${pages.length - 1}`;
+  }
+
+  function goToPage(index) {
+    if (index < 0 || index >= pages.length) return;
+    pages[currentPage].classList.remove('active');
+    currentPage = index;
+    pages[currentPage].classList.add('active');
+
+    document.querySelectorAll('.toc-item').forEach((el, i) => {
+      el.classList.toggle('active', i === currentPage);
+    });
+
+    document.getElementById('prevBtn').disabled = currentPage === 0;
+    document.getElementById('nextBtn').disabled = currentPage === pages.length - 1;
+    updatePageIndicator();
+
+    const pct = ((currentPage + 1) / pages.length) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function changePage(delta) {
+    goToPage(currentPage + delta);
+  }
+
+  function toggleDrawer() {
+    document.getElementById('drawer').classList.toggle('open');
+    document.getElementById('backdrop').classList.toggle('open');
+  }
+
+  function switchRoute(route) {
+    document.getElementById('tabRadial').classList.toggle('active', route === 'radial');
+    document.getElementById('tabFemoral').classList.toggle('active', route === 'femoral');
+    document.getElementById('panelRadial').classList.toggle('active', route === 'radial');
+    document.getElementById('panelFemoral').classList.toggle('active', route === 'femoral');
+  }
+
+  function shareWhatsApp() {
+    const text = currentLang === 'hi'
+      ? "❤️ एंजियोप्लास्टी (PTCA) और स्टेंट के बाद देखभाल निर्देशिका\nDr. Himanshu Parashar • Gajraj Hospital, Karnal\nhttps://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/care.html\nAppointment / Emergency: 890-143-1430"
+      : "❤️ Post-Angioplasty (PTCA) & Stent Discharge Care Guide\nDr. Himanshu Parashar • Gajraj Hospital, Karnal\nhttps://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/care.html\nAppointment / Emergency: 890-143-1430";
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') changePage(1);
+    if (e.key === 'ArrowLeft') changePage(-1);
+  });
+
+  let touchStartX = 0;
+  const swipeArea = document.getElementById('swipeArea');
+  swipeArea.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  swipeArea.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) changePage(1);
+      else changePage(-1);
+    }
+  }, { passive: true });
+
+  function closeGuide() {
+    window.location.href = './index.html';
+  }
+
+  setLang('hi');
+  goToPage(0);
+
+  const totalCareSections = 6;
+
+  function updateCareProgress() {
+    const donePct = Math.round((currentPage / totalCareSections) * 100);
+    const remPct = 100 - donePct;
+    const remSections = totalCareSections - currentPage;
+
+    for (let i = 0; i <= totalCareSections; i++) {
+      const doneEl = document.getElementById('careProgDone' + i);
+      const remEl = document.getElementById('careProgRem' + i);
+      const fillEl = document.getElementById('careProgFill' + i);
+      if (!doneEl || !remEl || !fillEl) continue;
+
+      if (currentLang === 'hi') {
+        doneEl.textContent = currentPage === 0
+          ? `प्रगति: ${donePct}% पूर्ण (मुखपृष्ठ • 0 / ${totalCareSections} अध्याय)`
+          : `प्रगति: ${donePct}% पूर्ण (${currentPage} / ${totalCareSections} अध्याय पूरे)`;
+        remEl.textContent = remSections === 0
+          ? `बाकी: 0 अध्याय (0% शेष — निर्देशिका पूर्ण)`
+          : `बाकी: ${remSections} अध्याय (${remPct}% शेष)`;
+      } else {
+        doneEl.textContent = currentPage === 0
+          ? `Progress: ${donePct}% Completed (Cover • 0 / ${totalCareSections} Sections)`
+          : `Progress: ${donePct}% Completed (${currentPage} / ${totalCareSections} Sections Done)`;
+        remEl.textContent = remSections === 0
+          ? `Remaining: 0 Sections (0% Left — Complete)`
+          : `Remaining: ${remSections} ${remSections === 1 ? 'Section' : 'Sections'} (${remPct}% Left)`;
+      }
+      fillEl.style.width = donePct + '%';
+    }
+  }
+
+  const sizes = [100, 116, 130];
+  let sizeIdx = 0;
+  function applySize() {
+    document.documentElement.style.fontSize = sizes[sizeIdx] + '%';
+  }
+  function saveCareState() {
+    try {
+      localStorage.setItem('dkcare', JSON.stringify({ l: currentLang, s: sizeIdx }));
+    } catch (e) {}
+  }
+  function cycleSize() {
+    sizeIdx = (sizeIdx + 1) % sizes.length;
+    applySize();
+    saveCareState();
+  }
+
+  const _origGoToPage = goToPage;
+  goToPage = function(index) {
+    _origGoToPage(index);
+    updateCareProgress();
+  };
+
+  const _origSetLang = setLang;
+  setLang = function(lang) {
+    _origSetLang(lang);
+    const sb = document.getElementById('sizeBtn');
+    if (sb) sb.title = lang === 'hi' ? 'अक्षर का आकार' : 'Text size';
+    updateCareProgress();
+    saveCareState();
+  };
+
+  let savedCare = {};
+  try {
+    savedCare = JSON.parse(localStorage.getItem('dkcare') || '{}');
+  } catch (e) {}
+  sizeIdx = (savedCare.s >= 0 && savedCare.s < sizes.length) ? savedCare.s : 0;
+  applySize();
+  setLang(savedCare.l === 'en' ? 'en' : 'hi');
+  updateCareProgress();
+  document.getElementById('btnHi').setAttribute('aria-label', 'हिंदी');
+  document.getElementById('btnEn').setAttribute('aria-label', 'English');
+
+
+  function updateAmbulanceCopy() {
+    const isHi = currentLang === 'hi';
+    const titleText = isHi
+      ? '🚨 आपात स्थिति में एम्बुलेंस बुलाएं (In case of emergency, call ambulance):'
+      : '🚨 In case of emergency, call ambulance:';
+    const b112Text = isHi ? '🚑 एम्बुलेंस 112 कॉल करें' : '🚑 Ambulance 112';
+    const b108Text = isHi ? '🚑 एम्बुलेंस 108 कॉल करें' : '🚑 Ambulance 108';
+
+    ['ambBoxP5', 'ambBoxP6'].forEach(id => {
+      const tEl = document.getElementById(id + 'Title');
+      const n112 = document.getElementById(id + 'Btn112');
+      const n108 = document.getElementById(id + 'Btn108');
+      if (tEl) tEl.textContent = titleText;
+      if (n112) n112.textContent = b112Text;
+      if (n108) n108.textContent = b108Text;
+    });
+  }
+
+  const _origSetLangAmb = setLang;
+  setLang = function(lang) {
+    _origSetLangAmb(lang);
+    updateAmbulanceCopy();
+  };
+  updateAmbulanceCopy();
+  updateCareProgress();
+  setLang(currentLang);
+  goToPage(currentPage);
+
+</script>
+</body>
+</html>

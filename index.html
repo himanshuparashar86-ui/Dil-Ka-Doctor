@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>दिल का डॉक्टर • Dil Ka Doctor — Dr. Himanshu Parashar | Gajraj Hospital, Karnal</title>
+<meta name="description" content="Bilingual Hindi and English patient education and cardiac checkup portal for Dr. Himanshu Parashar at Gajraj Hospital, Karnal.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="दिल का डॉक्टर • Dil Ka Doctor — Dr. Himanshu Parashar">
+<meta property="og:description" content="Patient awareness booklet, 2-minute heart health check, and post-angioplasty discharge care guide.">
+<meta name="theme-color" content="#00646B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00646B;
+    --teal-dark: #004A50;
+    --mint: #75C9B5;
+    --bone: #F5F2E9;
+    --ivory: #FAF8F3;
+    --navy: #142C3D;
+    --navy-deep: #0E1F2B;
+    --maroon: #9E1B32;
+    --maroon-soft: #F9ECEF;
+    --text-main: #142C3D;
+    --text-muted: #395061;
+    --border: #D8D3C5;
+    --font-scale: 1.15;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: linear-gradient(160deg, #142C3D 0%, #0E1F2B 60%, #004A50 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Bar */
+  .topbar {
+    background: rgba(20, 44, 61, 0.96);
+    backdrop-filter: blur(12px);
+    color: var(--bone);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid rgba(117, 201, 181, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    min-width: 0;
+  }
+
+  .brand-mini span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .brand-pulse {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(0, 100, 107, 0.45);
+    border: 1px solid var(--mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(117, 201, 181, 0.45);
+    border-radius: 10px;
+    padding: 2px;
+  }
+
+  .lang-btn {
+    background: transparent;
+    color: var(--mint);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--teal);
+    color: var(--bone);
+  }
+
+  .size-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--mint);
+    border: 1px solid rgba(117, 201, 181, 0.45);
+    padding: 6px 11px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .size-btn:hover {
+    background: var(--teal);
+    color: var(--bone);
+  }
+
+  /* Main Container */
+  .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 14px 40px;
+  }
+
+  .app-shell {
+    background: var(--bone);
+    width: 100%;
+    max-width: 780px;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(14, 31, 43, 0.45), 0 0 0 1px rgba(117, 201, 181, 0.35);
+    overflow: hidden;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(155deg, var(--navy) 0%, var(--teal) 100%);
+    color: var(--bone);
+    padding: 28px 20px 24px;
+    text-align: center;
+    border-bottom: 3px solid var(--mint);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(117, 201, 181, 0.16);
+    border: 1px solid var(--mint);
+    color: var(--mint);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .doc-name {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    font-size: calc(1.5rem * var(--font-scale));
+    font-weight: 800;
+    color: var(--bone);
+    line-height: 1.3;
+  }
+
+  .hero-sub {
+    max-width: 580px;
+    margin: 8px auto 0;
+    font-size: calc(0.96rem * var(--font-scale));
+    color: var(--ivory);
+    line-height: 1.58;
+  }
+
+  /* Body */
+  .content-wrap {
+    padding: 20px 18px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .install-card {
+    display: none;
+    background: rgba(117, 201, 181, 0.2);
+    border: 1.5px solid var(--teal);
+    border-radius: 16px;
+    padding: 14px 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .install-btn {
+    background: var(--teal);
+    color: var(--bone);
+    border: 1.5px solid var(--mint);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .install-btn:hover {
+    background: var(--navy);
+  }
+
+  .section-label {
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--teal);
+    padding-left: 4px;
+  }
+
+  .link-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .portal-btn {
+    background: var(--ivory);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 16px;
+    text-decoration: none;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+    box-shadow: 0 6px 18px rgba(20, 44, 61, 0.05);
+  }
+
+  .portal-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--teal);
+    background: #F0ECE0;
+    box-shadow: 0 10px 24px rgba(20, 44, 61, 0.1);
+  }
+
+  .portal-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .portal-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .portal-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(117, 201, 181, 0.24);
+    border: 1.5px solid var(--mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+  }
+
+  .portal-title {
+    font-size: calc(1.04rem * var(--font-scale));
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.35;
+  }
+
+  .portal-domain {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--teal);
+    background: rgba(117, 201, 181, 0.22);
+    border: 1px solid var(--mint);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-top: 4px;
+  }
+
+  .portal-sub {
+    font-size: calc(0.9rem * var(--font-scale));
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.48;
+  }
+
+  .portal-arrow {
+    background: var(--teal);
+    color: var(--bone);
+    border: 1px solid var(--mint);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* Doctor & Hospital Card */
+  .doc-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    color: var(--bone);
+    border-radius: 18px;
+    padding: 18px;
+    border: 1.5px solid var(--mint);
+    box-shadow: 0 10px 24px rgba(20, 44, 61, 0.16);
+    line-height: 1.58;
+  }
+
+  .doc-card-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--mint);
+  }
+
+  .doc-card-qual {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--bone);
+    margin-top: 2px;
+  }
+
+  .doc-card-affil {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--mint);
+    margin-top: 3px;
+  }
+
+  .doc-card-addr {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(117, 201, 181, 0.35);
+    font-size: 0.94rem;
+    color: var(--bone);
+  }
+
+  /* Quick Action Grid */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-align: center;
+    transition: transform 0.18s;
+  }
+
+  .action-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-call {
+    background: var(--teal);
+    color: var(--bone);
+    border: 1.5px solid var(--mint);
+  }
+
+  .btn-map {
+    background: var(--ivory);
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-emerg {
+    background: var(--maroon-soft);
+    color: var(--maroon);
+    border: 1.5px solid var(--maroon);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    padding-top: 4px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-mini">
+    <div class="brand-pulse">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#75C9B5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+    </div>
+    <span id="topBrand">दिल का डॉक्टर • Dr. Himanshu</span>
+  </div>
+  <div class="top-actions">
+    <div class="lang-switch" role="group" aria-label="Language Switch">
+      <button class="lang-btn active" id="btnHi" onclick="setLang('hi')">हिंदी</button>
+      <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+    </div>
+    <button class="size-btn" id="sizeBtn" onclick="cycleSize()" aria-label="Text size">A+</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="app-shell">
+
+    <section class="hero">
+      <div class="hero-badge" id="heroBadge">✦ दिल का डॉक्टर • Dil Ka Doctor</div>
+      <div class="doc-name">Awareness program by Dr. Himanshu Parashar</div>
+      
+    </section>
+
+    <section class="content-wrap">
+
+      <div class="install-card" id="installCard">
+        <div>
+          <strong style="color:var(--navy); font-size:0.98rem;" id="instTitle">📲 फ़ोन की Home Screen पर ऐप इंस्टॉल करें</strong>
+          <div style="font-size:0.88rem; color:var(--text-muted);" id="instSub">एक टैप में 'दिल का डॉक्टर' पोर्टल खोलें</div>
+        </div>
+        <button class="install-btn" id="installBtn">Install App</button>
+      </div>
+
+      <div class="section-label" id="secResources">मरीज़ों के लिए उपयोगी लिंक • Patient Resources</div>
+
+      <div class="link-stack">
+        <a class="portal-btn" href="./book.html">
+          <div class="portal-left">
+            <div class="portal-icon">📖</div>
+            <div class="portal-text">
+              <div class="portal-title" id="b1Title">दिल की बातें — हृदय पुस्तिका</div>
+              <div class="portal-sub" id="b1Sub">हार्ट अटैक के लक्षण, Golden Hour, ब्लॉकेज डेमो, स्टेंट के भ्रम व सच्चाई, और सही खान-पान</div>
+            </div>
+          </div>
+          <div class="portal-arrow">→</div>
+        </a>
+
+        <a class="portal-btn" href="./check.html">
+          <div class="portal-left">
+            <div class="portal-icon">🩺</div>
+            <div class="portal-text">
+              <div class="portal-title" id="b2Title">दिल की जाँच करें</div>
+              <div class="portal-sub" id="b2Sub">अपने लक्षणों और BP/शुगर/कोलेस्ट्रॉल के आधार पर जानें कौन-सी जांच (ECG, ECHO, TMT) उपयोगी है</div>
+            </div>
+          </div>
+          <div class="portal-arrow">→</div>
+        </a>
+
+        <a class="portal-btn" href="./care.html">
+          <div class="portal-left">
+            <div class="portal-icon">❤️‍🩹</div>
+            <div class="portal-text">
+              <div class="portal-title" id="b3Title">एंजियोप्लास्टी (PTCA) और स्टेंट के बाद देखभाल</div>
+              <div class="portal-sub" id="b3Sub">डिस्चार्ज के बाद दवाओं के नियम, कलाई/जांघ की देखभाल, वॉक और 3 महीने भारी वजन से बचाव</div>
+            </div>
+          </div>
+          <div class="portal-arrow">→</div>
+        </a>
+
+        <a class="portal-btn" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener">
+          <div class="portal-left">
+            <div class="portal-icon">🌐</div>
+            <div class="portal-text">
+              <div class="portal-title" id="b4Title">Official website</div>
+              <span class="portal-domain">drhimanshucardiocare.in</span>
+              <div class="portal-sub" id="b4Sub">कार्डियोलॉजी सेवाएं, डॉक्टर प्रोफ़ाइल और क्लिनिक की संपूर्ण जानकारी</div>
+            </div>
+          </div>
+          <div class="portal-arrow">→</div>
+        </a>
+      </div>
+
+      <div class="section-label" id="secContact">संपर्क एवं क्लिनिक पता • Contact &amp; Address</div>
+
+      <div class="doc-card">
+        <div class="doc-card-name">Dr. Himanshu Parashar</div>
+        <div class="doc-card-qual">MBBS, MD (Medicine), DrNB (Cardiology) • Senior Consultant &amp; Interventional Cardiologist</div>
+        <div class="doc-card-affil">Affiliations: MCSI • MACC • IMA Karnal &nbsp;|&nbsp; HMC: HN-22695</div>
+        <div class="doc-card-addr" id="hospBox">
+          <strong>Gajraj Hospital, Karnal</strong><br>
+          Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana<br>
+          सोमवार – शनिवार (Mon–Sat) • 24×7 Cardiac Emergency &amp; Cath Lab<br>
+          📱 Phone / Appointment: <strong>890-143-1430</strong>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <a class="action-btn btn-call" href="tel:8901431430">
+          📞 Call: 890-143-1430
+        </a>
+        <a class="action-btn btn-map" id="mapBtn" href="https://www.google.com/maps/place/Dr+Himanshu+Parashar+%7C+Cardiologist/@29.6945204,76.9933184,19z/data=!3m1!4b1!4m6!3m5!1s0x390e7bcde8e76f21:0x92b9b74e118852f8!8m2!3d29.6945192!4d76.9939621!16s%2Fg%2F11msm04ndh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+          📍 Google Maps लोकेशन
+        </a>
+        <a class="action-btn btn-emerg" id="ambBtn" href="tel:112">
+          🚑 Emergency Ambulance: 112 / 108
+        </a>
+      </div>
+
+      <div class="footer-note" id="footerNote">
+        दिल का डॉक्टर • Gajraj Hospital, Karnal • 24×7 Cardiac Care: 890-143-1430
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<script>
+  let currentLang = 'hi';
+
+  const copy = {
+    hi: {
+      topBrand: "दिल का डॉक्टर • Dr. Himanshu",
+      heroBadge: "✦ दिल का डॉक्टर • Dil Ka Doctor",
+      heroSub: "",
+      instTitle: "📲 फ़ोन की Home Screen पर ऐप इंस्टॉल करें",
+      instSub: "एक टैप में 'दिल का डॉक्टर' पोर्टल खोलें",
+      secResources: "मरीज़ों के लिए उपयोगी लिंक • Patient Resources",
+      b1Title: "दिल की बातें — हृदय पुस्तिका",
+      b1Sub: "हार्ट अटैक के लक्षण, Golden Hour, ब्लॉकेज डेमो, स्टेंट के भ्रम व सच्चाई, और सही खान-पान",
+      b2Title: "दिल की जाँच करें",
+      b2Sub: "अपने लक्षणों और BP/शुगर/कोलेस्ट्रॉल के आधार पर जानें कौन-सी जांच (ECG, ECHO, TMT) उपयोगी है",
+      b3Title: "एंजियोप्लास्टी (PTCA) और स्टेंट के बाद देखभाल",
+      b3Sub: "डिस्चार्ज के बाद दवाओं के नियम, कलाई/जांघ की देखभाल, वॉक और 3 महीने भारी वजन से बचाव",
+      b4Title: "Official website",
+      b4Sub: "कार्डियोलॉजी सेवाएं, डॉक्टर प्रोफ़ाइल और क्लिनिक की संपूर्ण जानकारी",
+      secContact: "संपर्क एवं क्लिनिक पता • Contact & Address",
+      hospBox: "<strong>Gajraj Hospital, Karnal</strong><br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana<br>सोमवार – शनिवार (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab<br>📱 Phone / Appointment: <strong>890-143-1430</strong>",
+      mapBtn: "📍 Google Maps लोकेशन",
+      ambBtn: "🚑 आपातकालीन एम्बुलेंस: 112",
+      footerNote: "दिल का डॉक्टर • Gajraj Hospital, Karnal • 24×7 Cardiac Care: 890-143-1430"
+    },
+    en: {
+      topBrand: "Dil Ka Doctor • Dr. Himanshu",
+      heroBadge: "✦ Dil Ka Doctor • दिल का डॉक्टर",
+      heroSub: "",
+      instTitle: "📲 Install App on Your Phone Home Screen",
+      instSub: "Access 'Dil Ka Doctor' patient portal in one tap",
+      secResources: "Patient Resources & Guides",
+      b1Title: "दिल की बातें — हृदय पुस्तिका",
+      b1Sub: "Heart attack warning signs, Golden Hour rule, artery blockage demo, stent myths vs. facts & diet",
+      b2Title: "दिल की जाँच करें",
+      b2Sub: "Check which primary cardiac tests (ECG, 2D ECHO, TMT) match your symptoms and health profile",
+      b3Title: "Post-Angioplasty (PTCA) & Stent Discharge Care",
+      b3Sub: "Blood thinner rules, wrist/groin puncture care, walking milestones & 3-month lifting precautions",
+      b4Title: "Official website",
+      b4Sub: "Cardiology services, doctor credentials, and complete hospital information",
+      secContact: "Contact & Clinic Address",
+      hospBox: "<strong>Gajraj Hospital, Karnal</strong><br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana<br>Monday – Saturday (Mon–Sat) • 24×7 Cardiac Emergency & Cath Lab<br>📱 Phone / Appointment: <strong>890-143-1430</strong>",
+      mapBtn: "📍 Google Maps Location",
+      ambBtn: "🚑 Emergency Ambulance: 112",
+      footerNote: "Dil Ka Doctor • Gajraj Hospital, Karnal • 24×7 Cardiac Care: 890-143-1430"
+    }
+  };
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+
+    const c = copy[lang];
+    document.getElementById('topBrand').textContent = c.topBrand;
+    document.getElementById('heroBadge').textContent = c.heroBadge;
+    document.getElementById('heroSub').textContent = '';
+    document.getElementById('instTitle').textContent = c.instTitle;
+    document.getElementById('instSub').textContent = c.instSub;
+    document.getElementById('secResources').textContent = c.secResources;
+    document.getElementById('b1Title').textContent = c.b1Title;
+    document.getElementById('b1Sub').textContent = c.b1Sub;
+    document.getElementById('b2Title').textContent = c.b2Title;
+    document.getElementById('b2Sub').textContent = c.b2Sub;
+    document.getElementById('b3Title').textContent = c.b3Title;
+    document.getElementById('b3Sub').textContent = c.b3Sub;
+    document.getElementById('b4Title').textContent = c.b4Title;
+    document.getElementById('b4Sub').textContent = c.b4Sub;
+    document.getElementById('secContact').textContent = c.secContact;
+    document.getElementById('hospBox').innerHTML = c.hospBox;
+    document.getElementById('mapBtn').textContent = c.mapBtn;
+    document.getElementById('ambBtn').textContent = c.ambBtn;
+    document.getElementById('footerNote').textContent = c.footerNote;
+
+    const sb = document.getElementById('sizeBtn');
+    if (sb) sb.title = lang === 'hi' ? 'अक्षर का आकार' : 'Text size';
+    saveHubState();
+  }
+
+  const sizes = [100, 115, 130];
+  let sizeIdx = 0;
+  function applySize() {
+    document.documentElement.style.fontSize = sizes[sizeIdx] + '%';
+  }
+  function saveHubState() {
+    try {
+      localStorage.setItem('dkhub', JSON.stringify({ l: currentLang, s: sizeIdx }));
+    } catch (e) {}
+  }
+  function cycleSize() {
+    sizeIdx = (sizeIdx + 1) % sizes.length;
+    applySize();
+    saveHubState();
+  }
+
+  let savedHub = {};
+  try {
+    savedHub = JSON.parse(localStorage.getItem('dkhub') || '{}');
+  } catch (e) {}
+  sizeIdx = (savedHub.s >= 0 && savedHub.s < sizes.length) ? savedHub.s : 0;
+  applySize();
+  setLang(savedHub.l === 'en' ? 'en' : 'hi');
+  document.getElementById('btnHi').setAttribute('aria-label', 'हिंदी');
+  document.getElementById('btnEn').setAttribute('aria-label', 'English');
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+  let deferredPrompt;
+  const installCard = document.getElementById('installCard');
+  const installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installCard.style.display = 'flex';
+  });
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installCard.style.display = 'none';
+  });
+</script>
+</body>
+</html>
