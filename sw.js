@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v18-3d-portrait-carousel';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v19-colorful-3d-deck';
 const APP_SHELL = [
   './', './index.html', './book.html', './check.html', './care.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
