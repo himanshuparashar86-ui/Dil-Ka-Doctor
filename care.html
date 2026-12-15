@@ -1243,6 +1243,100 @@ body {
   }
   .exit-btn:active { transform: scale(0.96); }
 
+
+/* Unified Dil Ka Doctor premium brand system + responsive shared header */
+:root {
+  --brand-navy:#142c3d;
+  --brand-teal:#00646b;
+  --brand-teal-deep:#07545b;
+  --brand-mint:#75c9b5;
+  --brand-ivory:#f5f0e5;
+  --brand-ink:#183544;
+  --brand-muted:#52666b;
+  --brand-border:rgba(117,201,181,.32);
+}
+html, body { max-width:100%; overflow-x:hidden; }
+.topbar {
+  box-sizing:border-box;
+  width:100%;
+  min-height:66px;
+  padding:10px clamp(12px,3vw,22px);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 12px;
+  background:rgba(20,44,61,.98);
+  border-bottom:1px solid var(--brand-border);
+}
+.brand-mini {
+  flex:1 1 145px;
+  min-width:0;
+  max-width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  line-height:1.15;
+}
+.brand-mini span {
+  display:block;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap !important;
+  overflow-wrap:normal;
+  word-break:normal;
+  font-size:clamp(.92rem,2.8vw,1.02rem);
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.brand-pulse { flex:0 0 38px; width:38px; height:38px; border-radius:11px; }
+.top-actions, .top-controls {
+  display:flex;
+  flex:0 1 auto;
+  min-width:0;
+  max-width:100%;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.lang-switch { flex:0 0 auto; white-space:nowrap; }
+.lang-btn { padding:7px 11px; min-height:36px; font-size:.84rem; }
+.share-btn, .size-btn, .icon-btn, .reset-top-btn, .exit-btn {
+  flex:0 0 auto;
+  min-height:36px;
+  white-space:nowrap;
+}
+.topbar button { touch-action:manipulation; }
+.progress-wrap { width:100%; }
+@media (max-width:520px) {
+  .topbar {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    justify-content:stretch;
+    gap:8px;
+    padding:9px 12px 10px;
+  }
+  .brand-mini { width:100%; flex:initial; min-height:38px; }
+  .brand-mini span { font-size:.98rem; }
+  .top-actions, .top-controls {
+    width:100%;
+    flex:initial;
+    justify-content:flex-end;
+    gap:6px;
+  }
+  .lang-btn { padding:6px 10px; min-width:58px; }
+  .top-actions button, .top-controls button { font-size:.82rem; }
+}
+@media (max-width:360px) {
+  .topbar { padding-left:10px; padding-right:10px; }
+  .top-actions, .top-controls { gap:5px; }
+  .lang-btn { padding:6px 8px; min-width:52px; }
+  .top-actions .icon-btn, .top-controls .reset-top-btn { padding-left:8px; padding-right:8px; }
+}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
@@ -1260,7 +1354,7 @@ body {
         <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
       </svg>
     </div>
-    <span id="brandTitle">दिल की बातें • Post-PTCA Care</span>
+    <span id="brandTitle">Dil Ka Doctor</span>
   </div>
   <div class="top-actions">
     <div class="lang-switch" role="group" aria-label="Language Switch">
@@ -1574,7 +1668,7 @@ body {
 
   const i18n = {
     hi: {
-      brandTitle: "दिल की बातें • Post-PTCA Care",
+      brandTitle: "Dil Ka Doctor",
       chapBtn: "☰ अध्याय",
       tocHeading: "विषय सूची",
       covBadge: "✦ डिस्चार्ज एवं रिकवरी मार्गदर्शिका • Post-PTCA Care Guide",
@@ -1653,7 +1747,7 @@ body {
       pageWord: "पृष्ठ"
     },
     en: {
-      brandTitle: "Dil Ki Baatein • Post-PTCA Care",
+      brandTitle: "Dil Ka Doctor",
       chapBtn: "☰ Chapters",
       tocHeading: "Table of Contents",
       covBadge: "✦ Post-PTCA & Stent Discharge Care Guide",
