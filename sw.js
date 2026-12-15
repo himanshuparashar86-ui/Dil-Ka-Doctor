@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v18-3d-portrait-carousel';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v17-compact-hero-scroll-cue';
 const APP_SHELL = [
   './', './index.html', './book.html', './check.html', './care.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',
@@ -13,12 +13,6 @@ self.addEventListener('install', event => {
   );
 });
 
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
-});
-
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
@@ -31,6 +25,8 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
+  // Always check the network first for HTML/navigation so language and UI fixes
+  // are not trapped behind an older cached document. Fall back to cache offline.
   if (request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(request).then(response => {
