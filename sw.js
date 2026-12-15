@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v32-stable-refresh';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v33-install-ready';
 const APP_SHELL = [
   './',
   './index.html',
