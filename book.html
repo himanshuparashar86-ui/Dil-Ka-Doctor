@@ -2040,10 +2040,13 @@
   function applySize(){document.documentElement.style.fontSize=sizes[sizeIdx]+'%';}
   function saveState(){try{localStorage.setItem('dkb',JSON.stringify({l:currentLang,s:sizeIdx}));}catch(e){}}
   function cycleSize(){sizeIdx=(sizeIdx+1)%sizes.length;applySize();saveState();}
-  const _setLang=setLang;setLang=function(l){_setLang(l);saveState();};
+  const _setLang=setLang;setLang=function(l){_setLang(l);saveState();try{const h=JSON.parse(localStorage.getItem('dkhub')||'{}');h.l=l;localStorage.setItem('dkhub',JSON.stringify(h));}catch(e){}};
   let sv={};try{sv=JSON.parse(localStorage.getItem('dkb')||'{}');}catch(e){}
   sizeIdx=(sv.s>=0&&sv.s<3)?sv.s:0;applySize();
-  setLang(sv.l==='en'?'en':'hi');
+  const incomingLang = new URLSearchParams(window.location.search).get('lang');
+  let hubLang = null;
+  try { const hubState = JSON.parse(localStorage.getItem('dkhub') || '{}'); if (hubState.l === 'en' || hubState.l === 'hi') hubLang = hubState.l; } catch (e) {}
+  setLang(incomingLang === 'en' || incomingLang === 'hi' ? incomingLang : (hubLang || (sv.l === 'en' ? 'en' : 'hi')));
   goToPage(0);
   if(!(location.host&&document.referrer.indexOf(location.host)>-1))document.getElementById('closeBtn').style.display='none';
   const sv_=document.getElementById('arterySvg');sv_.setAttribute('role','img');sv_.setAttribute('aria-label','Artery blockage illustration');

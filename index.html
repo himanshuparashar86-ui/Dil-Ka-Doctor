@@ -474,6 +474,33 @@
   .exit-btn:active { transform: scale(0.96); }
 
 </style>
+
+<style>
+.ios-guide-backdrop{display:none;position:fixed;inset:0;z-index:9999;background:rgba(8,25,36,.72);backdrop-filter:blur(5px);padding:16px;align-items:center;justify-content:center}
+.ios-guide-backdrop.open{display:flex}
+.ios-guide-dialog{position:relative;width:min(100%,430px);max-height:min(92vh,820px);overflow:auto;background:#fff;border-radius:25px;padding:25px 22px 20px;box-shadow:0 24px 80px rgba(0,0,0,.28);color:#17323b;text-align:center}
+.ios-guide-close{position:absolute;right:13px;top:10px;border:0;background:#edf4f3;border-radius:50%;width:34px;height:34px;font-size:25px;line-height:1;color:#25434a;cursor:pointer}
+.ios-guide-kicker{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#087d78;margin:2px 35px 8px}
+.ios-guide-dialog h2{font-size:1.35rem;line-height:1.25;margin:0 22px 8px;color:#12343d}
+.ios-guide-intro{font-size:.9rem;color:#61747a;margin:0 0 15px}
+.ios-guide-progress{display:flex;gap:7px;justify-content:center;margin:12px 0 16px}.ios-guide-progress span{height:5px;width:38px;border-radius:8px;background:#dce8e6}.ios-guide-progress span.active{background:#07847d}
+.ios-guide-visual{height:218px;border-radius:18px;background:linear-gradient(145deg,#eaf7f4,#f4f7fb);display:flex;align-items:center;justify-content:center;padding:13px;margin-bottom:13px;overflow:hidden}
+.ios-mock-phone{width:145px;height:190px;border:5px solid #263b43;border-radius:23px;background:#fff;box-shadow:0 5px 12px #18313b25;position:relative;padding:17px 9px 8px}
+.ios-mock-notch{position:absolute;top:4px;left:48px;width:42px;height:8px;border-radius:8px;background:#263b43}
+.ios-mock-top{font-size:8px;color:#51666b;text-align:center;margin:3px 0 10px}
+.ios-mock-page{height:95px;border-radius:8px;background:linear-gradient(145deg,#e0f3ed,#f6fbf9);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#086f70;font-weight:800;font-size:10px;gap:5px}
+.ios-mock-heart{font-size:31px}.ios-mock-toolbar{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:space-around;color:#1678d2;font-size:18px}
+.ios-mock-share{font-size:30px;color:#087bd2;position:relative}.ios-mock-share:after{content:'↓';position:absolute;font-size:18px;left:9px;top:1px;color:#087bd2}
+.ios-mock-menu{width:176px;background:#fff;border-radius:15px;padding:9px;box-shadow:0 5px 20px #17323b30;text-align:left;font-size:10px;color:#273e45}
+.ios-mock-menu div{padding:7px 5px;border-bottom:1px solid #edf1f2}.ios-mock-menu div:last-child{border:0}.ios-mock-menu .chosen{background:#e5f4ff;border-radius:7px;color:#075ea8;font-weight:800}
+.ios-guide-pointer{font-size:28px;color:#e28b24;font-weight:900;display:inline-block;vertical-align:middle;margin:0 6px}
+.ios-guide-stepcount{font-size:.75rem;font-weight:800;color:#07847d;letter-spacing:.06em;text-transform:uppercase}
+.ios-guide-dialog h3{font-size:1.12rem;margin:5px 0;color:#173b43}.ios-guide-dialog #iosGuideStepText{font-size:.91rem;line-height:1.45;color:#526970;min-height:42px;margin:0 auto 14px;max-width:330px}
+.ios-guide-actions{display:flex;gap:10px}.ios-guide-actions button{flex:1;border:0;border-radius:12px;padding:12px 14px;font-weight:800;font-size:.92rem;cursor:pointer}.ios-guide-secondary{background:#edf3f2;color:#37535a}.ios-guide-secondary:disabled{opacity:.4}.ios-guide-primary{background:#087f79;color:#fff}
+.ios-guide-note{font-size:.75rem;color:#78898e;margin:12px 0 0;line-height:1.35}
+@media(max-height:700px){.ios-guide-dialog{padding:20px 18px 15px}.ios-guide-visual{height:175px}.ios-mock-phone{transform:scale(.86)}}
+</style>
+
 </head>
 <body>
 
@@ -516,6 +543,25 @@
           <div style="font-size:0.88rem; color:var(--text-muted);" id="instSub">एक टैप में 'दिल का डॉक्टर' पोर्टल खोलें</div>
         </div>
         <button class="install-btn" id="installBtn">Install App</button>
+      </div>
+
+      <div class="ios-guide-backdrop" id="iosGuide" aria-hidden="true">
+        <section class="ios-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="iosGuideTitle">
+          <button class="ios-guide-close" id="iosGuideClose" type="button" aria-label="Close">×</button>
+          <div class="ios-guide-kicker" id="iosGuideKicker">iPhone & iPad setup</div>
+          <h2 id="iosGuideTitle">Add Dil Ka Doctor to your Home Screen</h2>
+          <p class="ios-guide-intro" id="iosGuideIntro">Follow these simple steps in Safari. It takes less than a minute.</p>
+          <div class="ios-guide-progress" id="iosGuideProgress"><span class="active"></span><span></span><span></span><span></span></div>
+          <div class="ios-guide-visual" id="iosGuideVisual"></div>
+          <div class="ios-guide-stepcount" id="iosGuideStepcount">Step 1 of 4</div>
+          <h3 id="iosGuideStepTitle">Open in Safari</h3>
+          <p id="iosGuideStepText">Open this page in Safari on your iPhone or iPad.</p>
+          <div class="ios-guide-actions">
+            <button type="button" class="ios-guide-secondary" id="iosGuideBack" disabled>Back</button>
+            <button type="button" class="ios-guide-primary" id="iosGuideNext">Next</button>
+          </div>
+          <p class="ios-guide-note" id="iosGuideNote">If you are viewing this in another browser, open the page in Safari first.</p>
+        </section>
       </div>
 
       <div class="section-label" id="secResources">मरीज़ों के लिए उपयोगी लिंक • Patient Resources</div>
@@ -709,6 +755,16 @@
     const sb = document.getElementById('sizeBtn');
     if (sb) sb.title = lang === 'hi' ? 'अक्षर का आकार' : 'Text size';
     saveHubState();
+    updateResourceLinks(lang);
+    updateInstallCopy();
+  }
+
+  function updateResourceLinks(lang) {
+    const pages = ['book.html', 'check.html', 'care.html'];
+    pages.forEach((page) => {
+      const link = document.querySelector('a[href^="./' + page + '"]');
+      if (link) link.href = './' + page + '?lang=' + encodeURIComponent(lang);
+    });
   }
 
   const sizes = [100, 115, 130];
@@ -733,7 +789,8 @@
   } catch (e) {}
   sizeIdx = (savedHub.s >= 0 && savedHub.s < sizes.length) ? savedHub.s : 0;
   applySize();
-  setLang(savedHub.l === 'en' ? 'en' : 'hi');
+  const incomingLang = new URLSearchParams(window.location.search).get('lang');
+  setLang(incomingLang === 'en' ? 'en' : (incomingLang === 'hi' ? 'hi' : (savedHub.l === 'en' ? 'en' : 'hi')));
   document.getElementById('btnHi').setAttribute('aria-label', 'हिंदी');
   document.getElementById('btnEn').setAttribute('aria-label', 'English');
 
@@ -743,12 +800,96 @@
   let deferredPrompt;
   const installCard = document.getElementById('installCard');
   const installBtn = document.getElementById('installBtn');
+  const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  function updateInstallCopy() {
+    const appleDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const standalone = window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+    if (!appleDevice || standalone) return;
+    const card = document.getElementById('installCard');
+    const button = document.getElementById('installBtn');
+    if (!card || !button) return;
+    card.style.display = 'flex';
+    document.getElementById('instTitle').textContent = currentLang === 'hi'
+      ? '📲 iPhone / iPad पर ऐप जोड़ें'
+      : '📲 Add Dil Ka Doctor to iPhone / iPad';
+    document.getElementById('instSub').textContent = currentLang === 'hi'
+      ? 'Safari में Share बटन दबाकर “Add to Home Screen” चुनें'
+      : 'In Safari, tap Share, then choose “Add to Home Screen”.';
+    button.textContent = currentLang === 'hi' ? 'जोड़ने का तरीका' : 'How to Add';
+  }
+
+  updateInstallCopy();
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
     installCard.style.display = 'flex';
   });
+
+  let iosGuideStep = 0;
+  const iosGuideSteps = {
+    en: [
+      {title:'Open in Safari',text:'Open this Dil Ka Doctor page in Safari on your iPhone or iPad.',visual:'safari'},
+      {title:'Tap the Share button',text:'Tap the Share icon (a square with an upward arrow). On iPhone it is usually at the bottom; on iPad it may be at the top.',visual:'share'},
+      {title:'Choose “Add to Home Screen”',text:'In the Share menu, scroll down if needed and tap “Add to Home Screen”.',visual:'menu'},
+      {title:'Tap Add',text:'Confirm the app name and tap “Add” in the top-right corner. The Dil Ka Doctor icon will appear on your Home Screen.',visual:'add'}
+    ],
+    hi: [
+      {title:'Safari में खोलें',text:'अपने iPhone या iPad में Dil Ka Doctor का यह पेज Safari ब्राउज़र में खोलें।',visual:'safari'},
+      {title:'Share बटन दबाएँ',text:'Share के निशान (चौकोर बॉक्स और ऊपर तीर) पर टैप करें। iPhone में यह आमतौर पर नीचे और iPad में ऊपर होता है।',visual:'share'},
+      {title:'“Add to Home Screen” चुनें',text:'Share मेन्यू में नीचे की ओर स्क्रॉल करें और “Add to Home Screen” पर टैप करें।',visual:'menu'},
+      {title:'“Add” दबाएँ',text:'ऐप का नाम देखकर ऊपर दाईं ओर “Add” दबाएँ। अब Dil Ka Doctor का आइकन Home Screen पर दिखेगा।',visual:'add'}
+    ]
+  };
+  function iosVisual(type) {
+    if (type === 'menu') return '<div class="ios-mock-menu"><div>Copy</div><div>Print</div><div class="chosen">＋ Add to Home Screen　<span class="ios-guide-pointer">←</span></div><div>Add Bookmark</div><div>Find on Page</div></div>';
+    if (type === 'add') return '<div class="ios-mock-phone"><div class="ios-mock-notch"></div><div class="ios-mock-top">Add to Home Screen</div><div class="ios-mock-page"><span class="ios-mock-heart">♥</span>Dil Ka Doctor</div><div style="font-size:10px;margin-top:8px;color:#53686e">Dil Ka Doctor</div><div style="margin-top:10px;background:#087bd2;color:white;border-radius:8px;padding:5px;font-size:10px;font-weight:800">Add　<span class="ios-guide-pointer">←</span></div></div>';
+    return '<div class="ios-mock-phone"><div class="ios-mock-notch"></div><div class="ios-mock-top">◉　Safari</div><div class="ios-mock-page"><span class="ios-mock-heart">♥</span>Dil Ka Doctor</div><div class="ios-mock-toolbar"><span>‹</span><span>›</span><span class="ios-mock-share">□</span><span>▢</span></div>'+(type==='share'?'<div class="ios-guide-pointer" style="position:absolute;bottom:2px;right:24px">↑</div>':'')+'</div>';
+  }
+  function renderIOSGuide() {
+    const lang = currentLang === 'hi' ? 'hi' : 'en';
+    const steps = iosGuideSteps[lang];
+    const step = steps[iosGuideStep];
+    document.getElementById('iosGuideKicker').textContent = lang === 'hi' ? 'iPhone और iPad सेटअप' : 'iPhone & iPad setup';
+    document.getElementById('iosGuideTitle').textContent = lang === 'hi' ? 'Dil Ka Doctor को Home Screen पर जोड़ें' : 'Add Dil Ka Doctor to your Home Screen';
+    document.getElementById('iosGuideIntro').textContent = lang === 'hi' ? 'Safari में ये आसान चरण अपनाएँ।' : 'Follow these simple steps in Safari.';
+    document.getElementById('iosGuideVisual').innerHTML = iosVisual(step.visual);
+    document.getElementById('iosGuideStepcount').textContent = lang === 'hi' ? `चरण ${iosGuideStep+1} / 4` : `Step ${iosGuideStep+1} of 4`;
+    document.getElementById('iosGuideStepTitle').textContent = step.title;
+    document.getElementById('iosGuideStepText').textContent = step.text;
+    document.getElementById('iosGuideBack').textContent = lang === 'hi' ? 'पीछे' : 'Back';
+    document.getElementById('iosGuideBack').disabled = iosGuideStep === 0;
+    document.getElementById('iosGuideNext').textContent = iosGuideStep === 3 ? (lang === 'hi' ? 'समझ गया' : 'Done') : (lang === 'hi' ? 'आगे' : 'Next');
+    document.getElementById('iosGuideNote').textContent = lang === 'hi' ? 'ध्यान दें: यह सुविधा Safari में उपलब्ध है। किसी दूसरे ब्राउज़र में हों तो पहले Safari में खोलें।' : 'Note: Add to Home Screen is available through Safari. If you are in another browser, open this page in Safari first.';
+    document.querySelectorAll('#iosGuideProgress span').forEach((el,i)=>el.classList.toggle('active',i<=iosGuideStep));
+  }
+  function openIOSGuide() {
+    iosGuideStep = 0;
+    renderIOSGuide();
+    const modal = document.getElementById('iosGuide');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+  }
+  function closeIOSGuide() {
+    const modal = document.getElementById('iosGuide');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+  }
+  document.getElementById('iosGuideClose').addEventListener('click',closeIOSGuide);
+  document.getElementById('iosGuideBack').addEventListener('click',()=>{if(iosGuideStep>0){iosGuideStep--;renderIOSGuide();}});
+  document.getElementById('iosGuideNext').addEventListener('click',()=>{if(iosGuideStep<3){iosGuideStep++;renderIOSGuide();}else closeIOSGuide();});
+  document.getElementById('iosGuide').addEventListener('click',(e)=>{if(e.target.id==='iosGuide')closeIOSGuide();});
+
   installBtn.addEventListener('click', async () => {
+    if (isAppleMobile && !isStandalone) {
+      openIOSGuide();
+      return;
+    }
     if (!deferredPrompt) return;
     deferredPrompt.prompt();
     await deferredPrompt.userChoice;

@@ -1972,6 +1972,7 @@ body {
     if (sb) sb.title = lang === 'hi' ? 'अक्षर का आकार' : 'Text size';
     updateCareProgress();
     saveCareState();
+    try { const h = JSON.parse(localStorage.getItem('dkhub') || '{}'); h.l = lang; localStorage.setItem('dkhub', JSON.stringify(h)); } catch (e) {}
   };
 
   let savedCare = {};
@@ -1980,7 +1981,10 @@ body {
   } catch (e) {}
   sizeIdx = (savedCare.s >= 0 && savedCare.s < sizes.length) ? savedCare.s : 0;
   applySize();
-  setLang(savedCare.l === 'en' ? 'en' : 'hi');
+  const incomingLang = new URLSearchParams(window.location.search).get('lang');
+  let hubLang = null;
+  try { const hubState = JSON.parse(localStorage.getItem('dkhub') || '{}'); if (hubState.l === 'en' || hubState.l === 'hi') hubLang = hubState.l; } catch (e) {}
+  setLang(incomingLang === 'en' || incomingLang === 'hi' ? incomingLang : (hubLang || (savedCare.l === 'en' ? 'en' : 'hi')));
   updateCareProgress();
   document.getElementById('btnHi').setAttribute('aria-label', 'हिंदी');
   document.getElementById('btnEn').setAttribute('aria-label', 'English');
