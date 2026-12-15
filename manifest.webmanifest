@@ -1,25 +1,30 @@
 {
+  "id": "./",
   "name": "दिल का डॉक्टर • Dil Ka Doctor",
   "short_name": "Dil Ka Doctor",
-  "description": "Bilingual Hindi & English patient heart health education booklet, checkup tool, and post-angioplasty recovery guide.",
+  "description": "Bilingual Hindi and English heart-health education, cardiac checkup and post-angioplasty care guides by Dr. Himanshu Parashar.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F5F2E9",
-  "theme_color": "#00646B",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#06283B",
+  "theme_color": "#06283B",
   "orientation": "portrait-primary",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

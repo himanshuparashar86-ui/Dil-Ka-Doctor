@@ -9,7 +9,7 @@
 <meta property="og:title" content="दिल की बातें / Dil Ki Baatein">
 <meta property="og:description" content="Heart attack warning signs, tests, stents, diet and exercise: a patient awareness booklet.">
 <meta name="theme-color" content="#071529">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -949,6 +949,12 @@
 }
 
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#06283B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 
@@ -1444,9 +1450,9 @@
         </div>
 
         <div class="info-card" style="border-left: 4px solid var(--aqua);">
-          <h4>🏥 Gajraj Hospital, Karnal (Managed by Syros Healthcare)</h4>
-          <p id="p8HospDetail"><strong>सोमवार – शनिवार (Mon–Sat) | 24×7 Cardiac Emergency & Cath Lab Services</strong><br>
-          Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana</p>
+          <h4>🏥 Dr. Himanshu Parashar • Cardiology Care</h4>
+          <p id="p8HospDetail"><strong>सोमवार – शनिवार (Mon–Sat) | Cardiology Consultation & Patient Education</strong><br>
+          </p>
         </div>
 
         <p id="xDisc" style="font-size:.84rem;color:var(--text-muted);margin-bottom:8px"></p>
@@ -1609,7 +1615,7 @@
       p8Pill: "✦ अध्याय 8 • Emergency & Back Cover",
       p8Title: "आपातकालीन चेकलिस्ट और क्लिनिक मार्गदर्शन",
       p8Alert: "<strong>🚨 आपात स्थिति में क्या करें (Emergency Checklist):</strong><ol style=\"padding-left:20px; margin-top:6px;\"><li><strong>सबसे पहले 112 (या एम्बुलेंस 108) पर कॉल करें।</strong></li><li>मरीज़ को तुरंत आराम से बैठा दें या लिटा दें; चलने-फिरने न दें।</li><li>स्वयं गाड़ी चलाकर अस्पताल न जाएं—परिवार के सदस्य या एम्बुलेंस की मदद लें।</li><li>यदि डॉक्टर ने इमरजेंसी के लिए <strong>Disprin (Aspirin 300 mg)</strong> की सलाह दी है और मरीज़ को एलर्जी या खून बहने की समस्या नहीं है, तो उसे चबाकर खिलाएं और तुरंत नजदीकी कैथ-लैब सुविधा वाले अस्पताल पहुँचें।</li></ol>",
-      p8HospDetail: "<strong>सोमवार – शनिवार (Mon–Sat) | 24×7 Cardiac Emergency & Cath Lab Services</strong><br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana",
+      p8HospDetail: "<strong>सोमवार – शनिवार (Mon–Sat) | Cardiology Consultation & Patient Education</strong><br>",
       shareBtn: "📲 पुस्तिका WhatsApp पर साझा करें",
       printBtn: "🖨️ Print / Save as PDF",
       closeBtn: "✕ बंद करें (Close)"
@@ -1627,7 +1633,7 @@
       coverLabel: "Cover",
       prevBtn: "← Prev",
       nextBtn: "Next →",
-      waMsg: "Hello Dr. Himanshu Parashar, I would like to book a cardiology consultation at Gajraj Hospital, Karnal.",
+      waMsg: "Hello Dr. Himanshu Parashar, I would like to book a cardiology consultation at Dr. Himanshu Parashar.",
 
       p1Pill: "✦ Chapter 1 • Know Your Heart",
       p1Title: "Know Your Heart & Understand Blockages",
@@ -1739,7 +1745,7 @@
       p8Pill: "✦ Chapter 8 • Emergency & Back Cover",
       p8Title: "Emergency Checklist & Clinic Directory",
       p8Alert: "<strong>🚨 Emergency Action Checklist:</strong><ol style=\"padding-left:20px; margin-top:6px;\"><li><strong>First, call 112 (or ambulance 108).</strong></li><li>Have the patient sit or lie down comfortably right away; do not let them walk around.</li><li>Never drive yourself to the hospital—call an ambulance or have a family member drive you immediately.</li><li>If your doctor has advised emergency <strong>Disprin (Aspirin 300 mg)</strong> and the patient has no aspirin allergy or active bleeding, have them chew it and reach a 24×7 Cath Lab hospital right away.</li></ol>",
-      p8HospDetail: "<strong>Monday – Saturday (Mon–Sat) | 24×7 Cardiac Emergency & Cath Lab Services</strong><br>Plot 75–76, Jarnailly Colony, Opposite Civil Hospital, Near Trauma Centre, Sector 13, Karnal, Haryana",
+      p8HospDetail: "<strong>Monday – Saturday (Mon–Sat) | Cardiology Consultation & Patient Education</strong><br>",
       shareBtn: "📲 Share Booklet on WhatsApp",
       printBtn: "🖨️ Print / Save as PDF",
       closeBtn: "✕ Close"
@@ -1968,8 +1974,8 @@
 
   function shareWhatsApp() {
     const text = currentLang === 'hi'
-      ? "❤️ दिल की बातें — Dr. Himanshu Parashar के साथ\nहृदय स्वास्थ्य जागरूकता डिजिटल पुस्तिका:\nhttps://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/book.html\n\nGajraj Hospital, Karnal\nMobile: 890-143-1430"
-      : "❤️ Dil Ki Baatein — With Dr. Himanshu Parashar\nDigital Heart Health Awareness Booklet:\nhttps://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/book.html\n\nGajraj Hospital, Karnal\nMobile: 890-143-1430";
+      ? "❤️ दिल की बातें — Dr. Himanshu Parashar के साथ\nहृदय स्वास्थ्य जागरूकता डिजिटल पुस्तिका:\nhttps://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/book.html\n\nDr. Himanshu Parashar\nMobile: 890-143-1430"
+      : "❤️ Dil Ki Baatein — With Dr. Himanshu Parashar\nDigital Heart Health Awareness Booklet:\nhttps://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/book.html\n\nDr. Himanshu Parashar\nMobile: 890-143-1430";
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
   }
 
@@ -2080,6 +2086,9 @@
 
   updateAllPageProgress();
 
+</script>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
 </script>
 </body>
 </html>
