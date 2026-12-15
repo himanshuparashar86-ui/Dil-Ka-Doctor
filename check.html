@@ -887,6 +887,16 @@ body {
   line-height: 1.55;
 }
 
+
+  .exit-btn {
+    min-height: 36px; padding: 6px 10px; border-radius: 9px;
+    border: 1px solid rgba(255, 190, 190, 0.65);
+    background: rgba(158, 27, 50, 0.88); color: #fff;
+    font: 700 0.78rem 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .exit-btn:active { transform: scale(0.96); }
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
@@ -913,6 +923,7 @@ body {
     </div>
     <button class="reset-top-btn" id="sizeBtn" onclick="cycleSize()" aria-label="Text size">A+</button>
     <button class="reset-top-btn" id="resetBtn" onclick="resetTool()">↺ पुनः शुरू करें</button>
+    <button class="exit-btn" type="button" onclick="exitApp()" aria-label="Close app" title="Close app">✕</button>
   </div>
 </header>
 <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
@@ -1290,6 +1301,20 @@ body {
       disclaimerHTML: "<strong>Medical Disclaimer:</strong> This digital tool is intended solely for patient awareness and does not replace a clinical medical diagnosis. Please consult Dr. Himanshu Parashar for an accurate evaluation."
     }
   };
+
+  function exitApp() {
+    const isHindi = document.documentElement.lang !== 'en';
+    const promptText = isHindi
+      ? 'क्या आप Dil Ka Doctor बंद करना चाहते हैं? OK दबाने पर ऐप बंद करने की कोशिश होगी।'
+      : 'Would you like to close Dil Ka Doctor? The app will attempt to close.';
+    if (!window.confirm(promptText)) return;
+    window.close();
+    window.setTimeout(() => {
+      window.alert(isHindi
+        ? 'यह ऐप स्वयं को पूरी तरह बंद नहीं कर सकता। बंद करने के लिए अपने फ़ोन का Back या Home बटन इस्तेमाल करें, या Recent Apps से ऐप हटाएँ।'
+        : 'Your phone does not allow this app to close itself. Use your phone’s Back or Home control, or dismiss it from Recent Apps.');
+    }, 250);
+  }
 
   function setLang(lang) {
     currentLang = lang;

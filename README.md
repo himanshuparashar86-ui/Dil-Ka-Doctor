@@ -19,9 +19,23 @@
 6. Android: open the site in Chrome and use **Install app** / **Add to Home screen**. iPhone/iPad: open in Safari → Share → **Add to Home Screen**.
 
 ## Updating after deployment
-After replacing files, refresh the site once while online. The service worker uses cache version `v2` and will replace the previous app cache on activation.
+After replacing files, refresh the site once while online. The service worker uses cache version `v5` and will replace the previous app cache on activation.
 
 ## Notes
 - The app opens in standalone mode when installed and caches the main pages for offline use after the first successful online load.
 - External Google Fonts and external website links may still require an internet connection.
 - This package uses independent `Dil Ka Doctor` / `Dr. Himanshu Parashar` branding and does not include Syros Healthcare or Gajraj Hospital logos.
+
+
+## Language switching
+The home screen language selector switches the visible navigation and patient-resource labels between Hindi and English. The Booklet, Heart Check, and Post-Stent Care pages also include their own Hindi/English selector. The service-worker cache version is v5 so browsers refresh the updated files after deployment.
+
+
+### WhatsApp sharing
+The home screen now includes a WhatsApp share button. It opens WhatsApp with a ready-to-send message and the app's current public URL. Deploy the app to GitHub Pages (or your hosting URL) before sharing so recipients receive a working link.
+
+
+### Close / Exit control
+A Close (✕) control is available in the top bar on the home screen, booklet, heart check and post-stent care pages. It asks for confirmation and attempts the browser close command. For security reasons, installed PWAs and browser tabs generally cannot force-close themselves; if the phone blocks the command, the app explains how to leave using the phone's Back/Home controls or Recent Apps.
+
+The service-worker cache version is v5 so deployed clients can refresh the updated interface.
