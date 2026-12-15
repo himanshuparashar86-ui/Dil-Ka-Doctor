@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v15-dil-kumar-premium';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v16-six-card-carousel';
 const APP_SHELL = [
   './', './index.html', './book.html', './check.html', './care.html',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',

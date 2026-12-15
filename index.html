@@ -777,6 +777,36 @@ html, body { max-width:100%; overflow-x:hidden; }
   .portal-arrow { width:34px; height:34px; min-width:34px; }
 }
 
+
+/* Six-card premium 3D flip carousel */
+.resource-carousel{position:relative;padding:8px 0 14px;perspective:1200px;overflow:hidden}
+.carousel-stage{position:relative;height:310px;max-width:620px;margin:0 auto;transform-style:preserve-3d;touch-action:pan-y;}
+.carousel-card{position:absolute;left:50%;top:4px;width:min(84%,500px);height:286px;min-height:286px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:24px 20px;border-radius:22px;text-align:left;text-decoration:none;color:inherit;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .5s ease,filter .5s ease;box-shadow:0 16px 34px rgba(10,35,45,.13);}
+.carousel-card .portal-left{flex:1;min-width:0;display:flex;align-items:center;gap:15px}
+.carousel-card .portal-icon{width:68px;height:68px;min-width:68px;border-radius:19px;font-size:2rem}
+.carousel-card .portal-text{flex:1;min-width:0;overflow:visible}
+.carousel-card .portal-title{font-size:clamp(1.1rem,3.8vw,1.38rem);line-height:1.3;max-height:2.6em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.carousel-card .portal-sub{font-size:clamp(.94rem,3.2vw,1.08rem);line-height:1.48;max-height:4.45em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.carousel-card .portal-arrow{width:46px;height:46px;min-width:46px;border-radius:15px;font-size:1.35rem}
+.carousel-card.is-active{opacity:1;visibility:visible;pointer-events:auto;z-index:3;transform:translateX(-50%) rotateY(0) scale(1);filter:none}
+.carousel-card.is-prev{opacity:.48;visibility:visible;pointer-events:auto;z-index:2;transform:translateX(-137%) rotateY(27deg) scale(.82);filter:saturate(.82)}
+.carousel-card.is-next{opacity:.48;visibility:visible;pointer-events:auto;z-index:2;transform:translateX(37%) rotateY(-27deg) scale(.82);filter:saturate(.82)}
+.carousel-card.is-hidden-left{opacity:0;visibility:hidden;transform:translateX(-210%) rotateY(55deg) scale(.7)}
+.carousel-card.is-hidden-right{opacity:0;visibility:hidden;transform:translateX(110%) rotateY(-55deg) scale(.7)}
+.carousel-card:focus-visible,.carousel-nav:focus-visible,.carousel-dots button:focus-visible{outline:3px solid #75c9b5;outline-offset:4px}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:5px auto 0}
+.carousel-nav{width:42px;height:42px;border-radius:50%;border:1px solid rgba(117,201,181,.65);background:#123b48;color:#dff8ef;font-size:1.8rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.carousel-dots{display:flex;align-items:center;gap:9px}
+.carousel-dots button{width:9px;height:9px;border:0;border-radius:50%;background:#b7c8c3;opacity:.65;cursor:pointer;padding:0;transition:all .25s}
+.carousel-dots button.active{width:24px;border-radius:8px;background:#087f78;opacity:1}
+.carousel-hint{text-align:center;color:var(--text-muted);font-size:.78rem;margin-top:9px;opacity:.8}
+.carousel-card.whatsapp-card{background:linear-gradient(135deg,#eef9f3,#dff3e9);border:1px solid #b7ddc8;color:#075e4d}
+.carousel-card.whatsapp-card .portal-icon{background:#d9f2e3;border:1px solid #b4dfc6;color:#087c54}
+.carousel-card.whatsapp-card .portal-title{color:#08704e}
+.carousel-card.whatsapp-card .portal-arrow{background:#087c54;color:white;border:0}
+@media(max-width:480px){.carousel-stage{height:306px;margin:0 -4px}.carousel-card{width:86%;height:282px;min-height:282px;padding:19px 14px;gap:9px}.carousel-card .portal-left{gap:10px}.carousel-card .portal-icon{width:56px;height:56px;min-width:56px;border-radius:16px;font-size:1.7rem}.carousel-card .portal-arrow{width:38px;height:38px;min-width:38px}.carousel-card.is-prev{transform:translateX(-147%) rotateY(23deg) scale(.78)}.carousel-card.is-next{transform:translateX(47%) rotateY(-23deg) scale(.78)}.carousel-card .portal-sub{-webkit-line-clamp:3;max-height:4.35em}}
+@media(prefers-reduced-motion:reduce){.carousel-card{transition:none!important}}
+
 </style>
 
 <style>
@@ -871,66 +901,48 @@ html, body { max-width:100%; overflow-x:hidden; }
 
       <div class="section-label" id="secResources">मरीज़ों के लिए उपयोगी लिंक • Patient Resources</div>
 
-      <div class="link-stack">
-        <a class="portal-btn book-card" href="./book.html">
-          <div class="portal-left">
-            <div class="portal-icon">📖</div>
-            <div class="portal-text">
-              <div class="portal-title" id="b1Title">दिल की बातें</div>
-              <div class="portal-sub" id="b1Sub">एक छोटी, आसान हृदय पुस्तिका — हार्ट अटैक से बचाव, सही जाँच, स्टेंट और स्वस्थ जीवनशैली की ज़रूरी बातें।</div>
-            </div>
-          </div>
-          <div class="portal-arrow">→</div>
-        </a>
-
-        <a class="portal-btn assessment-card" href="./check.html">
-          <div class="portal-left">
-            <div class="portal-icon">🩺</div>
-            <div class="portal-text">
-              <div class="portal-title" id="b2Title">अपने दिल की जाँच करें</div>
-              <div class="portal-sub" id="b2Sub">कुछ आसान सवालों के जवाब दें और अपने लक्षणों व जोखिम कारकों के आधार पर जानें कि कौन-सी हृदय जाँच उपयोगी हो सकती है।</div>
-            </div>
-          </div>
-          <div class="portal-arrow">→</div>
-        </a>
-
-        <a class="portal-btn care-card" href="./care.html">
-          <div class="portal-left">
-            <div class="portal-icon">❤️‍🩹</div>
-            <div class="portal-text">
-              <div class="portal-title" id="b3Title">एंजियोप्लास्टी (PTCA) और स्टेंट के बाद देखभाल</div>
-              <div class="portal-sub" id="b3Sub">डिस्चार्ज के बाद दवाओं के नियम, कलाई/जांघ की देखभाल, वॉक और 3 महीने भारी वजन से बचाव</div>
-            </div>
-          </div>
-          <div class="portal-arrow">→</div>
-        </a>
-
-        <a class="portal-btn website-card" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener">
-          <div class="portal-left">
-            <div class="portal-icon">🌐</div>
-            <div class="portal-text">
-              <div class="portal-title" id="b4Title">Official website</div>
-              <span class="portal-domain">drhimanshucardiocare.in</span>
-              <div class="portal-sub" id="b4Sub">कार्डियोलॉजी सेवाएं, डॉक्टर प्रोफ़ाइल और क्लिनिक की संपूर्ण जानकारी</div>
-            </div>
-          </div>
-          <div class="portal-arrow">→</div>
-        </a>
-      </div>
-
-
-      <a class="portal-btn feedback-card" href="https://g.page/r/CfhSiBFOt7mSEAI/review" target="_blank" rel="noopener noreferrer" aria-label="Write a Google Review">
-        <div class="portal-left">
-          <div class="portal-icon">✦</div>
-          <div class="portal-text">
-            <div class="portal-title" id="reviewTitle">Google पर अपना अनुभव साझा करें</div>
-            <div class="portal-sub" id="reviewDesc">अपना वास्तविक अनुभव और ईमानदार सुझाव साझा करें। आपकी प्रतिक्रिया हमारे लिए उपयोगी है।</div>
-            <span class="portal-domain" id="reviewBtnText">Google पर समीक्षा लिखें ↗</span>
-            <div class="review-note" id="reviewNote">ईमानदार प्रतिक्रिया और अपनी पसंद की रेटिंग साझा करें।</div>
-          </div>
+      <section class="resource-carousel" aria-label="Patient resources carousel">
+        <div class="carousel-stage" id="resourceCarousel">
+          <a class="portal-btn book-card carousel-card" data-slide="0" href="./book.html">
+            <div class="portal-left"><div class="portal-icon">📖</div><div class="portal-text">
+              <div class="portal-title" id="b1Title">दिल की बातें</div><div class="portal-sub" id="b1Sub">एक छोटी, आसान हृदय पुस्तिका — हार्ट अटैक से बचाव, सही जाँच, स्टेंट और स्वस्थ जीवनशैली की ज़रूरी बातें।</div>
+            </div></div><div class="portal-arrow">→</div>
+          </a>
+          <a class="portal-btn assessment-card carousel-card" data-slide="1" href="./check.html">
+            <div class="portal-left"><div class="portal-icon">🩺</div><div class="portal-text">
+              <div class="portal-title" id="b2Title">अपने दिल की जाँच करें</div><div class="portal-sub" id="b2Sub">कुछ आसान सवालों के जवाब दें और अपने लक्षणों व जोखिम कारकों के आधार पर जानें कि कौन-सी हृदय जाँच उपयोगी हो सकती है।</div>
+            </div></div><div class="portal-arrow">→</div>
+          </a>
+          <a class="portal-btn care-card carousel-card" data-slide="2" href="./care.html">
+            <div class="portal-left"><div class="portal-icon">❤️‍🩹</div><div class="portal-text">
+              <div class="portal-title" id="b3Title">एंजियोप्लास्टी (PTCA) और स्टेंट के बाद देखभाल</div><div class="portal-sub" id="b3Sub">डिस्चार्ज के बाद दवाओं के नियम, कलाई/जांघ की देखभाल, वॉक और 3 महीने भारी वजन से बचाव</div>
+            </div></div><div class="portal-arrow">→</div>
+          </a>
+          <a class="portal-btn website-card carousel-card" data-slide="3" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener">
+            <div class="portal-left"><div class="portal-icon">🌐</div><div class="portal-text">
+              <div class="portal-title" id="b4Title">Official website</div><span class="portal-domain">drhimanshucardiocare.in</span><div class="portal-sub" id="b4Sub">कार्डियोलॉजी सेवाएं, डॉक्टर प्रोफ़ाइल और क्लिनिक की संपूर्ण जानकारी</div>
+            </div></div><div class="portal-arrow">→</div>
+          </a>
+          <a class="portal-btn feedback-card carousel-card" data-slide="4" href="https://g.page/r/CfhSiBFOt7mSEAI/review" target="_blank" rel="noopener noreferrer" aria-label="Write a Google Review">
+            <div class="portal-left"><div class="portal-icon">✦</div><div class="portal-text">
+              <div class="portal-title" id="reviewTitle">Google पर अपना अनुभव साझा करें</div><div class="portal-sub" id="reviewDesc">अपना वास्तविक अनुभव और ईमानदार सुझाव साझा करें। आपकी प्रतिक्रिया हमारे लिए उपयोगी है।</div><span class="portal-domain" id="reviewBtnText">Google पर समीक्षा लिखें</span>
+            </div></div><div class="portal-arrow">↗</div>
+          </a>
+          <button class="portal-btn whatsapp-card carousel-card" data-slide="5" id="shareBtn" type="button" onclick="shareOnWhatsApp()" aria-label="WhatsApp पर साझा करें" title="WhatsApp पर साझा करें">
+            <div class="portal-left"><div class="portal-icon">☏</div><div class="portal-text">
+              <div class="portal-title" id="shareCardTitle">WhatsApp पर साझा करें</div><div class="portal-sub" id="shareCardSub">दिल का डॉक्टर ऐप अपने परिवार और दोस्तों तक पहुँचाएँ।</div>
+            </div></div><div class="portal-arrow">↗</div>
+          </button>
         </div>
-        <div class="portal-arrow">↗</div>
-      </a>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-nav" id="carouselPrev" aria-label="Previous card">‹</button>
+          <div class="carousel-dots" id="carouselDots" aria-label="Choose a card">
+            <button type="button" aria-label="Card 1" class="active"></button><button type="button" aria-label="Card 2"></button><button type="button" aria-label="Card 3"></button><button type="button" aria-label="Card 4"></button><button type="button" aria-label="Card 5"></button><button type="button" aria-label="Card 6"></button>
+          </div>
+          <button type="button" class="carousel-nav" id="carouselNext" aria-label="Next card">›</button>
+        </div>
+        <p class="carousel-hint" id="carouselHint">Swipe to explore all six resources</p>
+      </section>
 
       <div class="section-label" id="secContact">संपर्क एवं क्लिनिक पता • Contact &amp; Address</div>
 
@@ -958,10 +970,6 @@ html, body { max-width:100%; overflow-x:hidden; }
         </a>
       </div>
 
-      <div class="share-bottom-wrap"><button class="share-btn" id="shareBtn" type="button" onclick="shareOnWhatsApp()" aria-label="Share on WhatsApp" title="Share on WhatsApp">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.34.15 11.92c0 2.1.55 4.15 1.6 5.96L.05 24l6.28-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.19-1.24-6.19-3.49-8.42ZM12.09 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
-    </button></div>
-
       <div class="footer-note" id="footerNote">
         दिल का डॉक्टर • Dr. Himanshu Parashar • Cardiology Care: 890-143-1430
       </div>
@@ -980,6 +988,9 @@ html, body { max-width:100%; overflow-x:hidden; }
       heroProgram: "हृदय स्वास्थ्य जागरूकता कार्यक्रम",
       heroDoctor: "डॉ. हिमांशु पाराशर की एक पहल",
       shareText: "WhatsApp पर साझा करें",
+      shareCardTitle: "WhatsApp पर साझा करें",
+      shareCardSub: "दिल का डॉक्टर ऐप अपने परिवार और दोस्तों तक पहुँचाएँ।",
+      carouselHint: "सभी छह उपयोगी कार्ड देखने के लिए स्वाइप करें",
       shareMessage: "दिल का डॉक्टर – Dr. Himanshu Parashar का Heart Health Awareness ऐप देखें:",
       heroSub: "",
       instTitle: "📲 फ़ोन की Home Screen पर ऐप इंस्टॉल करें",
@@ -1009,6 +1020,9 @@ html, body { max-width:100%; overflow-x:hidden; }
       heroProgram: "Heart Health Awareness Program",
       heroDoctor: "An initiative by Dr. Himanshu Parashar",
       shareText: "Share on WhatsApp",
+      shareCardTitle: "Share on WhatsApp",
+      shareCardSub: "Share Dil Ka Doctor with your family and friends.",
+      carouselHint: "Swipe to explore all six resources",
       shareMessage: "Explore Dil Ka Doctor – the heart health awareness app by Dr. Himanshu Parashar:",
       heroSub: "",
       instTitle: "📲 Install App on Your Phone Home Screen",
@@ -1034,6 +1048,38 @@ html, body { max-width:100%; overflow-x:hidden; }
     }
   };
 
+
+  // Looping, swipeable 3D carousel: pauses briefly after direct interaction.
+  const carouselCards = Array.from(document.querySelectorAll('.carousel-card'));
+  const carouselDots = Array.from(document.querySelectorAll('#carouselDots button'));
+  let carouselIndex = 0, carouselPauseUntil = 0, carouselTimer = null, touchStartX = null;
+  function renderCarousel(){
+    const n=carouselCards.length;
+    carouselCards.forEach((card,i)=>{
+      card.classList.remove('is-active','is-prev','is-next','is-hidden-left','is-hidden-right');
+      const d=(i-carouselIndex+n)%n;
+      if(d===0) card.classList.add('is-active');
+      else if(d===1) card.classList.add('is-next');
+      else if(d===n-1) card.classList.add('is-prev');
+      else if(d<n/2) card.classList.add('is-hidden-right');
+      else card.classList.add('is-hidden-left');
+      card.setAttribute('aria-hidden', d===0?'false':'true');
+    });
+    carouselDots.forEach((dot,i)=>dot.classList.toggle('active',i===carouselIndex));
+  }
+  function goCarousel(index, userAction=true){carouselIndex=(index+carouselCards.length)%carouselCards.length;renderCarousel();if(userAction)carouselPauseUntil=Date.now()+12000;}
+  document.getElementById('carouselPrev').addEventListener('click',()=>goCarousel(carouselIndex-1));
+  document.getElementById('carouselNext').addEventListener('click',()=>goCarousel(carouselIndex+1));
+  carouselDots.forEach((dot,i)=>dot.addEventListener('click',()=>goCarousel(i)));
+  const carouselStage=document.getElementById('resourceCarousel');
+  carouselStage.addEventListener('pointerdown',e=>{touchStartX=e.clientX;carouselPauseUntil=Date.now()+12000;});
+  carouselStage.addEventListener('pointerup',e=>{if(touchStartX===null)return;const dx=e.clientX-touchStartX;if(Math.abs(dx)>45)goCarousel(carouselIndex+(dx<0?1:-1));touchStartX=null;});
+  carouselStage.addEventListener('pointercancel',()=>touchStartX=null);
+  carouselStage.addEventListener('mouseenter',()=>carouselPauseUntil=Date.now()+12000);
+  carouselStage.addEventListener('focusin',()=>carouselPauseUntil=Date.now()+12000);
+  renderCarousel();
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){carouselTimer=setInterval(()=>{if(Date.now()>=carouselPauseUntil)goCarousel(carouselIndex+1,false);},6500);}
+
   function shareOnWhatsApp() {
     const c = copy[currentLang] || copy.en;
     const appUrl = 'https://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/';
@@ -1054,6 +1100,9 @@ html, body { max-width:100%; overflow-x:hidden; }
     document.getElementById('heroProgram').textContent = c.heroProgram;
     document.getElementById('heroDoctor').textContent = c.heroDoctor;
     document.getElementById('shareBtn').title = c.shareText;
+    document.getElementById('shareCardTitle').textContent = c.shareCardTitle;
+    document.getElementById('shareCardSub').textContent = c.shareCardSub;
+    document.getElementById('carouselHint').textContent = c.carouselHint;
     document.getElementById('shareBtn').setAttribute('aria-label', c.shareText);
     document.getElementById('instTitle').textContent = c.instTitle;
     document.getElementById('instSub').textContent = c.instSub;
