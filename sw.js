@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v34-light-elder-scroll';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v35-mascot-and-contrast';
 const APP_SHELL = [
   './',
   './index.html',
