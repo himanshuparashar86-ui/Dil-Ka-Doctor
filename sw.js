@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v40-full-chapters-light-theme';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v41-clean-app-icons';
 const APP_SHELL = [
   './',
   './index.html',
