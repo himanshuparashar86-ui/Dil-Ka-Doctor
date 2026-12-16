@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v39-unified-light-pages';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v40-full-chapters-light-theme';
 const APP_SHELL = [
   './',
   './index.html',
