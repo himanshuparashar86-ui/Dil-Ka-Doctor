@@ -180,38 +180,53 @@ window.addEventListener('beforeinstallprompt', function(e) {
   }
 
   /* Simple Header Banner */
-  .header-card {
-    background: var(--teal);
-    color: #FFFFFF;
+      .header-card {
+    background: #FFFFFF;
+    color: #0F2331;
+    border: 1.5px solid #C8C2B2;
+    border-left: 6px solid #8F152A;
     border-radius: 14px;
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    padding: 14px 16px;
+    display: grid !important;
+    grid-template-columns: 74px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 14px !important;
   }
 
   .mascot-thumb {
-    width: 72px;
+    width: 74px;
     height: 82px;
     border-radius: 12px;
-    background: #FAF8F3;
-    border: 1.5px solid #BFE3D8;
+    background: #F5F2E9;
+    border: 1px solid #D8D3C5;
     padding: 4px;
     object-fit: contain;
-    flex-shrink: 0;
+    display: block;
+    grid-column: 1;
+  }
+
+  .header-copy {
+    grid-column: 2;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
   }
 
   .header-title {
-    font-size: 1.25rem;
+    font-size: 1.18rem;
     font-weight: 800;
     line-height: 1.25;
+    color: #0F2331 !important;
   }
 
   .header-sub {
     font-size: 0.96rem;
-    color: #FAF8F3;
-    font-weight: 600;
-    margin-top: 4px;
+    color: #0F2331 !important;
+    font-weight: 700;
+    line-height: 1.35;
   }
 
   /* Scroll-Reveal Cards on One Vertical Page */
@@ -432,8 +447,8 @@ window.addEventListener('beforeinstallprompt', function(e) {
 
 <main class="wrap" id="pageList">
   <section class="header-card scroll-card c-book is-visible" data-reveal>
-    <img class="mascot-thumb" src="./dil-kumar-mascot.png" alt="Dil Kumar" loading="lazy">
-    <div>
+    <img class="mascot-thumb" src="./dil-kumar-mascot.png" alt="" loading="lazy">
+    <div class="header-copy">
       <h1 class="header-title" id="heroTitle">हृदय स्वास्थ्य जागरूकता</h1>
       <p class="header-sub" id="heroSub">डॉ. हिमांशु पाराशर की सरल मार्गदर्शन पहल</p>
     </div>
