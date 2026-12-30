@@ -1112,8 +1112,325 @@
   .listen-btn.speaking { background: var(--maroon-soft); color: var(--maroon); border-color: #DFA3AF; }
   .tts-hint { font-size: 0.78rem; color: var(--muted); min-width: 0; }
 
+  /* Cover quick-jump pills & continue reading */
+  .continue-btn {
+    display: none;
+    width: 100%;
+    background: var(--mint);
+    color: var(--ink);
+    border: none;
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+  }
+  .continue-btn.show { display: block; }
+  .quick-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .qj-pill {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border: 1px solid rgba(117, 201, 181, 0.55);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .qj-pill:hover { background: rgba(117, 201, 181, 0.28); }
+  .read-time-pill {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--mint-light);
+    margin-top: 6px;
+  }
+
+  /* Drawer read checkmark & reading time */
+  .toc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .toc-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    opacity: 0.85;
+    flex-shrink: 0;
+  }
+  .toc-check {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 0.72rem;
+    font-weight: 900;
+  }
+  .toc-item.active .toc-check {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+  }
+
+  /* 4-button artery simulator (2x2 on narrow mobile, 4-col on wider) */
+  .sim-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  @media (min-width: 560px) {
+    .sim-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .sim-btn.stent-btn.active {
+    background: #1B7A4A;
+    border-color: #145C38;
+    color: #FFFFFF;
+  }
+  #stentMesh {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  #stentMesh.show { opacity: 1; }
+
+  /* Gas vs Heart Attack comparison */
+  .compare-box {
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+  .compare-head {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .compare-col { padding: 11px 12px; font-size: 0.85rem; line-height: 1.45; }
+  .compare-col.gas { background: var(--bg); border-right: 1px solid var(--line); }
+  .compare-col.heart { background: var(--maroon-soft); }
+  .compare-col h5 { font-size: 0.86rem; font-weight: 800; margin-bottom: 5px; }
+  .compare-col.gas h5 { color: var(--teal-dark); }
+  .compare-col.heart h5 { color: var(--maroon); }
+  .compare-col ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+  @media (max-width: 440px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    .compare-col.gas { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+
+  /* Ambulance 112/108 call strip */
+  .amb-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .amb-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--maroon);
+    color: #FFFFFF;
+    border-radius: 11px;
+    padding: 11px 10px;
+    min-height: 46px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-align: center;
+  }
+  @media (max-width: 390px) {
+    .amb-strip { grid-template-columns: 1fr; }
+  }
+
+  /* Cross-link card to Tracker / Post-PTCA Care */
+  .cross-link-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-decoration: none;
+    background: var(--navy);
+    color: #FFFFFF;
+    border: 1.5px solid var(--mint);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+  .cross-link-card span:last-child { color: var(--mint-light); flex-shrink: 0; font-size: 1.05rem; }
+
+  /* Myth flip counter & affordance */
+  .myth-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--teal-dark);
+    background: var(--teal-soft);
+    border: 1px solid #9CCAC0;
+    border-radius: 10px;
+    padding: 7px 11px;
+  }
+  .myth-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .myth-arrow {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--teal);
+    transition: transform 0.2s ease;
+  }
+  .flip-card.revealed .myth-arrow { transform: rotate(180deg); }
+
+  /* Healthy Indian Thali SVG Card */
+  .thali-card {
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .thali-card h4 { font-size: 0.98rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .thali-svg { width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto 8px; }
+  .thali-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .t-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+  /* Quick 3-question Heart Quiz */
+  .quiz-box {
+    background: var(--bg);
+    border: 1.5px solid #9CCAC0;
+    border-top: 4px solid var(--teal);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .quiz-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .quiz-head h4 { font-size: 0.98rem; font-weight: 800; color: var(--navy); }
+  .quiz-score {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .quiz-q {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 11px 12px;
+  }
+  .quiz-q-title { font-size: 0.9rem; font-weight: 800; color: var(--ink); margin-bottom: 7px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+  .quiz-opt {
+    text-align: left;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .quiz-opt.correct { background: #E1F5EB; border-color: #1B7A4A; color: #124F30; }
+  .quiz-opt.wrong { background: var(--maroon-soft); border-color: var(--maroon); color: var(--maroon); }
+  .quiz-fb { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-top: 6px; display: none; }
+  .quiz-fb.show { display: block; }
+
+  /* Hands-Only CPR Metronome (110 BPM) */
+  .cpr-metro {
+    margin-top: 11px;
+    background: #FFFFFF;
+    border: 1.5px solid #DFA3AF;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .cpr-pulse-orb {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 900;
+    flex-shrink: 0;
+    border: 3px solid #F7CCD4;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .cpr-pulse-orb.beat {
+    transform: scale(1.16);
+    box-shadow: 0 0 0 8px rgba(143, 21, 42, 0.22);
+  }
+  .cpr-info { flex: 1 1 180px; min-width: 0; }
+  .cpr-info strong { font-size: 0.88rem; color: var(--maroon); display: block; }
+  .cpr-info span { font-size: 0.78rem; color: var(--muted); }
+  .cpr-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cpr-btn {
+    border-radius: 9px;
+    padding: 8px 12px;
+    min-height: 38px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1.5px solid var(--maroon);
+  }
+  .cpr-btn-start { background: var(--maroon); color: #FFFFFF; }
+  .cpr-btn-sound { background: #FFFFFF; color: var(--maroon); }
+  .cpr-btn-sound.on { background: var(--maroon-soft); }
+
   @media print {
-    .topbar, .progress-wrap, .update-bar, .bottom-nav, .drawer, .drawer-backdrop, .cta-row, .page-contact-footer, .listen-bar {
+    .topbar, .progress-wrap, .update-bar, .bottom-nav, .drawer, .drawer-backdrop, .cta-row, .page-contact-footer, .listen-bar, .cpr-metro, .cross-link-card, .quick-jumps, .continue-btn {
       display: none !important;
     }
     body {
@@ -1148,7 +1465,7 @@
   <div class="top-actions">
     <button class="ctrl-btn btn-lang" id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language">English</button>
     <button class="ctrl-btn btn-aplus" id="aplusBtn" type="button" onclick="toggleAPlus()" aria-pressed="false" aria-label="Toggle larger text">A+</button>
-    <button class="ctrl-btn btn-menu" id="chapBtn" type="button" onclick="toggleDrawer()" aria-label="Chapters">☰</button>
+    <button class="ctrl-btn btn-menu" id="chapBtn" type="button" onclick="toggleDrawer()" aria-label="Chapters" aria-expanded="false" aria-controls="drawer">☰</button>
   </div>
 </header>
 <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
@@ -1190,14 +1507,24 @@
 
       <div class="author-box">
         <div class="author-name" id="covByline">Awareness program by Dr. Himanshu Parashar</div>
+        <div class="read-time-pill" id="covReadTime">⏱️ लगभग 4–5 मिनट पठन • 8 अध्याय</div>
       </div>
 
       <div class="cover-cta-group">
+        <button class="continue-btn" id="continueBtn" type="button" onclick="continueReading()">▶ पिछली बार से आगे पढ़ें</button>
         <button class="start-btn" id="btnStart" type="button" onclick="goToPage(1)">पुस्तिका पढ़ना शुरू करें →</button>
         <a class="contact-dr-btn" id="waLink0" href="https://wa.me/918901431430" target="_blank" rel="noopener noreferrer">
           <span id="waLabel0">💬 Contact Dr. Himanshu Parashar</span>
           <span class="phone-pill">890-143-1430</span>
         </a>
+      </div>
+
+      <div class="quick-jumps" aria-label="Quick jump chapters">
+        <button class="qj-pill" id="qj2" type="button" onclick="goToPage(2)">🚨 लक्षण</button>
+        <button class="qj-pill" id="qj4" type="button" onclick="goToPage(4)">🩺 जाँच</button>
+        <button class="qj-pill" id="qj5" type="button" onclick="goToPage(5)">❤️ स्टेंट</button>
+        <button class="qj-pill" id="qj6" type="button" onclick="goToPage(6)">🥗 आहार</button>
+        <button class="qj-pill" id="qj8" type="button" onclick="goToPage(8)">🚑 आपातकाल</button>
       </div>
     </section>
 
@@ -1220,18 +1547,23 @@
         <div class="sim-box">
           <strong class="sim-heading" id="simHeading">नस में ब्लॉकेज (Plaque) कैसे बनता है?</strong>
           <div class="sim-svg-wrap">
-            <svg id="arterySvg" width="100%" viewBox="0 0 420 96" role="img" aria-label="Artery blockage illustration">
+            <svg id="arterySvg" width="100%" viewBox="0 0 420 96" role="img" aria-label="Artery blockage and stent illustration">
               <rect x="10" y="10" width="400" height="76" rx="38" fill="#FDECEF" stroke="#8F152A" stroke-width="3"/>
               <rect x="14" y="20" width="392" height="56" rx="28" fill="#D92336"/>
               <path id="plaqueTop" d="M130 20 Q210 20 290 20 L290 20 L130 20 Z" fill="#F4C430"/>
               <path id="plaqueBot" d="M130 76 Q210 76 290 76 L290 76 L130 76 Z" fill="#F4C430"/>
-              <text id="flowText" x="210" y="54" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="16">सामान्य रक्त प्रवाह (100% खुला)</text>
+              <g id="stentMesh">
+                <rect x="115" y="22" width="190" height="52" rx="8" fill="none" stroke="#DCE8EC" stroke-width="2.6" stroke-dasharray="6,3"/>
+                <path d="M125 23 L145 73 M145 23 L125 73 M150 23 L170 73 M170 23 L150 73 M175 23 L195 73 M195 23 L175 73 M200 23 L220 73 M220 23 L200 73 M225 23 L245 73 M245 23 L225 73 M250 23 L270 73 M270 23 L250 73 M275 23 L295 73 M295 23 L275 73" stroke="#E4F2F5" stroke-width="1.9" opacity="0.88"/>
+              </g>
+              <text id="flowText" x="210" y="54" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="16" style="paint-order:stroke;stroke:rgba(15,35,49,0.55);stroke-width:3px;">सामान्य रक्त प्रवाह (100% खुला)</text>
             </svg>
           </div>
           <div class="sim-controls">
             <button class="sim-btn active" id="simBtn0" type="button" onclick="setBlockage(0, this)">0% सामान्य नस</button>
             <button class="sim-btn" id="simBtn50" type="button" onclick="setBlockage(50, this)">50% हल्का ब्लॉकेज</button>
             <button class="sim-btn" id="simBtn85" type="button" onclick="setBlockage(85, this)">85% गंभीर ब्लॉकेज</button>
+            <button class="sim-btn stent-btn" id="simBtnStent" type="button" onclick="setBlockage('stent', this)">स्टेंट के बाद</button>
           </div>
           <p id="blockageDesc" aria-live="polite">स्वस्थ नस में खून बिना किसी रुकावट के दिल की मांसपेशियों तक पहुँचता है।</p>
         </div>
@@ -1289,6 +1621,25 @@
         </div>
 
         <div class="alert-banner" id="p2Alert"></div>
+
+        <div class="compare-box" id="gasCompareBox">
+          <div class="compare-head" id="cmpHead">❓ गैस / एसिडिटी बनाम हार्ट अटैक — अंतर समझें</div>
+          <div class="compare-grid">
+            <div class="compare-col gas">
+              <h5 id="cmpGasTitle">सामान्य गैस / एसिडिटी</h5>
+              <ul id="cmpGasList"></ul>
+            </div>
+            <div class="compare-col heart">
+              <h5 id="cmpHeartTitle">🚨 हार्ट अटैक के संकेत</h5>
+              <ul id="cmpHeartList"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="amb-strip" role="region" aria-label="Emergency ambulance call">
+          <a class="amb-btn" id="ch2Btn112" href="tel:112">🚑 112 पर कॉल करें</a>
+          <a class="amb-btn" id="ch2Btn108" href="tel:108">🚑 एम्बुलेंस 108 कॉल करें</a>
+        </div>
 
         <div class="dil-tip">
           <div class="dil-tip-icon" aria-hidden="true">🚑</div>
@@ -1360,6 +1711,11 @@
           </tbody>
         </table>
         <p class="x-note" id="xNote"></p>
+
+        <a class="cross-link-card" id="ch3TrackerLink" href="./tracker.html?lang=hi">
+          <span id="ch3TrackerText">📋 अपना BP व शुगर रोज़ लॉग करें (Daily Tracker)</span>
+          <span aria-hidden="true">→</span>
+        </a>
 
         <div class="dil-tip">
           <div class="dil-tip-icon" aria-hidden="true">📊</div>
@@ -1446,23 +1802,51 @@
         </div>
         <p class="lead-text" id="p5Lead"></p>
 
-        <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('revealed')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('revealed');}">
-          <span class="myth-label" id="m1Lbl"></span>
+        <div class="myth-top-bar">
+          <span id="mythHintText">सच्चाई देखने के लिए किसी भी कार्ड पर टैप करें</span>
+          <span id="mythCounter">0 / 6</span>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleMyth(this)" onkeydown="handleMythKey(event, this)">
+          <div class="myth-header"><span class="myth-label" id="m1Lbl"></span><span class="myth-arrow" aria-hidden="true">▼</span></div>
           <div id="m1Q"></div>
           <div class="fact-box" id="m1A"></div>
         </div>
 
-        <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('revealed')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('revealed');}">
-          <span class="myth-label" id="m2Lbl"></span>
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleMyth(this)" onkeydown="handleMythKey(event, this)">
+          <div class="myth-header"><span class="myth-label" id="m2Lbl"></span><span class="myth-arrow" aria-hidden="true">▼</span></div>
           <div id="m2Q"></div>
           <div class="fact-box" id="m2A"></div>
         </div>
 
-        <div class="flip-card" role="button" tabindex="0" onclick="this.classList.toggle('revealed')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('revealed');}">
-          <span class="myth-label" id="m3Lbl"></span>
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleMyth(this)" onkeydown="handleMythKey(event, this)">
+          <div class="myth-header"><span class="myth-label" id="m3Lbl"></span><span class="myth-arrow" aria-hidden="true">▼</span></div>
           <div id="m3Q"></div>
           <div class="fact-box" id="m3A"></div>
         </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleMyth(this)" onkeydown="handleMythKey(event, this)">
+          <div class="myth-header"><span class="myth-label" id="m4Lbl"></span><span class="myth-arrow" aria-hidden="true">▼</span></div>
+          <div id="m4Q"></div>
+          <div class="fact-box" id="m4A"></div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleMyth(this)" onkeydown="handleMythKey(event, this)">
+          <div class="myth-header"><span class="myth-label" id="m5Lbl"></span><span class="myth-arrow" aria-hidden="true">▼</span></div>
+          <div id="m5Q"></div>
+          <div class="fact-box" id="m5A"></div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleMyth(this)" onkeydown="handleMythKey(event, this)">
+          <div class="myth-header"><span class="myth-label" id="m6Lbl"></span><span class="myth-arrow" aria-hidden="true">▼</span></div>
+          <div id="m6Q"></div>
+          <div class="fact-box" id="m6A"></div>
+        </div>
+
+        <a class="cross-link-card" id="ch5CareLink" href="./care.html?lang=hi">
+          <span id="ch5CareText">🫀 स्टेंट के बाद पूरी देखभाल गाइड (PTCA Care)</span>
+          <span aria-hidden="true">→</span>
+        </a>
 
         <div class="dil-tip">
           <div class="dil-tip-icon" aria-hidden="true">💊</div>
@@ -1496,6 +1880,35 @@
           <div class="page-prog-track"><div class="page-prog-fill" id="pageProgFill6" style="width:0%;"></div></div>
         </div>
         <p class="lead-text" id="p6Lead"></p>
+
+        <div class="thali-card" id="thaliCard">
+          <h4 id="thaliTitle">🍽️ स्वस्थ भारतीय थाली का नियम (Plate Method)</h4>
+          <svg class="thali-svg" viewBox="0 0 280 280" role="img" aria-label="Healthy Indian plate divided into half vegetables and salad, one quarter dal and curd protein, and one quarter whole-grain roti or rice">
+            <circle cx="140" cy="140" r="132" fill="#FFFFFF" stroke="#142C3D" stroke-width="5"/>
+            <circle cx="140" cy="140" r="118" fill="#F7F5EF" stroke="#CFC9B8" stroke-width="2"/>
+            <!-- Left half: 50% Salad & Green Vegetables -->
+            <path d="M140 22 A118 118 0 0 0 140 258 Z" fill="#C9E9DC" stroke="#005C63" stroke-width="2.5"/>
+            <!-- Top-right quarter: 25% Dal / Curd / Protein -->
+            <path d="M140 22 A118 118 0 0 1 258 140 L140 140 Z" fill="#F9E3B4" stroke="#B37E18" stroke-width="2.5"/>
+            <!-- Bottom-right quarter: 25% Whole Grain Roti / Rice -->
+            <path d="M140 140 L258 140 A118 118 0 0 1 140 258 Z" fill="#F5D5C6" stroke="#8F152A" stroke-width="2.5"/>
+            <!-- Labels -->
+            <text x="82" y="128" text-anchor="middle" fill="#00444A" font-weight="800" font-size="19">50%</text>
+            <text id="svgThaliVeg1" x="82" y="148" text-anchor="middle" fill="#0F2331" font-weight="700" font-size="13">सलाद व</text>
+            <text id="svgThaliVeg2" x="82" y="165" text-anchor="middle" fill="#0F2331" font-weight="700" font-size="13">हरी सब्ज़ियाँ</text>
+            <text x="192" y="84" text-anchor="middle" fill="#4D3200" font-weight="800" font-size="17">25%</text>
+            <text id="svgThaliPro1" x="192" y="103" text-anchor="middle" fill="#0F2331" font-weight="700" font-size="12.5">दाल, चना</text>
+            <text id="svgThaliPro2" x="192" y="119" text-anchor="middle" fill="#0F2331" font-weight="700" font-size="12.5">या दही</text>
+            <text x="192" y="182" text-anchor="middle" fill="#8F152A" font-weight="800" font-size="17">25%</text>
+            <text id="svgThaliGrain1" x="192" y="201" text-anchor="middle" fill="#0F2331" font-weight="700" font-size="12.5">रोटी (चोकर)</text>
+            <text id="svgThaliGrain2" x="192" y="217" text-anchor="middle" fill="#0F2331" font-weight="700" font-size="12.5">या चावल</text>
+          </svg>
+          <div class="thali-legend">
+            <span><i class="t-dot" style="background:#005C63;"></i><span id="legVeg">आधी थाली सब्ज़ी/सलाद</span></span>
+            <span><i class="t-dot" style="background:#B37E18;"></i><span id="legPro">¼ दाल/प्रोटीन</span></span>
+            <span><i class="t-dot" style="background:#8F152A;"></i><span id="legGrain">¼ अनाज/रोटी</span></span>
+          </div>
+        </div>
 
         <div class="grid-2">
           <div class="info-card card-good">
@@ -1568,6 +1981,14 @@
           </div>
         </div>
 
+        <div class="quiz-box" id="heartQuizBox">
+          <div class="quiz-head">
+            <h4 id="quizTitle">🧠 त्वरित हृदय ज्ञान क्विज़ (3 सवाल)</h4>
+            <span class="quiz-score" id="quizScore">0 / 3</span>
+          </div>
+          <div id="quizContainer"></div>
+        </div>
+
         <div class="page-contact-footer">
           <a class="contact-dr-btn" id="waLink7" href="https://wa.me/918901431430" target="_blank" rel="noopener noreferrer">
             <span id="waLabel7">💬 Contact Dr. Himanshu Parashar</span>
@@ -1593,7 +2014,25 @@
         </div>
         <div class="alert-banner" id="p8Alert"></div>
 
-        <div class="info-card card-warn" id="xCpr"></div>
+        <div class="amb-strip" role="region" aria-label="Emergency ambulance call">
+          <a class="amb-btn" id="ch8Btn112" href="tel:112">🚑 112 पर कॉल करें</a>
+          <a class="amb-btn" id="ch8Btn108" href="tel:108">🚑 एम्बुलेंस 108 कॉल करें</a>
+        </div>
+
+        <div class="info-card card-warn">
+          <div id="xCpr"></div>
+          <div class="cpr-metro" id="cprMetro">
+            <div class="cpr-pulse-orb" id="cprOrb" aria-hidden="true"><span>110</span><span>BPM</span></div>
+            <div class="cpr-info">
+              <strong id="cprTitle">CPR रिदम गाइड (110 दबाने/मिनट)</strong>
+              <span id="cprSub">सही रफ़्तार बनाए रखने के लिए शुरू करें दबाएँ।</span>
+            </div>
+            <div class="cpr-controls">
+              <button class="cpr-btn cpr-btn-start" id="cprToggleBtn" type="button" onclick="toggleCPR()">▶ शुरू</button>
+              <button class="cpr-btn cpr-btn-sound" id="cprSoundBtn" type="button" onclick="toggleCPRSound()" aria-pressed="false">🔇 बीप</button>
+            </div>
+          </div>
+        </div>
 
         <div class="back-credentials-card">
           <div class="doc-head">Dr. Himanshu Parashar</div>
@@ -1683,12 +2122,48 @@
       simBtn0: "0%\nसामान्य नस",
       simBtn50: "50%\nहल्का ब्लॉकेज",
       simBtn85: "85%\nगंभीर ब्लॉकेज",
+      simBtnStent: "स्टेंट के\nबाद खुला",
       simFlow0: "सामान्य रक्त प्रवाह (100% खुला)",
       simDesc0: "स्वस्थ नस में खून बिना किसी रुकावट के दिल की मांसपेशियों तक पहुँचता है।",
       simFlow50: "50% कोलेस्ट्रॉल जमाव",
       simDesc50: "नस संकरी होने लगी है। इस स्तर पर दवाओं, परहेज़ और नियमित वॉक से ब्लॉकेज को रोका जा सकता है। ध्यान रहे: कम ब्लॉकेज में भी प्लाक फटने से क्लॉट बन सकता है, इसलिए नियंत्रण में ढिलाई न करें।",
       simFlow85: "85% गंभीर रुकावट!",
       simDesc85: "रक्त प्रवाह बहुत कम हो गया है। चलने पर सीने में दर्द (Angina) या क्लॉट जमने पर हार्ट अटैक का खतरा रहता है।",
+      simFlowStent: "स्टेंट से नस खुली ✓",
+      simDescStent: "एंजियोप्लास्टी (PTCA) में जालीदार स्टेंट ब्लॉकेज को किनारे दबाकर नस को फिर से खोल देता है, जिससे दिल को भरपूर ऑक्सीजन मिलती है। खून पतला करने की दवा रोज़ लेना ज़रूरी है।",
+      covReadTime: "⏱️ लगभग 4–5 मिनट पठन • 8 अध्याय",
+      qj2: "🚨 लक्षण", qj4: "🩺 जाँच", qj5: "❤️ स्टेंट", qj6: "🥗 आहार", qj8: "🚑 आपातकाल",
+      amb112: "🚑 112 पर कॉल करें",
+      amb108: "🚑 एम्बुलेंस 108 कॉल करें",
+      cmpHead: "❓ गैस / एसिडिटी बनाम हार्ट अटैक — अंतर समझें",
+      cmpGasTitle: "सामान्य गैस / एसिडिटी",
+      cmpGasItems: [
+        "खाना खाने या मसालेदार चीज़ों के बाद पेट के ऊपरी हिस्से में जलन",
+        "डकार आने या एंटासिड लेने से अक्सर आराम",
+        "बाएँ हाथ, कंधे या जबड़े में दर्द नहीं फैलता",
+        "ठंडा पसीना या तेज़ घबराहट सामान्यतः नहीं होती"
+      ],
+      cmpHeartTitle: "🚨 हार्ट अटैक के संकेत",
+      cmpHeartItems: [
+        "सीने के बीच में भारीपन, दबाव या जकड़न (10–15 मिनट से ज़्यादा)",
+        "दर्द का बाएँ हाथ, पीठ, गर्दन या जबड़े में फैलना",
+        "ठंडा पसीना, अचानक कमज़ोरी, मतली या सांस फूलना",
+        "संदेह हो तो गैस की गोली का इंतज़ार न करें — ECG करवाएँ"
+      ],
+      ch3TrackerText: "📋 अपना BP व शुगर रोज़ लॉग करें (Daily Tracker)",
+      mythHintText: "सच्चाई देखने के लिए किसी भी कार्ड पर टैप करें",
+      ch5CareText: "🫀 स्टेंट के बाद पूरी देखभाल गाइड (PTCA Care)",
+      thaliTitle: "🍽️ स्वस्थ भारतीय थाली का नियम (Plate Method)",
+      svgThaliVeg1: "सलाद व", svgThaliVeg2: "हरी सब्ज़ियाँ",
+      svgThaliPro1: "दाल, चना", svgThaliPro2: "या दही",
+      svgThaliGrain1: "रोटी (चोकर)", svgThaliGrain2: "या चावल",
+      legVeg: "आधी थाली सब्ज़ी/सलाद", legPro: "¼ दाल/प्रोटीन", legGrain: "¼ अनाज/रोटी",
+      quizTitle: "🧠 त्वरित हृदय ज्ञान क्विज़ (3 सवाल)",
+      cprTitle: "CPR रिदम गाइड (110 दबाने/मिनट)",
+      cprSub: "सही रफ़्तार बनाए रखने के लिए शुरू करें दबाएँ।",
+      cprStart: "▶ शुरू", cprStop: "⏹ रोकें",
+      cprSoundOff: "🔇 बीप", cprSoundOn: "🔊 बीप",
+      cprPush: "दबाएँ",
       tipText1: "ब्लॉकेज एक दिन में नहीं बनता। कोलेस्ट्रॉल, हाई BP और शुगर धीरे-धीरे नसों में चर्बी (Plaque) जमा करते हैं। 70% से अधिक ब्लॉकेज होने पर चलने-फिरने में सीने में भारीपन महसूस होने लगता है।",
 
       p2Pill: "✦ अध्याय 2 • खतरे के संकेत",
@@ -1754,6 +2229,15 @@
       m3Lbl: "भ्रम 3 (Tap करें)",
       m3Q: "<strong>\"स्टेंट डालने के लिए छाती की बड़ी सर्जरी (Open Heart) होती है।\"</strong>",
       m3A: "✅ सच्चाई: एंजियोप्लास्टी (PTCA) बिना चीरे के कैथ लैब में कलाई या जांघ की छोटी नस के ज़रिए की जाती है।",
+      m4Lbl: "भ्रम 4 (Tap करें)",
+      m4Q: "<strong>\"स्टेंट 5–10 साल में खराब या एक्सपायर हो जाता है।\"</strong>",
+      m4A: "✅ सच्चाई: आधुनिक दवा-युक्त (Drug-Eluting) स्टेंट स्थायी रूप से नस की दीवार में समा जाता है और एक्सपायर नहीं होता। यदि BP, शुगर, कोलेस्ट्रॉल नियंत्रण में रहें और तम्बाकू बंद रहे तो यह सालों-साल सही काम करता है।",
+      m5Lbl: "भ्रम 5 (Tap करें)",
+      m5Q: "<strong>\"कोलेस्ट्रॉल की दवा (Statin) से लिवर या किडनी खराब हो जाती है।\"</strong>",
+      m5A: "✅ सच्चाई: Statin हार्ट अटैक और स्टेंट में नए ब्लॉकेज को रोकने की सबसे सुरक्षित व जाँची-परखी दवा है। गंभीर साइड-इफेक्ट बहुत दुर्लभ होते हैं; नियमित फॉलो-अप जाँच से डॉक्टर इसे सुरक्षित रखते हैं।",
+      m6Lbl: "भ्रम 6 (Tap करें)",
+      m6Q: "<strong>\"खून पतला करने की दवा के साथ घरेलू या आयुर्वेदिक नुस्खे बिना पूछे ले सकते हैं।\"</strong>",
+      m6A: "✅ सच्चाई: कुछ जड़ी-बूटियाँ, ज़्यादा लहसुन/हल्दी सप्लीमेंट या दर्द निवारक गोलियाँ (Painkillers) खून पतला करने की दवा के साथ मिलकर खून बहने (Bleeding) का खतरा बढ़ा सकती हैं। कोई भी अतिरिक्त दवा लेने से पहले अपने कार्डियोलॉजिस्ट से पूछें।",
       tipText5: "स्टेंट के बाद सबसे ज़रूरी सुरक्षा कवच आपकी नियमित दवाएं हैं। किसी भी ऑपरेशन या दांत निकलवाने से पहले अपने कार्डियोलॉजिस्ट से जरूर पूछें।",
 
       p6Pill: "✦ अध्याय 6 • सही खान-पान",
@@ -1829,12 +2313,48 @@
       simBtn0: "0%\nHealthy Artery",
       simBtn50: "50%\nMild Plaque",
       simBtn85: "85%\nSevere Blockage",
+      simBtnStent: "After\nStent",
       simFlow0: "Normal Blood Flow (100% Open)",
       simDesc0: "In a healthy artery, blood flows smoothly without obstruction to nourish the heart muscle.",
       simFlow50: "50% Cholesterol Plaque",
       simDesc50: "The artery has begun to narrow. At this stage, medications, diet control, and regular walking can halt progression. Note: even a smaller blockage can rupture and form a clot, so never relax your risk-factor control.",
       simFlow85: "85% Severe Narrowing!",
       simDesc85: "Blood flow is severely reduced. Exertion may cause chest tightness (Angina), and a sudden clot can trigger a heart attack.",
+      simFlowStent: "Opened with Stent ✓",
+      simDescStent: "During angioplasty (PTCA), a fine mesh stent presses plaque aside and props the artery open so rich oxygenated blood flows freely. Taking prescribed blood thinners daily protects the stent.",
+      covReadTime: "⏱️ ~4–5 min read • 8 Chapters",
+      qj2: "🚨 Signs", qj4: "🩺 Tests", qj5: "❤️ Stents", qj6: "🥗 Diet", qj8: "🚑 Emergency",
+      amb112: "🚑 Call 112",
+      amb108: "🚑 Ambulance 108",
+      cmpHead: "❓ Gas / Acidity vs. Heart Attack — Know the Difference",
+      cmpGasTitle: "Common Gas / Acidity",
+      cmpGasItems: [
+        "Burning in the upper stomach after heavy or spicy meals",
+        "Often improves with burping or an antacid",
+        "Usually does not spread to the left arm, shoulder, or jaw",
+        "Rarely causes cold sweats or intense breathlessness"
+      ],
+      cmpHeartTitle: "🚨 Possible Heart Attack",
+      cmpHeartItems: [
+        "Heaviness, squeezing, or pressure in center of chest (>10–15 min)",
+        "Pain spreading to left arm, back, neck, or jaw",
+        "Cold sweats, sudden weakness, nausea, or shortness of breath",
+        "When in doubt, don't wait with an antacid — get an ECG"
+      ],
+      ch3TrackerText: "📋 Log Your BP & Sugar Daily (Tracker)",
+      mythHintText: "Tap any card to reveal the medical fact",
+      ch5CareText: "🫀 Full Post-PTCA & Stent Care Guide",
+      thaliTitle: "🍽️ Healthy Indian Thali (Plate Method)",
+      svgThaliVeg1: "Salad &", svgThaliVeg2: "Green Veg",
+      svgThaliPro1: "Dal, Chana", svgThaliPro2: "or Curd",
+      svgThaliGrain1: "Whole-Wheat", svgThaliGrain2: "Roti / Rice",
+      legVeg: "Half plate veg/salad", legPro: "¼ dal/protein", legGrain: "¼ whole grains",
+      quizTitle: "🧠 Quick Heart Knowledge Quiz (3 Qs)",
+      cprTitle: "CPR Rhythm Guide (110 pushes/min)",
+      cprSub: "Tap Start to pace steady chest compressions.",
+      cprStart: "▶ Start", cprStop: "⏹ Stop",
+      cprSoundOff: "🔇 Beep", cprSoundOn: "🔊 Beep",
+      cprPush: "PUSH",
       tipText1: "A blockage does not form overnight. High cholesterol, uncontrolled BP, and diabetes slowly deposit plaque inside artery walls. Once narrowing exceeds 70%, chest heaviness often appears during walking or climbing stairs.",
 
       p2Pill: "✦ Chapter 2 • Warning Signs",
@@ -1900,6 +2420,15 @@
       m3Lbl: "Myth 3 (Tap to Reveal)",
       m3Q: "<strong>\"Placing a stent requires open-heart chest surgery.\"</strong>",
       m3A: "✅ Fact: Angioplasty (PTCA) is a minimally invasive cath-lab procedure performed through a tiny pinhole in the wrist or groin artery.",
+      m4Lbl: "Myth 4 (Tap to Reveal)",
+      m4Q: "<strong>\"A stent expires or wears out after 5–10 years.\"</strong>",
+      m4A: "✅ Fact: Modern drug-eluting stents become permanently integrated into the artery wall and do not expire. With controlled BP, sugar, cholesterol, and zero tobacco, they work safely for years.",
+      m5Lbl: "Myth 5 (Tap to Reveal)",
+      m5Q: "<strong>\"Cholesterol medicine (statin) damages the liver or kidneys.\"</strong>",
+      m5A: "✅ Fact: Statins are among the safest, best-studied medicines to prevent heart attacks and re-narrowing of stents. Serious side effects are very rare, and routine follow-up checks keep treatment safe.",
+      m6Lbl: "Myth 6 (Tap to Reveal)",
+      m6Q: "<strong>\"Herbal or Ayurvedic remedies can be taken freely alongside blood thinners.\"</strong>",
+      m6A: "✅ Fact: Some herbs, high-dose garlic/turmeric supplements, or painkillers can interact with blood thinners and increase bleeding risk. Always ask your cardiologist before adding any remedy or supplement.",
       tipText5: "Your daily medications are the most important protective shield for your stent. Always consult your cardiologist before any dental work or surgery.",
 
       p6Pill: "✦ Chapter 6 • Heart-Healthy Diet",
@@ -1951,13 +2480,67 @@
     } catch (e) {}
   }
 
+  const BOOK_LAST_KEY = 'dk_book_last_page';
+  const BOOK_VISITED_KEY = 'dk_book_visited';
+  const chapterMins = ['', '~1m', '~1m', '~1m', '~1m', '~2m', '~1m', '~2m', '~1m'];
+  let visitedPages = new Set([0]);
+  try {
+    const arr = JSON.parse(localStorage.getItem(BOOK_VISITED_KEY) || '[0]');
+    if (Array.isArray(arr)) visitedPages = new Set(arr.filter(n => Number.isInteger(n) && n >= 0 && n <= totalChapters));
+  } catch (e) {}
+
+  function saveReadingProgress() {
+    try {
+      localStorage.setItem(BOOK_VISITED_KEY, JSON.stringify(Array.from(visitedPages)));
+      if (currentPage > 0) localStorage.setItem(BOOK_LAST_KEY, String(currentPage));
+    } catch (e) {}
+  }
+
+  function updateContinueBtn() {
+    const btn = document.getElementById('continueBtn');
+    if (!btn) return;
+    let last = 0;
+    try { last = Number(localStorage.getItem(BOOK_LAST_KEY) || 0); } catch (e) {}
+    if (last >= 1 && last <= totalChapters) {
+      btn.textContent = currentLang === 'hi'
+        ? `▶ अध्याय ${last} से आगे पढ़ें`
+        : `▶ Continue from Chapter ${last}`;
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  }
+
+  function continueReading() {
+    let last = 1;
+    try { last = Number(localStorage.getItem(BOOK_LAST_KEY) || 1); } catch (e) {}
+    goToPage(Math.max(1, Math.min(totalChapters, last)));
+  }
+
   function buildTOC() {
     tocList.innerHTML = '';
     pages.forEach((p, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'toc-item' + (idx === currentPage ? ' active' : '');
-      btn.textContent = p.getAttribute(currentLang === 'hi' ? 'data-toc-hi' : 'data-toc-en');
+      const titleSpan = document.createElement('span');
+      titleSpan.textContent = p.getAttribute(currentLang === 'hi' ? 'data-toc-hi' : 'data-toc-en');
+      const meta = document.createElement('span');
+      meta.className = 'toc-meta';
+      if (chapterMins[idx]) {
+        const minSpan = document.createElement('span');
+        minSpan.textContent = chapterMins[idx];
+        meta.appendChild(minSpan);
+      }
+      if (idx > 0 && visitedPages.has(idx)) {
+        const chk = document.createElement('span');
+        chk.className = 'toc-check';
+        chk.setAttribute('aria-label', currentLang === 'hi' ? 'पढ़ा हुआ' : 'Visited');
+        chk.textContent = '✓';
+        meta.appendChild(chk);
+      }
+      btn.appendChild(titleSpan);
+      btn.appendChild(meta);
       btn.onclick = () => {
         goToPage(idx);
         toggleDrawer();
@@ -2010,6 +2593,9 @@
     } else if (pct === 50) {
       txt.textContent = c.simFlow50;
       desc.textContent = c.simDesc50;
+    } else if (pct === 'stent') {
+      txt.textContent = c.simFlowStent;
+      desc.textContent = c.simDescStent;
     } else {
       txt.textContent = c.simFlow85;
       desc.textContent = c.simDesc85;
@@ -2022,15 +2608,23 @@
     btn.classList.add('active');
     const top = document.getElementById('plaqueTop');
     const bot = document.getElementById('plaqueBot');
+    const mesh = document.getElementById('stentMesh');
     if (pct === 0) {
       top.setAttribute('d', 'M130 20 Q210 20 290 20 L290 20 L130 20 Z');
       bot.setAttribute('d', 'M130 76 Q210 76 290 76 L290 76 L130 76 Z');
+      mesh.classList.remove('show');
     } else if (pct === 50) {
       top.setAttribute('d', 'M120 20 Q210 46 300 20 Z');
       bot.setAttribute('d', 'M120 76 Q210 50 300 76 Z');
+      mesh.classList.remove('show');
+    } else if (pct === 'stent') {
+      top.setAttribute('d', 'M115 20 Q210 25 305 20 Z');
+      bot.setAttribute('d', 'M115 76 Q210 71 305 76 Z');
+      mesh.classList.add('show');
     } else {
       top.setAttribute('d', 'M110 20 Q210 66 310 20 Z');
       bot.setAttribute('d', 'M110 76 Q210 30 310 76 Z');
+      mesh.classList.remove('show');
     }
     applyBlockageText(pct);
   }
@@ -2083,6 +2677,12 @@
     document.getElementById('simBtn0').innerHTML = c.simBtn0.replace('\n', '<br>');
     document.getElementById('simBtn50').innerHTML = c.simBtn50.replace('\n', '<br>');
     document.getElementById('simBtn85').innerHTML = c.simBtn85.replace('\n', '<br>');
+    document.getElementById('simBtnStent').innerHTML = c.simBtnStent.replace('\n', '<br>');
+    document.getElementById('covReadTime').textContent = c.covReadTime;
+    ['qj2', 'qj4', 'qj5', 'qj6', 'qj8'].forEach(id => {
+      document.getElementById(id).textContent = c[id];
+    });
+    updateContinueBtn();
     applyBlockageText(currentBlockage);
 
     // Page 2
@@ -2095,6 +2695,13 @@
     document.getElementById('p2Card2Text').innerHTML = c.p2Card2Text;
     document.getElementById('tl0').textContent = c.tl0;
     document.getElementById('p2Alert').innerHTML = c.p2Alert;
+    document.getElementById('cmpHead').textContent = c.cmpHead;
+    document.getElementById('cmpGasTitle').textContent = c.cmpGasTitle;
+    document.getElementById('cmpGasList').innerHTML = c.cmpGasItems.map(item => `<li>${item}</li>`).join('');
+    document.getElementById('cmpHeartTitle').textContent = c.cmpHeartTitle;
+    document.getElementById('cmpHeartList').innerHTML = c.cmpHeartItems.map(item => `<li>${item}</li>`).join('');
+    document.getElementById('ch2Btn112').textContent = c.amb112;
+    document.getElementById('ch2Btn108').textContent = c.amb108;
 
     // Page 3
     document.getElementById('p3Pill').textContent = c.p3Pill;
@@ -2118,6 +2725,8 @@
     document.getElementById('tdTobP').textContent = c.tdTobP;
     document.getElementById('tdTobD').textContent = c.tdTobD;
     document.getElementById('xNote').textContent = c.xNote;
+    document.getElementById('ch3TrackerLink').href = './tracker.html?lang=' + currentLang;
+    document.getElementById('ch3TrackerText').textContent = c.ch3TrackerText;
 
     // Page 4
     document.getElementById('p4Pill').textContent = c.p4Pill;
@@ -2132,16 +2741,24 @@
     document.getElementById('p5Pill').textContent = c.p5Pill;
     document.getElementById('p5Title').textContent = c.p5Title;
     document.getElementById('p5Lead').innerHTML = c.p5Lead;
-    ['m1', 'm2', 'm3'].forEach(k => {
+    document.getElementById('mythHintText').textContent = c.mythHintText;
+    ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].forEach(k => {
       document.getElementById(k + 'Lbl').textContent = c[k + 'Lbl'];
       document.getElementById(k + 'Q').innerHTML = c[k + 'Q'];
       document.getElementById(k + 'A').textContent = c[k + 'A'];
     });
+    document.getElementById('ch5CareLink').href = './care.html?lang=' + currentLang;
+    document.getElementById('ch5CareText').textContent = c.ch5CareText;
+    updateMythCounter();
 
     // Page 6
     document.getElementById('p6Pill').textContent = c.p6Pill;
     document.getElementById('p6Title').textContent = c.p6Title;
     document.getElementById('p6Lead').textContent = c.p6Lead;
+    document.getElementById('thaliTitle').textContent = c.thaliTitle;
+    ['svgThaliVeg1', 'svgThaliVeg2', 'svgThaliPro1', 'svgThaliPro2', 'svgThaliGrain1', 'svgThaliGrain2', 'legVeg', 'legPro', 'legGrain'].forEach(id => {
+      document.getElementById(id).textContent = c[id];
+    });
     document.getElementById('p6C1T').textContent = c.p6C1T;
     document.getElementById('p6C1L').innerHTML = c.p6C1Items.map(item => `<li>${item}</li>`).join('');
     document.getElementById('p6C2T').textContent = c.p6C2T;
@@ -2157,12 +2774,20 @@
       document.getElementById('p7' + k + 'T').textContent = c['p7' + k + 'T'];
       document.getElementById('p7' + k + 'D').textContent = c['p7' + k + 'D'];
     });
+    document.getElementById('quizTitle').textContent = c.quizTitle;
+    renderQuiz();
 
     // Page 8
     document.getElementById('p8Pill').textContent = c.p8Pill;
     document.getElementById('p8Title').textContent = c.p8Title;
     document.getElementById('p8Alert').innerHTML = c.p8Alert;
+    document.getElementById('ch8Btn112').textContent = c.amb112;
+    document.getElementById('ch8Btn108').textContent = c.amb108;
     document.getElementById('xCpr').innerHTML = c.xCpr;
+    document.getElementById('cprTitle').textContent = c.cprTitle;
+    document.getElementById('cprSub').textContent = c.cprSub;
+    document.getElementById('cprToggleBtn').textContent = cprTimer ? c.cprStop : c.cprStart;
+    document.getElementById('cprSoundBtn').textContent = cprSoundOn ? c.cprSoundOn : c.cprSoundOff;
     document.getElementById('p8HospDetail').innerHTML = c.p8HospDetail;
     document.getElementById('xDisc').textContent = c.xDisc;
     document.getElementById('shareBtn').textContent = c.shareBtn;
@@ -2186,6 +2811,143 @@
     } catch (e) {}
   }
 
+  /* Myth cards reveal counter */
+  function updateMythCounter() {
+    const cards = document.querySelectorAll('.flip-card');
+    const open = document.querySelectorAll('.flip-card.revealed').length;
+    const el = document.getElementById('mythCounter');
+    if (el) el.textContent = `${open} / ${cards.length}`;
+  }
+  function toggleMyth(el) {
+    el.classList.toggle('revealed');
+    el.setAttribute('aria-expanded', el.classList.contains('revealed') ? 'true' : 'false');
+    updateMythCounter();
+  }
+  function handleMythKey(e, el) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleMyth(el);
+    }
+  }
+
+  /* Quick 3-Question Heart Quiz */
+  const quizData = [
+    {
+      hi: { q: '1. स्टेंट डलने के बाद खून पतला करने की दवा कब बंद करनी चाहिए?', opts: ['आराम मिलते ही', 'केवल कार्डियोलॉजिस्ट की सलाह से', '1 हफ्ते बाद'], ans: 1, fb: 'सही! डॉक्टर से पूछे बिना दवा बंद करने से स्टेंट में थक्का जम सकता है।' },
+      en: { q: '1. When should you stop blood thinners after a stent?', opts: ['As soon as you feel better', 'Only on your cardiologist’s advice', 'After 1 week'], ans: 1, fb: 'Correct! Stopping early without medical advice can cause a dangerous clot inside the stent.' }
+    },
+    {
+      hi: { q: '2. हार्ट अटैक के पहले कितने मिनट "Golden Hour" कहलाते हैं?', opts: ['पहले 60–90 मिनट', '24 घंटे', '1 सप्ताह'], ans: 0, fb: 'सही! पहले 60–90 मिनट में अस्पताल पहुँचने से दिल की मांसपेशी बचाई जा सकती है।' },
+      en: { q: '2. What timeframe is called the heart attack "Golden Hour"?', opts: ['First 60–90 minutes', 'First 24 hours', 'First week'], ans: 0, fb: 'Correct! Reaching a cath-lab hospital within 60–90 minutes saves heart muscle.' }
+    },
+    {
+      hi: { q: '3. दिन में नमक की सुरक्षित सीमा कितनी होती है?', opts: ['3 बड़े चम्मच', '5 ग्राम (1 छोटे चम्मच) से कम', 'कोई सीमा नहीं'], ans: 1, fb: 'सही! 5 ग्राम से कम नमक ब्लड प्रेशर नियंत्रण में रखता है।' },
+      en: { q: '3. What is the recommended daily salt limit?', opts: ['3 tablespoons', 'Under 5 g (1 teaspoon)', 'No limit needed'], ans: 1, fb: 'Correct! Keeping salt under 5 g/day helps control blood pressure.' }
+    }
+  ];
+  const quizAnswers = {};
+  function renderQuiz() {
+    const box = document.getElementById('quizContainer');
+    const scoreEl = document.getElementById('quizScore');
+    if (!box || !scoreEl) return;
+    let score = 0;
+    box.innerHTML = '';
+    quizData.forEach((item, qi) => {
+      const d = item[currentLang];
+      const chosen = quizAnswers[qi];
+      if (chosen === d.ans) score++;
+      const card = document.createElement('div');
+      card.className = 'quiz-q';
+      const title = document.createElement('div');
+      title.className = 'quiz-q-title';
+      title.textContent = d.q;
+      card.appendChild(title);
+      const opts = document.createElement('div');
+      opts.className = 'quiz-opts';
+      d.opts.forEach((optText, oi) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-opt';
+        b.textContent = optText;
+        if (chosen !== undefined) {
+          if (oi === d.ans) b.classList.add('correct');
+          else if (oi === chosen) b.classList.add('wrong');
+        }
+        b.onclick = () => {
+          quizAnswers[qi] = oi;
+          renderQuiz();
+        };
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      const fb = document.createElement('div');
+      fb.className = 'quiz-fb' + (chosen !== undefined ? ' show' : '');
+      fb.textContent = chosen !== undefined ? (chosen === d.ans ? '✅ ' : '💡 ') + d.fb : '';
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    scoreEl.textContent = `${score} / ${quizData.length}`;
+  }
+
+  /* Hands-Only CPR Rhythm Metronome (110 BPM) */
+  let cprTimer = null;
+  let cprSoundOn = false;
+  let audioCtx = null;
+
+  function playCPRBeep() {
+    if (!cprSoundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.065);
+    } catch (e) {}
+  }
+
+  function stopCPR() {
+    if (cprTimer) {
+      clearInterval(cprTimer);
+      cprTimer = null;
+    }
+    const orb = document.getElementById('cprOrb');
+    const btn = document.getElementById('cprToggleBtn');
+    if (orb) orb.classList.remove('beat');
+    if (btn) btn.textContent = i18n[currentLang].cprStart;
+  }
+
+  function triggerBeat() {
+    const orb = document.getElementById('cprOrb');
+    if (!orb) return;
+    orb.classList.add('beat');
+    playCPRBeep();
+    setTimeout(() => orb.classList.remove('beat'), 140);
+  }
+
+  function toggleCPR() {
+    if (cprTimer) {
+      stopCPR();
+      return;
+    }
+    triggerBeat();
+    cprTimer = setInterval(triggerBeat, Math.round(60000 / 110));
+    document.getElementById('cprToggleBtn').textContent = i18n[currentLang].cprStop;
+  }
+
+  function toggleCPRSound() {
+    cprSoundOn = !cprSoundOn;
+    const btn = document.getElementById('cprSoundBtn');
+    btn.classList.toggle('on', cprSoundOn);
+    btn.setAttribute('aria-pressed', cprSoundOn ? 'true' : 'false');
+    btn.textContent = cprSoundOn ? i18n[currentLang].cprSoundOn : i18n[currentLang].cprSoundOff;
+  }
+
   /* Read-Aloud (Web Speech Synthesis) */
   let isSpeaking = false;
   function stopSpeech() {
@@ -2200,7 +2962,7 @@
   }
 
   function cleanForSpeech(str) {
-    return (str || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF✦✓→←•]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return (str || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF✦✓→←•▼]/gu, ' ').replace(/\s+/g, ' ').trim();
   }
 
   function toggleReadPage() {
@@ -2216,7 +2978,7 @@
     const active = pages[currentPage];
     if (!active) return;
     const clone = active.cloneNode(true);
-    clone.querySelectorAll('.page-prog-strip, .sim-controls, .cta-row, .page-contact-footer, svg, script').forEach(el => el.remove());
+    clone.querySelectorAll('.page-prog-strip, .sim-controls, .cta-row, .page-contact-footer, .quiz-box, .cpr-metro, .amb-strip, .cross-link-card, svg, script').forEach(el => el.remove());
     const text = cleanForSpeech(clone.textContent);
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
@@ -2233,8 +2995,8 @@
     document.getElementById('listenLabel').textContent = currentLang === 'hi' ? 'रोकें' : 'Stop';
     window.speechSynthesis.speak(utter);
   }
-  window.addEventListener('beforeunload', stopSpeech);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeech(); });
+  window.addEventListener('beforeunload', () => { stopSpeech(); stopCPR(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { stopSpeech(); stopCPR(); } });
 
   function toggleLang() {
     setLang(currentLang === 'hi' ? 'en' : 'hi');
@@ -2256,14 +3018,17 @@
   function goToPage(index) {
     if (index < 0 || index >= pages.length) return;
     stopSpeech();
+    stopCPR();
     pages[currentPage].classList.remove('active');
     currentPage = index;
     pages[currentPage].classList.add('active');
     document.getElementById('listenBar').classList.toggle('hidden', currentPage === 0);
 
-    document.querySelectorAll('.toc-item').forEach((el, i) => {
-      el.classList.toggle('active', i === currentPage);
-    });
+    if (currentPage > 0) visitedPages.add(currentPage);
+    saveReadingProgress();
+    buildTOC();
+    updateContinueBtn();
+
     document.getElementById('prevBtn').disabled = currentPage === 0;
     document.getElementById('nextBtn').disabled = currentPage === pages.length - 1;
     updatePageIndicator();
@@ -2278,8 +3043,11 @@
   }
 
   function toggleDrawer() {
-    document.getElementById('drawer').classList.toggle('open');
-    document.getElementById('backdrop').classList.toggle('open');
+    stopCPR();
+    const drawer = document.getElementById('drawer');
+    const open = drawer.classList.toggle('open');
+    document.getElementById('backdrop').classList.toggle('open', open);
+    document.getElementById('chapBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
   function shareWhatsApp() {
@@ -2290,12 +3058,14 @@
   }
 
   document.addEventListener('keydown', (e) => {
+    const drawerOpen = document.getElementById('drawer').classList.contains('open');
     if (e.key === 'Escape') {
       document.getElementById('drawer').classList.remove('open');
       document.getElementById('backdrop').classList.remove('open');
-    } else if (e.key === 'ArrowRight') {
+      document.getElementById('chapBtn').setAttribute('aria-expanded', 'false');
+    } else if (!drawerOpen && e.key === 'ArrowRight') {
       changePage(1);
-    } else if (e.key === 'ArrowLeft') {
+    } else if (!drawerOpen && e.key === 'ArrowLeft') {
       changePage(-1);
     }
   });

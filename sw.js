@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v43-daily-tools';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v44-booklet-plus';
 const APP_SHELL = [
   './',
   './index.html',

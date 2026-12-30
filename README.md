@@ -5,13 +5,13 @@ A lightweight, elder-friendly, offline-capable Progressive Web App (PWA) for car
 ## Contents
 
 - `index.html` — home portal with quick access cards, doctor & hospital details, call/directions/emergency actions, WhatsApp sharing, install prompt, and subtle clinic QR link
-- `book.html` — **Dil Ki Baatein**, an 8-chapter bilingual heart-health booklet with an interactive artery-blockage visual, responsive risk-target table, myth/fact cards, read-aloud (`🔊 सुनें / Listen`), and emergency checklist
+- `book.html` — **Dil Ki Baatein**, an 8-chapter bilingual heart-health booklet with a 4-stage artery simulator (including **After Stent** mesh view), **Gas vs. Heart Attack** comparison, responsive risk-target cards, **6 myth-busting flip cards** with revealed counter, **Healthy Indian Thali SVG**, 3-question Heart Quiz, direct `112 / 108` buttons, **110 BPM CPR rhythm metronome**, cross-links to `tracker.html` & `care.html`, saved reading progress, and read-aloud (`🔊 सुनें / Listen`)
 - `check.html` — interactive 3-step heart-health symptom and risk check with urgent `112 / 108` call buttons inside the urgent result banner, read-aloud summary, interactive *"Bring to Your OPD Visit"* checklist, and WhatsApp summary sharing
 - `care.html` — post-angioplasty (PTCA) and stent discharge care guide with Radial/Femoral route tabs, **Post-PTCA milestone date calculator** (`.ics` calendar reminder export), medication checklist, read-aloud, daily tracker link, and emergency numbers (`112` / `108`)
 - `tracker.html` — private, offline daily **BP / Pulse / Sugar & Medicine Tracker** stored on-device (`localStorage`) with a 7-day completion strip, WhatsApp log sharing, print/PDF, and CSV export
 - `qr.html` — printable clinic QR poster sheet (`qr-home.png`, `qr-care.png`, `qr-check.png`) for the waiting room, OPD desk, and discharge summaries
 - `manifest.webmanifest` — PWA metadata, standalone display config, and `any` + `maskable` icons
-- `sw.js` — service worker (`dil-ka-doctor-pwa-v43-daily-tools`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
+- `sw.js` — service worker (`dil-ka-doctor-pwa-v44-booklet-plus`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
 - `dil-kumar-mascot.png` — optimized 3D Dil Kumar mascot artwork (transparency holes repaired)
 - `icon-master.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-64.png` — cohesive PWA, iOS, and browser icons matching the mascot and brand palette
 
