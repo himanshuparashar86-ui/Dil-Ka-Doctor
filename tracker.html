@@ -19,23 +19,23 @@
     --bg: #FBF6F0;
     --card: #FFFFFF;
     --surface-soft: #F5ECE1;
-    --hero-a: #A04638;
-    --hero-b: #BC614E;
+    --hero-a: #9E2B39;
+    --hero-b: #C4474E;
     --ink: #271E1B;
     --muted: #6C5B54;
-    --accent: #A04638;
-    --accent-dark: #803429;
-    --accent-soft: #F8ECE6;
+    --accent: #9E2B39;
+    --accent-dark: #7E202C;
+    --accent-soft: #FCECEB;
     --sage: #4F7B6C;
     --sage-soft: #E8F2EE;
     --sage-dark: #2A4C40;
-    --maroon: #9E2334;
+    --maroon: #8C1527;
     --maroon-soft: #FBECEE;
     --amber-soft: #FDF3DF;
     --amber-border: #D9AA4E;
     --amber-text: #593B00;
     --line: rgba(39, 30, 27, 0.09);
-    --shadow: 0 2px 6px rgba(39, 30, 27, 0.04), 0 12px 26px rgba(108, 72, 54, 0.07);
+    --shadow: 0 2px 6px rgba(39, 30, 27, 0.04), 0 12px 26px rgba(158, 43, 57, 0.08);
     --nav-bg: rgba(255, 253, 249, 0.94);
     --font-scale: 1.04;
   }
@@ -125,12 +125,11 @@
   }
 
   .hero-card {
-    background: linear-gradient(150deg, #FFFDF9 0%, #F7EDE0 58%, #F1DFD2 100%);
-    color: var(--ink);
-    border: 1px solid rgba(160, 70, 56, 0.16);
+    background: linear-gradient(145deg, var(--hero-a) 0%, var(--hero-b) 100%);
+    color: #FFFFFF;
     border-radius: 24px;
     padding: 20px 18px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 14px 28px rgba(158, 43, 57, 0.2);
     position: relative;
     overflow: hidden;
   }
@@ -139,20 +138,20 @@
     position: absolute;
     right: -36px;
     top: -44px;
-    width: 160px;
-    height: 160px;
+    width: 165px;
+    height: 165px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(160, 70, 56, 0.1) 0%, rgba(160, 70, 56, 0) 70%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
     pointer-events: none;
   }
-  .hero-card h1 { font-size: clamp(1.24rem, 4.9vw, 1.56rem); font-weight: 800; line-height: 1.24; color: var(--ink); position: relative; z-index: 1; letter-spacing: -0.02em; }
-  .hero-card p { font-size: 0.88rem; color: var(--muted); margin-top: 5px; position: relative; z-index: 1; }
+  .hero-card h1 { font-size: clamp(1.24rem, 4.9vw, 1.56rem); font-weight: 800; line-height: 1.24; color: #FFFFFF; position: relative; z-index: 1; letter-spacing: -0.02em; }
+  .hero-card p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.92); margin-top: 5px; position: relative; z-index: 1; }
   .privacy-pill {
     display: inline-block;
     margin-top: 10px;
-    background: var(--sage-soft);
-    border: 1px solid rgba(79, 123, 108, 0.25);
-    color: var(--sage-dark);
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    color: #FFFFFF;
     border-radius: 999px;
     padding: 4px 12px;
     font-size: 0.74rem;

@@ -11,13 +11,13 @@ A lightweight, elder-friendly, offline-capable Progressive Web App (PWA) for car
 - `tracker.html` — private, offline daily **BP / Pulse / Sugar & Medicine Tracker** stored on-device (`localStorage`) with a 7-day completion strip, WhatsApp log sharing, print/PDF, CSV export, and floating translucent bottom nav pill
 - `qr.html` — printable Warm Terracotta clinic QR poster sheet (`qr-home.png`, `qr-care.png`, `qr-check.png`) for the waiting room, OPD desk, and discharge summaries
 - `manifest.webmanifest` — PWA metadata, standalone display config, Warm Terracotta theme colors, and `any` + `maskable` icons
-- `sw.js` — service worker (`dil-ka-doctor-pwa-v46-cream-terracotta`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
+- `sw.js` — service worker (`dil-ka-doctor-pwa-v47-balanced`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
 - `dil-kumar-mascot.png` — optimized 3D Dil Kumar mascot artwork (transparency holes repaired)
 - `icon-master.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-64.png` — cohesive Warm Terracotta PWA, iOS, and browser icons matching the mascot and brand palette
 
 ## Key Features
 
-- **Cream-First Terracotta editorial design** (`#FBF6F0` / `#FFFDF9` warm cream canvas & airy hero/cover cards, `#FFFFFF` ambient-shadow cotton cards, calm earthy terracotta `#A04638` accents, `#4F7B6C` healing sage, `#271E1B` espresso ink, and `#9E2334` reserved for true emergencies) with frosted sticky headers, floating translucent bottom pill bars, and full print/PDF stylesheets
+- **70/20/10 Cream & Warm Terracotta editorial design** (~70% warm cream `#FBF6F0` / `#FFFFFF` cotton cards, ~20% warm ruby-terracotta `#9E2B39 → #C4474E` hero cards, curved magazine cover ribbons, red-accented headers & primary pills, and ~10% healing sage `#4F7B6C`) with frosted sticky headers, floating translucent bottom pill bars, and full print/PDF stylesheets
 - **Consistent single-row mobile header** across all pages with a direct `← Home` link on sub-pages, Hindi/English toggle (synced via `history.replaceState`), and `A+` larger-text toggle
 - **Unified preference persistence** (`dk_light_prefs` in `localStorage`) synced across every page and `?lang=` links (with legacy fallback for existing users)
 - **Built-in Read-Aloud** (`Web Speech Synthesis`) across `book.html`, `check.html`, and `care.html` for older patients and low-literacy accessibility
