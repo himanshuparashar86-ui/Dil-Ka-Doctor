@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>दिल का डॉक्टर • Dil Ka Doctor — Dr. Himanshu Parashar</title>
-<meta name="description" content="Simple, lightweight Hindi and English heart health guide by Dr. Himanshu Parashar, Cardiologist in Karnal.">
+<meta name="description" content="Simple, warm bilingual heart health guide, symptom check, post-angioplasty recovery, and daily BP/medicine tracker by Dr. Himanshu Parashar, Cardiologist in Karnal.">
 <meta property="og:title" content="दिल का डॉक्टर • Dil Ka Doctor">
-<meta property="og:description" content="Bilingual heart health awareness booklet, symptom check tool, and post-angioplasty care guide by Dr. Himanshu Parashar.">
+<meta property="og:description" content="Bilingual heart health awareness booklet, symptom check tool, post-angioplasty care guide, and daily BP/medicine tracker.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#142C3D">
+<meta name="theme-color" content="#7F2432">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -26,575 +26,513 @@ window.addEventListener('beforeinstallprompt', function(e) {
 </script>
 <style>
   :root {
-    --bg: #F2EFE6;
-    --bg-warm: #EAE5D8;
-    --card: #FFFFFF;
-    --ink: #0F2331;
-    --muted: #354B5C;
-    --navy: #142C3D;
-    --teal: #005C63;
-    --teal-dark: #00444A;
-    --teal-soft: #E1F2F0;
-    --mint: #75C9B5;
-    --maroon: #8F152A;
-    --maroon-soft: #FCECEF;
-    --line: #CFC9B8;
-    --shadow: 0 2px 10px rgba(15, 35, 49, 0.06);
-    --shadow-hover: 0 6px 18px rgba(15, 35, 49, 0.11);
-    --font-scale: 1.06;
+    --bg: #FBF6F0;
+    --surface: #FFFFFF;
+    --surface-soft: #F6EDE4;
+    --hero-a: #7F2432;
+    --hero-b: #B23F4A;
+    --ink: #271E1B;
+    --muted: #6C5B54;
+    --accent: #962E3C;
+    --accent-dark: #74202C;
+    --accent-soft: #F9EAE8;
+    --sage: #4F7B6C;
+    --sage-soft: #E8F2EE;
+    --line: rgba(39, 30, 27, 0.09);
+    --shadow: 0 2px 6px rgba(39, 30, 27, 0.04), 0 12px 28px rgba(127, 36, 50, 0.08);
+    --shadow-hover: 0 4px 10px rgba(39, 30, 27, 0.06), 0 16px 34px rgba(127, 36, 50, 0.13);
+    --nav-bg: rgba(255, 255, 255, 0.92);
+    --font-scale: 1.04;
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: calc(16px * var(--font-scale)); }
 
   body {
     font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background: var(--bg);
     color: var(--ink);
-    font-size: calc(16px * var(--font-scale));
-    line-height: 1.55;
+    line-height: 1.54;
     min-height: 100vh;
-    padding-bottom: 36px;
+    padding-bottom: 92px;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
-  :focus-visible {
-    outline: 3px solid var(--teal);
-    outline-offset: 2px;
-  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-  /* Compact Single-Row Top Bar (never overflows at 320px+) */
+  /* Calm Integrated Header */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: var(--navy);
-    color: #FFFFFF;
-    padding: 10px 12px;
+    background: rgba(251, 246, 240, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 12px 16px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    border-bottom: 2px solid var(--mint);
-    box-shadow: 0 2px 10px rgba(15, 35, 49, 0.16);
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
   }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
   .brand-mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: rgba(117, 201, 181, 0.16);
-    border: 1px solid rgba(117, 201, 181, 0.45);
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
     display: grid;
     place-items: center;
     flex-shrink: 0;
   }
-
+  .brand-copy { min-width: 0; }
   .brand-name {
     font-weight: 800;
-    font-size: clamp(0.95rem, 4vw, 1.08rem);
-    letter-spacing: -0.01em;
+    font-size: clamp(0.95rem, 3.8vw, 1.06rem);
+    color: var(--ink);
+    line-height: 1.18;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-
-  .lang-toggle {
-    background: var(--teal);
-    color: #FFFFFF;
-    border: 1.5px solid var(--mint);
-    border-radius: 9px;
-    padding: 6px 10px;
-    font-size: 0.86rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-    min-height: 38px;
-    white-space: nowrap;
-    transition: background 0.18s ease, transform 0.12s ease;
-  }
-
-  .lang-toggle:hover {
-    background: var(--teal-dark);
-  }
-
-  .aplus-toggle {
-    background: #FFFFFF;
+  .controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .pill-btn {
+    background: var(--surface);
     color: var(--ink);
-    border: 1.5px solid var(--mint);
-    border-radius: 9px;
-    padding: 6px 10px;
-    font-size: 0.88rem;
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 3px rgba(39, 30, 27, 0.05);
+    border-radius: 999px;
+    padding: 7px 12px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 0.78rem;
     font-weight: 800;
     cursor: pointer;
-    font-family: inherit;
-    min-height: 38px;
-    min-width: 42px;
     white-space: nowrap;
-    transition: background 0.18s ease, transform 0.12s ease;
+    transition: background 0.15s ease, transform 0.12s ease;
   }
+  .pill-btn:active { transform: scale(0.96); }
+  .pill-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
 
-  .aplus-toggle.active {
-    background: var(--mint);
-    color: var(--ink);
-  }
-
-  .lang-toggle:active,
-  .aplus-toggle:active {
-    transform: scale(0.97);
-  }
-
-  /* Install Strip */
+  /* Install & Update Banners */
   .install-bar {
     display: none;
-    background: var(--teal-soft);
-    border-bottom: 1px solid #B5D7CF;
-    padding: 9px 12px;
+    max-width: 680px;
+    margin: 10px auto 0;
+    padding: 9px 14px;
+    background: var(--sage-soft);
+    border: 1px solid rgba(79, 123, 108, 0.25);
+    border-radius: 14px;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    width: calc(100% - 28px);
   }
-
-  .install-bar.show {
-    display: flex;
-  }
-
-  .install-text {
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: var(--ink);
-    min-width: 0;
-  }
-
+  .install-bar.show { display: flex; }
+  .install-text { font-size: 0.82rem; font-weight: 700; color: var(--ink); min-width: 0; }
   .install-btn {
-    background: var(--teal);
+    background: var(--sage);
     color: #FFFFFF;
     border: none;
-    border-radius: 8px;
-    padding: 7px 12px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
+    border-radius: 999px;
+    padding: 7px 14px;
     font-family: inherit;
-    min-height: 36px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
-  .install-btn:hover {
-    background: var(--teal-dark);
-  }
-
-  /* Update Notice */
   .update-bar {
     display: none;
-    background: var(--ink);
+    max-width: 680px;
+    margin: 10px auto 0;
+    background: var(--hero-a);
     color: #FFFFFF;
-    padding: 9px 12px;
+    border-radius: 14px;
+    padding: 9px 14px;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
+    width: calc(100% - 28px);
   }
-
-  .update-bar.show {
-    display: flex;
-  }
-
+  .update-bar.show { display: flex; }
   .update-btn {
-    background: var(--mint);
-    color: var(--ink);
+    background: #FFFFFF;
+    color: var(--hero-a);
     border: none;
-    border-radius: 7px;
-    padding: 6px 12px;
+    border-radius: 999px;
+    padding: 6px 13px;
     font-weight: 800;
+    font-size: 0.78rem;
     cursor: pointer;
     font-family: inherit;
     white-space: nowrap;
   }
 
-  /* Main Single-Column Container */
+  /* Main Container */
   .wrap {
-    max-width: 680px;
+    max-width: 640px;
     margin: 0 auto;
-    padding: 14px 12px 0;
+    padding: 14px 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Editorial Asymmetric Hero */
+  .hero-card {
+    background: linear-gradient(145deg, var(--hero-a) 0%, var(--hero-b) 100%);
+    color: #FFFFFF;
+    border-radius: 26px;
+    padding: 20px 18px 20px 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 98px;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 18px 36px rgba(127, 36, 50, 0.24);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -50px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-copy { position: relative; z-index: 1; min-width: 0; }
+  .hero-kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: clamp(1.36rem, 5.4vw, 1.72rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .hero-sub {
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin-top: 7px;
+    line-height: 1.44;
+  }
+  .mascot-orb {
+    position: relative;
+    z-index: 1;
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: rgba(251, 246, 240, 0.94);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(39, 10, 16, 0.25);
+  }
+  .mascot-thumb { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* Soft Ambient Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.16s ease, box-shadow 0.2s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .card:active { transform: scale(0.99); }
+
+  /* Featured Booklet Card */
+  .featured-card {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .icon-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .icon-badge.accent { background: var(--accent-soft); color: var(--accent); }
+  .icon-badge.sage { background: var(--sage-soft); color: var(--sage); }
+  .icon-badge.sand { background: var(--surface-soft); color: var(--accent); }
+
+  .featured-body { flex: 1 1 auto; min-width: 0; }
+  .featured-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-title { font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .badge-pill {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .card-desc { font-size: 0.82rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .read-progress {
+    margin-top: 9px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .read-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--sage);
+    transition: width 0.3s ease;
+  }
+
+  /* 2-Column Tool Grid */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .tool-card {
+    padding: 15px;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
+  .tool-card .icon-badge { width: 42px; height: 42px; border-radius: 13px; }
+  .tool-card .card-title { font-size: 0.94rem; }
 
-  /* Welcome Hero Card */
-  .header-card {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
-    color: #FFFFFF;
-    border-radius: 16px;
-    padding: 16px;
-    display: grid;
-    grid-template-columns: 80px minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-    box-shadow: 0 6px 20px rgba(20, 44, 61, 0.16);
-  }
-
-  .mascot-frame {
-    width: 80px;
-    height: 88px;
-    border-radius: 14px;
-    background: var(--bg);
-    border: 2px solid rgba(117, 201, 181, 0.8);
-    padding: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-  }
-
-  .mascot-thumb {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-
-  .header-copy {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
-  .header-title {
-    font-size: clamp(1.16rem, 4.6vw, 1.38rem);
-    font-weight: 800;
-    line-height: 1.24;
-    letter-spacing: -0.015em;
-    color: #FFFFFF;
-  }
-
-  .header-sub {
-    font-size: 0.92rem;
-    color: #E1F2F0;
-    font-weight: 600;
-    line-height: 1.38;
-  }
-
-  /* Resource Cards */
-  .scroll-card {
-    display: block;
-    text-decoration: none;
-    color: var(--ink);
-    background: var(--card);
-    border: 1.5px solid var(--line);
-    border-left: 6px solid var(--teal);
-    border-radius: 14px;
-    padding: 14px 15px;
-    box-shadow: var(--shadow);
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.3s ease, transform 0.22s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    cursor: pointer;
-    width: 100%;
-    text-align: left;
-    font-family: inherit;
-  }
-
-  .scroll-card.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .scroll-card:hover {
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-1px);
-  }
-
-  .scroll-card:active {
-    transform: scale(0.992);
-  }
-
-  .scroll-card.c-book   { border-left-color: #9E1B32; }
-  .scroll-card.c-check  { border-left-color: #005C63; }
-  .scroll-card.c-care   { border-left-color: #1B5E7A; }
-  .scroll-card.c-track  { border-left-color: #0E7460; }
-  .scroll-card.c-web    { border-left-color: #8C621E; }
-  .scroll-card.c-review { border-left-color: #4A3B7C; }
-  .scroll-card.c-share  { border-left-color: #1B7A4A; }
-
-  .card-row-top {
+  /* Quiet Daily Tracker Strip */
+  .tracker-strip {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 13px 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.15s ease, transform 0.14s ease;
   }
+  .tracker-strip:hover { background: #EFE3D7; }
+  .tracker-strip:active { transform: scale(0.99); }
+  .tracker-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .tracker-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--sage);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(39, 30, 27, 0.05);
+  }
+  .tracker-meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-top: 1px; }
+  .tracker-arrow { font-size: 1.05rem; font-weight: 800; color: var(--accent); flex-shrink: 0; }
 
-  .card-title-wrap {
+  /* Clinic Pass Card */
+  .clinic-card {
+    padding: 17px;
     display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
+    flex-direction: column;
+    gap: 12px;
   }
-
-  .card-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    display: grid;
-    place-items: center;
-    font-size: 1.05rem;
-    flex-shrink: 0;
-    background: var(--bg);
-  }
-
-  .c-book .card-icon   { background: #FCECEF; }
-  .c-check .card-icon  { background: #E1F2F0; }
-  .c-care .card-icon   { background: #E4F0F6; }
-  .c-track .card-icon  { background: #E3F5EE; }
-  .c-web .card-icon    { background: #FAF2E1; }
-  .c-review .card-icon { background: #EFEBF8; }
-  .c-share .card-icon  { background: #E5F5EC; }
-
-  .card-title {
-    font-size: 1.06rem;
+  .clinic-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .doc-name { font-size: 1.02rem; font-weight: 800; color: var(--ink); }
+  .doc-meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-top: 2px; line-height: 1.4; }
+  .cath-pill {
+    font-size: 0.68rem;
     font-weight: 800;
-    color: var(--ink);
-    line-height: 1.28;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--sage-soft);
+    color: var(--sage);
+    white-space: nowrap;
   }
-
-  .card-go {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--teal-soft);
-    color: var(--teal);
-    font-weight: 800;
-    font-size: 0.96rem;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    transition: background 0.18s ease, transform 0.18s ease;
-  }
-
-  .scroll-card:hover .card-go {
-    background: var(--teal);
-    color: #FFFFFF;
-    transform: translateX(2px);
-  }
-
-  .card-desc {
-    font-size: 0.92rem;
+  .addr-text {
+    font-size: 0.82rem;
     color: var(--muted);
-    font-weight: 500;
-    margin-top: 6px;
-    padding-left: 44px;
-    line-height: 1.45;
-  }
-
-  /* Doctor & Hospital Info Card */
-  .info-box {
-    background: var(--card);
-    border: 1.5px solid var(--line);
-    border-top: 4px solid var(--navy);
-    border-radius: 16px;
-    padding: 16px;
-    box-shadow: var(--shadow);
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-
-  .info-box.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .doc-title {
-    font-size: 1.12rem;
-    font-weight: 800;
-    color: var(--ink);
-  }
-
-  .doc-meta {
-    font-size: 0.86rem;
-    color: var(--muted);
-    font-weight: 600;
-    margin-top: 3px;
-    line-height: 1.4;
-  }
-
-  .addr-line {
-    font-size: 0.92rem;
-    color: var(--ink);
-    margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid var(--line);
-    line-height: 1.5;
+    line-height: 1.48;
   }
+  .addr-text strong { color: var(--ink); }
 
-  /* Single-Row Action Buttons */
   .btn-strip {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 14px;
   }
-
   .act-btn {
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     text-decoration: none;
-    border-radius: 10px;
-    padding: 10px 6px;
-    min-height: 46px;
-    font-size: 0.84rem;
+    border-radius: 13px;
+    padding: 11px 6px;
+    min-height: 44px;
+    font-size: 0.78rem;
     font-weight: 800;
-    line-height: 1.22;
-    transition: transform 0.12s ease, opacity 0.15s ease;
+    line-height: 1.2;
+    transition: transform 0.12s ease;
   }
+  .act-btn:active { transform: scale(0.96); }
+  .act-call { background: var(--accent); color: #FFFFFF; }
+  .act-addr { background: var(--surface-soft); color: var(--ink); }
+  .act-emerg { background: var(--accent-soft); color: var(--accent); }
 
-  .act-btn:active {
-    transform: scale(0.97);
+  /* Secondary Quick Actions Row */
+  .quick-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
-
-  .act-call {
-    background: var(--teal);
-    color: #FFFFFF;
-  }
-
-  .act-call:hover {
-    background: var(--teal-dark);
-  }
-
-  .act-addr {
-    background: var(--teal-soft);
+  .quick-tile {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 11px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
     color: var(--ink);
-    border: 1.5px solid var(--teal);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(39, 30, 27, 0.04);
+    text-align: center;
   }
+  .quick-tile svg { color: var(--accent); }
 
-  .act-emerg {
-    background: var(--maroon-soft);
-    color: var(--maroon);
-    border: 1.5px solid var(--maroon);
-  }
-
-  /* Subtle Footer Note */
+  /* Footer */
   .site-footer {
     text-align: center;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     color: var(--muted);
-    padding: 6px 12px 4px;
-    line-height: 1.45;
+    padding: 4px 10px 8px;
+    line-height: 1.5;
+  }
+  .site-footer a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
-  /* Simple Install Modal */
+  /* Floating Translucent Bottom Nav Pill */
+  .floating-nav {
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    width: min(390px, calc(100% - 24px));
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 28px rgba(39, 30, 27, 0.14);
+    border-radius: 999px;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .fn-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 9px 6px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .fn-item.active { background: var(--accent); color: #FFFFFF; }
+
+  /* Install Modal */
   .modal-bg {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 80;
-    background: rgba(15, 35, 49, 0.58);
+    background: rgba(39, 30, 27, 0.52);
+    backdrop-filter: blur(4px);
     padding: 16px;
     align-items: center;
     justify-content: center;
   }
-
-  .modal-bg.open {
-    display: flex;
-  }
-
+  .modal-bg.open { display: flex; }
   .modal-card {
     background: #FFFFFF;
     color: var(--ink);
-    border-radius: 16px;
-    max-width: 400px;
+    border-radius: 22px;
+    max-width: 390px;
     width: 100%;
-    padding: 20px;
-    border: 2px solid var(--teal);
-    box-shadow: 0 12px 32px rgba(15, 35, 49, 0.28);
+    padding: 22px;
+    box-shadow: 0 20px 44px rgba(39, 30, 27, 0.25);
   }
-
-  .modal-card h2 {
-    font-size: 1.14rem;
-    margin-bottom: 10px;
-  }
-
-  .modal-card ol {
-    padding-left: 20px;
-    font-size: 0.94rem;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  .modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-
+  .modal-card h2 { font-size: 1.12rem; margin-bottom: 10px; color: var(--hero-a); }
+  .modal-card ol { padding-left: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .modal-actions { display: flex; justify-content: flex-end; }
   .modal-close {
-    background: var(--teal);
+    background: var(--accent);
     color: #FFFFFF;
     border: none;
-    border-radius: 9px;
-    padding: 9px 18px;
-    font-weight: 700;
-    font-size: 0.92rem;
+    border-radius: 999px;
+    padding: 9px 20px;
+    font-weight: 800;
+    font-size: 0.88rem;
     cursor: pointer;
     font-family: inherit;
-    min-height: 40px;
   }
 
   @media (max-width: 360px) {
-    .btn-strip {
-      grid-template-columns: 1fr;
-    }
-    .card-desc {
-      padding-left: 0;
-    }
-    .header-card {
-      grid-template-columns: 68px minmax(0, 1fr);
-      gap: 12px;
-      padding: 14px;
-    }
-    .mascot-frame {
-      width: 68px;
-      height: 76px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .scroll-card, .info-box {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-    }
+    .hero-card { grid-template-columns: minmax(0, 1fr) 82px; padding: 17px 14px 17px 17px; }
+    .mascot-orb { width: 82px; height: 82px; }
+    .btn-strip { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -603,138 +541,154 @@ window.addEventListener('beforeinstallprompt', function(e) {
 <header class="topbar">
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#75C9B5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21s-7-4.6-9.5-8.9C.7 8.9 2.4 5 6 5c2.1 0 3.7 1.1 4.6 2.6h2.8C14.3 6.1 15.9 5 18 5c3.6 0 5.3 3.9 3.5 7.1C19 16.4 12 21 12 21z"/>
       </svg>
     </div>
-    <div class="brand-name" id="topBrand">दिल का डॉक्टर</div>
+    <div class="brand-copy">
+      <div class="brand-name" id="topBrand">दिल का डॉक्टर</div>
+      <div class="brand-sub">Dr. Himanshu Parashar</div>
+    </div>
   </div>
   <div class="controls">
-    <button class="lang-toggle" id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language">English</button>
-    <button class="aplus-toggle" id="aplusBtn" type="button" onclick="toggleAPlus()" aria-pressed="false" aria-label="Toggle larger text">A+</button>
+    <button class="pill-btn" id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language">EN</button>
+    <button class="pill-btn" id="aplusBtn" type="button" onclick="toggleAPlus()" aria-pressed="false" aria-label="Toggle larger text">A+</button>
   </div>
 </header>
 
 <div class="install-bar" id="installBar">
-  <span class="install-text" id="installText">फ़ोन की Home Screen पर ऐप जोड़ें</span>
-  <button class="install-btn" id="installBtn" type="button" onclick="handleInstall()">Install App</button>
+  <span class="install-text" id="installText">फ़ोन की Home Screen पर जोड़ें</span>
+  <button class="install-btn" id="installBtn" type="button" onclick="handleInstall()">Install</button>
 </div>
 
 <div class="update-bar" id="updateBar" role="status" aria-live="polite">
   <span id="updateText">नया अपडेट उपलब्ध है</span>
-  <button class="update-btn" id="updateBtn" type="button" onclick="applyUpdate()">Update Now</button>
+  <button class="update-btn" id="updateBtn" type="button" onclick="applyUpdate()">Update</button>
 </div>
 
-<main class="wrap" id="pageList">
-  <section class="header-card" aria-label="Welcome">
-    <div class="mascot-frame">
-      <img class="mascot-thumb" src="./dil-kumar-mascot.png" alt="Dil Kumar, heart health guide mascot" width="72" height="80">
+<main class="wrap">
+  <!-- Editorial Hero -->
+  <section class="hero-card" aria-label="Welcome">
+    <div class="hero-copy">
+      <div class="hero-kicker" id="heroKicker">हृदय स्वास्थ्य गाइड</div>
+      <h1 class="hero-title" id="heroTitle">आपके दिल की<br>सरल देखभाल</h1>
+      <p class="hero-sub" id="heroSub">बचाव, जाँच और स्टेंट रिकवरी — एक ही शांत जगह।</p>
     </div>
-    <div class="header-copy">
-      <h1 class="header-title" id="heroTitle">हृदय स्वास्थ्य जागरूकता</h1>
-      <p class="header-sub" id="heroSub">डॉ. हिमांशु पाराशर की सरल मार्गदर्शन पहल</p>
+    <div class="mascot-orb">
+      <img class="mascot-thumb" src="./dil-kumar-mascot.png" alt="Dil Kumar, heart health guide mascot" width="84" height="84">
     </div>
   </section>
 
-  <a class="scroll-card c-book is-visible" data-reveal href="./book.html?lang=hi" id="linkBook">
-    <div class="card-row-top">
-      <div class="card-title-wrap">
-        <span class="card-icon" aria-hidden="true">📘</span>
-        <div class="card-title" id="t1">दिल की बातें (Dil Ki Baatein)</div>
-      </div>
-      <div class="card-go" aria-hidden="true">→</div>
+  <!-- Featured Booklet Card -->
+  <a class="card featured-card" href="./book.html?lang=hi" id="linkBook">
+    <div class="icon-badge accent" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
     </div>
-    <p class="card-desc" id="d1">हार्ट अटैक से बचाव, ज़रूरी जाँचें और स्टेंट की सरल जानकारी।</p>
+    <div class="featured-body">
+      <div class="featured-top">
+        <div class="card-title" id="t1">दिल की बातें</div>
+        <span class="badge-pill" id="bookBadge">8 अध्याय</span>
+      </div>
+      <p class="card-desc" id="d1">बचाव, स्टेंट भ्रम, भारतीय थाली और CPR गाइड।</p>
+      <div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="bookProgFill" style="width:12%;"></div></div>
+    </div>
   </a>
 
-  <a class="scroll-card c-check is-visible" data-reveal href="./check.html?lang=hi" id="linkCheck">
-    <div class="card-row-top">
-      <div class="card-title-wrap">
-        <span class="card-icon" aria-hidden="true">🩺</span>
-        <div class="card-title" id="t2">अपने दिल की जाँच करें</div>
+  <!-- Balanced 2-Column Tool Grid -->
+  <div class="tool-grid">
+    <a class="card tool-card" href="./check.html?lang=hi" id="linkCheck">
+      <div class="icon-badge sage" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
       </div>
-      <div class="card-go" aria-hidden="true">→</div>
+      <div>
+        <div class="card-title" id="t2">दिल की जाँच</div>
+        <p class="card-desc" id="d2">2-मिनट लक्षण व जोखिम चेक</p>
+      </div>
+    </a>
+
+    <a class="card tool-card" href="./care.html?lang=hi" id="linkCare">
+      <div class="icon-badge sand" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="card-title" id="t3">स्टेंट देखभाल</div>
+        <p class="card-desc" id="d3">दवाएँ व रिकवरी तारीखें</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Quiet Daily Tracker Strip -->
+  <a class="tracker-strip" href="./tracker.html?lang=hi" id="linkTrack">
+    <div class="tracker-left">
+      <div class="tracker-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+        </svg>
+      </div>
+      <div style="min-width:0;">
+        <div class="card-title" style="font-size:0.92rem;" id="tTrack">दैनिक दवा व BP लॉग</div>
+        <div class="tracker-meta" id="trackMeta">आज 0/4 पूरा • केवल आपके फ़ोन पर</div>
+      </div>
     </div>
-    <p class="card-desc" id="d2">आसान सवालों से लक्षण व जोखिम समझें।</p>
+    <span class="tracker-arrow" aria-hidden="true">→</span>
   </a>
 
-  <a class="scroll-card c-care is-visible" data-reveal href="./care.html?lang=hi" id="linkCare">
-    <div class="card-row-top">
-      <div class="card-title-wrap">
-        <span class="card-icon" aria-hidden="true">🫀</span>
-        <div class="card-title" id="t3">एंजियोप्लास्टी (PTCA) व स्टेंट देखभाल</div>
+  <!-- Clinic Pass Card -->
+  <section class="card clinic-card" aria-label="Doctor and hospital details">
+    <div class="clinic-head">
+      <div>
+        <div class="doc-name">Dr. Himanshu Parashar</div>
+        <div class="doc-meta">MBBS, MD (Medicine), DrNB (Cardiology) • MCSI • MACC • HMC: HN-22695</div>
       </div>
-      <div class="card-go" aria-hidden="true">→</div>
+      <span class="cath-pill">24×7 Cath Lab</span>
     </div>
-    <p class="card-desc" id="d3">डिस्चार्ज के बाद दवाओं, वॉक और देखभाल के नियम।</p>
-  </a>
-
-  <a class="scroll-card c-track is-visible" data-reveal href="./tracker.html?lang=hi" id="linkTrack">
-    <div class="card-row-top">
-      <div class="card-title-wrap">
-        <span class="card-icon" aria-hidden="true">💊</span>
-        <div class="card-title" id="tTrack">दैनिक दवा व BP ट्रैकर</div>
-      </div>
-      <div class="card-go" aria-hidden="true">→</div>
-    </div>
-    <p class="card-desc" id="dTrack">अपनी दवाएँ, BP, पल्स व शुगर रोज़ निजी रूप से नोट करें।</p>
-  </a>
-
-  <a class="scroll-card c-web" data-reveal href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener noreferrer" id="linkWeb">
-    <div class="card-row-top">
-      <div class="card-title-wrap">
-        <span class="card-icon" aria-hidden="true">🌐</span>
-        <div class="card-title" id="t4">Official Website</div>
-      </div>
-      <div class="card-go" aria-hidden="true">↗</div>
-    </div>
-    <p class="card-desc" id="d4">डॉ. हिमांशु पाराशर की वेबसाइट देखें।</p>
-  </a>
-
-  <a class="scroll-card c-review" data-reveal href="https://g.page/r/CfhSiBFOt7mSEAI/review" target="_blank" rel="noopener noreferrer" id="linkReview">
-    <div class="card-row-top">
-      <div class="card-title-wrap">
-        <span class="card-icon" aria-hidden="true">⭐</span>
-        <div class="card-title" id="t5">Patient Feedback</div>
-      </div>
-      <div class="card-go" aria-hidden="true">↗</div>
-    </div>
-    <p class="card-desc" id="d5">Google पर अपना अनुभव साझा करें।</p>
-  </a>
-
-  <button class="scroll-card c-share" data-reveal type="button" onclick="shareWhatsApp()" id="btnShare">
-    <div class="card-row-top">
-      <div class="card-title-wrap">
-        <span class="card-icon" aria-hidden="true">💬</span>
-        <div class="card-title" id="t6">WhatsApp पर साझा करें</div>
-      </div>
-      <div class="card-go" aria-hidden="true">↗</div>
-    </div>
-    <p class="card-desc" id="d6">परिवार और मित्रों को यह जानकारी भेजें।</p>
-  </button>
-
-  <section class="info-box" data-reveal aria-label="Doctor and hospital details">
-    <div class="doc-title">Dr. Himanshu Parashar</div>
-    <div class="doc-meta">MBBS, MD (Medicine), DrNB (Cardiology) • MCSI • MACC • IMA Karnal • HMC: HN-22695</div>
-    <div class="addr-line" id="hospAddr">
-      <strong>Gajraj Hospital</strong><br>
-      Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001<br>
-      सोमवार – शनिवार • 24×7 Cardiac Emergency &amp; Cath Lab
+    <div class="addr-text" id="hospAddr">
+      <strong>Gajraj Hospital</strong> — Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001 • सोमवार – शनिवार
     </div>
     <div class="btn-strip">
-      <a class="act-btn act-call" href="tel:8901431430" id="btnCallDr">Call Dr. Himanshu</a>
-      <a class="act-btn act-addr" href="https://www.google.com/maps/place/Dr+Himanshu+Parashar+%7C+Cardiologist/@29.6945204,76.9933184,19z/data=!3m1!4b1!4m6!3m5!1s0x390e7bcde8e76f21:0x92b9b74e118852f8!8m2!3d29.6945192!4d76.9939621!16s%2Fg%2F11msm04ndh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" id="btnHospAddr">Hospital Address</a>
-      <a class="act-btn act-emerg" href="tel:112" id="btnEmerg">Call 112 / 108</a>
+      <a class="act-btn act-call" href="tel:8901431430" id="btnCallDr">कॉल करें</a>
+      <a class="act-btn act-addr" href="https://www.google.com/maps/place/Dr+Himanshu+Parashar+%7C+Cardiologist/@29.6945204,76.9933184,19z/data=!3m1!4b1!4m6!3m5!1s0x390e7bcde8e76f21:0x92b9b74e118852f8!8m2!3d29.6945192!4d76.9939621!16s%2Fg%2F11msm04ndh?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" id="btnHospAddr">पता</a>
+      <a class="act-btn act-emerg" href="tel:112" id="btnEmerg">112 / 108</a>
     </div>
   </section>
 
+  <!-- Secondary Quick Row -->
+  <div class="quick-row">
+    <a class="quick-tile" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener noreferrer" id="linkWeb">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <span id="t4">वेबसाइट</span>
+    </a>
+    <a class="quick-tile" href="https://g.page/r/CfhSiBFOt7mSEAI/review" target="_blank" rel="noopener noreferrer" id="linkReview">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span id="t5">अनुभव</span>
+    </a>
+    <button class="quick-tile" type="button" onclick="shareWhatsApp()" id="btnShare">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span id="t6">शेयर करें</span>
+    </button>
+  </div>
+
   <footer class="site-footer">
-    <span id="footerNote">यह ऐप केवल रोगी जागरूकता के लिए है; चिकित्सकीय परामर्श का विकल्प नहीं। आपात स्थिति में तुरंत 112 / 108 पर कॉल करें।</span>
-    <div style="margin-top:8px;">
-      <a id="qrFooterLink" href="./qr.html" style="color:var(--teal); font-weight:700; text-decoration:underline; text-underline-offset:2px;">क्लिनिक QR पोस्टर (Clinic QR Posters)</a>
+    <span id="footerNote">केवल रोगी जागरूकता हेतु; चिकित्सकीय परामर्श का विकल्प नहीं। आपात स्थिति में 112 / 108 कॉल करें।</span>
+    <div style="margin-top:6px;">
+      <a id="qrFooterLink" href="./qr.html">क्लिनिक QR पोस्टर</a>
     </div>
   </footer>
 </main>
+
+<!-- Floating Translucent Bottom Pill Nav -->
+<nav class="floating-nav" aria-label="Primary navigation">
+  <a class="fn-item active" id="navHome" href="./index.html?lang=hi">होम</a>
+  <a class="fn-item" id="navBook" href="./book.html?lang=hi">पुस्तिका</a>
+  <a class="fn-item" id="navCare" href="./care.html?lang=hi">देखभाल</a>
+  <a class="fn-item" id="navTrack" href="./tracker.html?lang=hi">ट्रैकर</a>
+</nav>
 
 <div class="modal-bg" id="installModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if (event.target === this) closeModal()">
   <div class="modal-card">
@@ -759,68 +713,46 @@ window.addEventListener('beforeinstallprompt', function(e) {
 
   const dict = {
     hi: {
-      topBrand: "दिल का डॉक्टर",
-      langBtn: "English",
-      heroTitle: "हृदय स्वास्थ्य जागरूकता",
-      heroSub: "डॉ. हिमांशु पाराशर की सरल मार्गदर्शन पहल",
-      t1: "दिल की बातें (Dil Ki Baatein)",
-      d1: "हार्ट अटैक से बचाव, ज़रूरी जाँचें और स्टेंट की सरल जानकारी।",
-      t2: "अपने दिल की जाँच करें",
-      d2: "आसान सवालों से लक्षण व जोखिम समझें।",
-      t3: "एंजियोप्लास्टी (PTCA) व स्टेंट देखभाल",
-      d3: "डिस्चार्ज के बाद दवाओं, वॉक और देखभाल के नियम।",
-      tTrack: "दैनिक दवा व BP ट्रैकर",
-      dTrack: "अपनी दवाएँ, BP, पल्स व शुगर रोज़ निजी रूप से नोट करें।",
-      qrFooterLink: "क्लिनिक QR पोस्टर (Clinic QR Posters)",
-      t4: "आधिकारिक वेबसाइट",
-      d4: "डॉ. हिमांशु पाराशर की वेबसाइट देखें।",
-      t5: "मरीज़ों के अनुभव",
-      d5: "Google पर अपना अनुभव साझा करें।",
-      t6: "WhatsApp पर साझा करें",
-      d6: "परिवार और मित्रों को यह जानकारी भेजें।",
-      hospAddr: "<strong>Gajraj Hospital</strong><br>Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001<br>सोमवार – शनिवार • 24×7 Cardiac Emergency &amp; Cath Lab",
-      btnCallDr: "डॉक्टर को कॉल",
-      btnHospAddr: "अस्पताल का पता",
-      btnEmerg: "आपातकाल 112 / 108",
-      footerNote: "यह ऐप केवल रोगी जागरूकता के लिए है; चिकित्सकीय परामर्श का विकल्प नहीं। आपात स्थिति में तुरंत 112 / 108 पर कॉल करें।",
-      installText: "फ़ोन की Home Screen पर ऐप जोड़ें",
-      installBtn: "Install App",
-      updateText: "नया अपडेट उपलब्ध है",
-      updateBtn: "Update Now",
+      topBrand: "दिल का डॉक्टर", langBtn: "EN",
+      heroKicker: "हृदय स्वास्थ्य गाइड",
+      heroTitle: "आपके दिल की\nसरल देखभाल",
+      heroSub: "बचाव, जाँच और स्टेंट रिकवरी — एक ही शांत जगह।",
+      t1: "दिल की बातें", bookBadge: "8 अध्याय",
+      d1: "बचाव, स्टेंट भ्रम, भारतीय थाली और CPR गाइड।",
+      t2: "दिल की जाँच", d2: "2-मिनट लक्षण व जोखिम चेक",
+      t3: "स्टेंट देखभाल", d3: "दवाएँ व रिकवरी तारीखें",
+      tTrack: "दैनिक दवा व BP लॉग",
+      t4: "वेबसाइट", t5: "अनुभव", t6: "शेयर करें",
+      hospAddr: "<strong>Gajraj Hospital</strong> — Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001 • सोमवार – शनिवार",
+      btnCallDr: "कॉल करें", btnHospAddr: "पता", btnEmerg: "112 / 108",
+      footerNote: "केवल रोगी जागरूकता हेतु; चिकित्सकीय परामर्श का विकल्प नहीं। आपात स्थिति में 112 / 108 कॉल करें।",
+      qrFooterLink: "क्लिनिक QR पोस्टर",
+      navHome: "होम", navBook: "पुस्तिका", navCare: "देखभाल", navTrack: "ट्रैकर",
+      installText: "फ़ोन की Home Screen पर जोड़ें", installBtn: "Install",
+      updateText: "नया अपडेट उपलब्ध है", updateBtn: "Update",
       shareMsg: "दिल का डॉक्टर – Dr. Himanshu Parashar का Heart Health ऐप देखें: https://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/",
       modalTitle: "Home Screen पर जोड़ें",
       modalSteps: "<li>ब्राउज़र के ऊपर दाईं ओर <strong>⋮</strong> (या Safari में <strong>Share</strong>) दबाएँ।</li><li><strong>“Install app”</strong> या <strong>“Add to Home screen”</strong> चुनें।</li><li><strong>“Install / Add”</strong> दबाकर ऐप को Home Screen पर जोड़ें।</li>",
       modalOk: "ठीक है"
     },
     en: {
-      topBrand: "Dil Ka Doctor",
-      langBtn: "हिंदी",
-      heroTitle: "Heart Health Awareness",
-      heroSub: "Simple patient guide by Dr. Himanshu Parashar",
-      t1: "Dil Ki Baatein",
-      d1: "Heart attack prevention, key tests & stent facts in simple words.",
-      t2: "Check Your Heart Health",
-      d2: "Answer simple questions to check symptoms & risk.",
-      t3: "PTCA & Stent Care",
-      d3: "Post-discharge medicine rules, walking & recovery care.",
-      tTrack: "Daily Medicine & BP Tracker",
-      dTrack: "Privately log your medicines, BP, pulse & sugar offline.",
+      topBrand: "Dil Ka Doctor", langBtn: "हिं",
+      heroKicker: "Heart Care Guide",
+      heroTitle: "Calm, simple care\nfor your heart",
+      heroSub: "Prevention, tests & stent recovery in one serene place.",
+      t1: "Dil Ki Baatein", bookBadge: "8 Chapters",
+      d1: "Prevention, stent myths, Indian thali & CPR guide.",
+      t2: "Heart Check", d2: "2-min symptom & risk check",
+      t3: "Stent Care", d3: "Meds & recovery dates",
+      tTrack: "Daily Meds & BP Log",
+      t4: "Website", t5: "Feedback", t6: "Share",
+      hospAddr: "<strong>Gajraj Hospital</strong> — Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001 • Monday – Saturday",
+      btnCallDr: "Call Doctor", btnHospAddr: "Directions", btnEmerg: "112 / 108",
+      footerNote: "For patient awareness only; not a substitute for personal medical advice. In an emergency, call 112 / 108.",
       qrFooterLink: "Printable Clinic QR Posters",
-      t4: "Official Website",
-      d4: "Visit Dr. Himanshu Parashar's website.",
-      t5: "Patient Feedback",
-      d5: "Share your experience on Google.",
-      t6: "Share on WhatsApp",
-      d6: "Send this helpful guide to family & friends.",
-      hospAddr: "<strong>Gajraj Hospital</strong><br>Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001<br>Monday – Saturday • 24×7 Cardiac Emergency &amp; Cath Lab",
-      btnCallDr: "Call Dr. Himanshu",
-      btnHospAddr: "Hospital Address",
-      btnEmerg: "Emergency 112 / 108",
-      footerNote: "For patient awareness only; not a substitute for personal medical advice. In an emergency, call 112 / 108 immediately.",
-      installText: "Add app to your phone Home Screen",
-      installBtn: "Install App",
-      updateText: "New app version available",
-      updateBtn: "Update Now",
+      navHome: "Home", navBook: "Booklet", navCare: "Care", navTrack: "Tracker",
+      installText: "Add app to your Home Screen", installBtn: "Install",
+      updateText: "New app version available", updateBtn: "Update",
       shareMsg: "Check out Dil Ka Doctor by Dr. Himanshu Parashar: https://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/",
       modalTitle: "Add to Home Screen",
       modalSteps: "<li>Tap <strong>⋮</strong> in Chrome (or <strong>Share</strong> in Safari).</li><li>Select <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong>.</li><li>Tap <strong>“Install / Add”</strong> to save on Home Screen.</li>",
@@ -828,10 +760,30 @@ window.addEventListener('beforeinstallprompt', function(e) {
     }
   };
 
-  function savePrefs() {
+  function updateLiveStatus() {
+    // Booklet reading bar from visited chapters
     try {
-      localStorage.setItem(PREFS_KEY, JSON.stringify({ lang, aPlusOn }));
+      const arr = JSON.parse(localStorage.getItem('dk_book_visited') || '[]');
+      const count = Array.isArray(arr) ? arr.filter(n => n >= 1 && n <= 8).length : 0;
+      const pct = count ? Math.max(12, Math.round((count / 8) * 100)) : 0;
+      document.getElementById('bookProgFill').style.width = pct + '%';
     } catch (e) {}
+
+    // Today's medicine tracker status
+    try {
+      const d = new Date();
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const all = JSON.parse(localStorage.getItem('dk_tracker_meds_v1') || '{}');
+      const st = all[key] || {};
+      const done = ['am_thin', 'pm_statin', 'bp_sugar', 'walk'].filter(k => st[k]).length;
+      document.getElementById('trackMeta').textContent = lang === 'hi'
+        ? `आज ${done}/4 पूरा • केवल आपके फ़ोन पर`
+        : `${done}/4 done today • private on phone`;
+    } catch (e) {}
+  }
+
+  function savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ lang, aPlusOn })); } catch (e) {}
   }
 
   function applyLang(newLang) {
@@ -840,28 +792,30 @@ window.addEventListener('beforeinstallprompt', function(e) {
     const t = dict[lang];
     document.getElementById('topBrand').textContent = t.topBrand;
     document.getElementById('langBtn').textContent = t.langBtn;
-    document.getElementById('heroTitle').textContent = t.heroTitle;
+    document.getElementById('heroKicker').textContent = t.heroKicker;
+    document.getElementById('heroTitle').innerHTML = t.heroTitle.replace('\n', '<br>');
     document.getElementById('heroSub').textContent = t.heroSub;
     document.getElementById('t1').textContent = t.t1;
+    document.getElementById('bookBadge').textContent = t.bookBadge;
     document.getElementById('d1').textContent = t.d1;
     document.getElementById('t2').textContent = t.t2;
     document.getElementById('d2').textContent = t.d2;
     document.getElementById('t3').textContent = t.t3;
     document.getElementById('d3').textContent = t.d3;
     document.getElementById('tTrack').textContent = t.tTrack;
-    document.getElementById('dTrack').textContent = t.dTrack;
-    document.getElementById('qrFooterLink').textContent = t.qrFooterLink;
     document.getElementById('t4').textContent = t.t4;
-    document.getElementById('d4').textContent = t.d4;
     document.getElementById('t5').textContent = t.t5;
-    document.getElementById('d5').textContent = t.d5;
     document.getElementById('t6').textContent = t.t6;
-    document.getElementById('d6').textContent = t.d6;
     document.getElementById('hospAddr').innerHTML = t.hospAddr;
     document.getElementById('btnCallDr').textContent = t.btnCallDr;
     document.getElementById('btnHospAddr').textContent = t.btnHospAddr;
     document.getElementById('btnEmerg').textContent = t.btnEmerg;
     document.getElementById('footerNote').textContent = t.footerNote;
+    document.getElementById('qrFooterLink').textContent = t.qrFooterLink;
+    document.getElementById('navHome').textContent = t.navHome;
+    document.getElementById('navBook').textContent = t.navBook;
+    document.getElementById('navCare').textContent = t.navCare;
+    document.getElementById('navTrack').textContent = t.navTrack;
     document.getElementById('installText').textContent = t.installText;
     document.getElementById('installBtn').textContent = t.installBtn;
     document.getElementById('updateText').textContent = t.updateText;
@@ -870,11 +824,13 @@ window.addEventListener('beforeinstallprompt', function(e) {
     document.getElementById('modalSteps').innerHTML = t.modalSteps;
     document.getElementById('modalOkBtn').textContent = t.modalOk;
 
-    document.getElementById('linkBook').href = './book.html?lang=' + lang;
+    ['linkBook', 'navBook'].forEach(id => document.getElementById(id).href = './book.html?lang=' + lang);
     document.getElementById('linkCheck').href = './check.html?lang=' + lang;
-    document.getElementById('linkCare').href = './care.html?lang=' + lang;
-    document.getElementById('linkTrack').href = './tracker.html?lang=' + lang;
+    ['linkCare', 'navCare'].forEach(id => document.getElementById(id).href = './care.html?lang=' + lang);
+    ['linkTrack', 'navTrack'].forEach(id => document.getElementById(id).href = './tracker.html?lang=' + lang);
+    document.getElementById('navHome').href = './index.html?lang=' + lang;
 
+    updateLiveStatus();
     savePrefs();
     try {
       const u = new URL(window.location.href);
@@ -883,40 +839,22 @@ window.addEventListener('beforeinstallprompt', function(e) {
     } catch (e) {}
   }
 
-  function toggleLang() {
-    applyLang(lang === 'hi' ? 'en' : 'hi');
-  }
-
+  function toggleLang() { applyLang(lang === 'hi' ? 'en' : 'hi'); }
   function applyAPlus(enabled) {
     aPlusOn = Boolean(enabled);
-    document.documentElement.style.setProperty('--font-scale', aPlusOn ? '1.22' : '1.06');
+    document.documentElement.style.setProperty('--font-scale', aPlusOn ? '1.18' : '1.04');
     const btn = document.getElementById('aplusBtn');
-    if (btn) {
-      btn.classList.toggle('active', aPlusOn);
-      btn.setAttribute('aria-pressed', aPlusOn ? 'true' : 'false');
-    }
+    btn.classList.toggle('active', aPlusOn);
+    btn.setAttribute('aria-pressed', aPlusOn ? 'true' : 'false');
     savePrefs();
   }
-
-  function toggleAPlus() {
-    applyAPlus(!aPlusOn);
-  }
-
+  function toggleAPlus() { applyAPlus(!aPlusOn); }
   function shareWhatsApp() {
     window.open('https://wa.me/?text=' + encodeURIComponent(dict[lang].shareMsg), '_blank', 'noopener,noreferrer');
   }
-
-  function openModal() {
-    document.getElementById('installModal').classList.add('open');
-  }
-
-  function closeModal() {
-    document.getElementById('installModal').classList.remove('open');
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
-  });
+  function openModal() { document.getElementById('installModal').classList.add('open'); }
+  function closeModal() { document.getElementById('installModal').classList.remove('open'); }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
   async function handleInstall() {
     const evt = window.__dkdDeferredInstallPrompt;
@@ -925,68 +863,36 @@ window.addEventListener('beforeinstallprompt', function(e) {
       try {
         await evt.prompt();
         const ch = await evt.userChoice;
-        if (ch && ch.outcome === 'accepted') {
-          document.getElementById('installBar').classList.remove('show');
-        }
+        if (ch && ch.outcome === 'accepted') document.getElementById('installBar').classList.remove('show');
         return;
       } catch (e) {}
     }
     openModal();
   }
 
-  function initScrollReveal() {
-    const els = Array.from(document.querySelectorAll('[data-reveal]'));
-    function checkVisible() {
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      els.forEach((el) => {
-        if (el.getBoundingClientRect().top < vh * 0.98) {
-          el.classList.add('is-visible');
-        }
-      });
-    }
-    checkVisible();
-    window.addEventListener('scroll', checkVisible, { passive: true });
-    window.addEventListener('resize', checkVisible, { passive: true });
-  }
-
-  /* Restore preferences (with legacy dkhub fallback) */
-  let saved = {};
-  let legacyHub = {};
+  let saved = {}, legacyHub = {};
   try { saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); } catch (e) {}
   try { legacyHub = JSON.parse(localStorage.getItem('dkhub') || '{}'); } catch (e) {}
   const qLang = new URLSearchParams(window.location.search).get('lang');
-  const initialLang = (qLang === 'en' || qLang === 'hi')
-    ? qLang
-    : (saved.lang === 'en' || saved.lang === 'hi'
-        ? saved.lang
-        : (legacyHub.l === 'en' ? 'en' : 'hi'));
-  applyLang(initialLang);
+  applyLang(qLang === 'en' || qLang === 'hi' ? qLang : (saved.lang === 'en' || saved.lang === 'hi' ? saved.lang : (legacyHub.l === 'en' ? 'en' : 'hi')));
   applyAPlus(Boolean(saved.aPlusOn));
-  initScrollReveal();
 
   const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (!standalone) {
-    document.getElementById('installBar').classList.add('show');
-  }
+  if (!standalone) document.getElementById('installBar').classList.add('show');
   window.addEventListener('appinstalled', () => {
     window.__dkdDeferredInstallPrompt = null;
     document.getElementById('installBar').classList.remove('show');
   });
 
-  /* Service worker update check */
   function applyUpdate() {
     if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });
     setTimeout(() => window.location.reload(), 150);
   }
-
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', async () => {
       try {
         swReg = await navigator.serviceWorker.register('./sw.js');
-        if (swReg.waiting) {
-          waitingWorker = swReg.waiting;
-          document.getElementById('updateBar').classList.add('show');
-        }
+        if (swReg.waiting) { waitingWorker = swReg.waiting; document.getElementById('updateBar').classList.add('show'); }
         swReg.addEventListener('updatefound', () => {
           const nw = swReg.installing;
           if (!nw) return;
@@ -1001,7 +907,10 @@ window.addEventListener('beforeinstallprompt', function(e) {
       } catch (e) {}
     });
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && swReg) swReg.update().catch(() => {});
+      if (document.visibilityState === 'visible') {
+        updateLiveStatus();
+        if (swReg) swReg.update().catch(() => {});
+      }
     });
   }
 </script>
