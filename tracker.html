@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>दैनिक BP व दवा ट्रैकर / Daily Tracker — Dil Ka Doctor</title>
+<meta name="description" content="Private, offline daily blood pressure, pulse, sugar, and cardiac medicine tracker by Dr. Himanshu Parashar.">
+<meta name="theme-color" content="#142C3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EFE6;
+    --card: #FFFFFF;
+    --ink: #0F2331;
+    --muted: #354B5C;
+    --navy: #142C3D;
+    --teal: #005C63;
+    --teal-dark: #00444A;
+    --teal-soft: #E1F2F0;
+    --mint: #75C9B5;
+    --maroon: #8F152A;
+    --maroon-soft: #FCECEF;
+    --amber-soft: #FFF7E6;
+    --amber-border: #C9962C;
+    --amber-text: #4D3200;
+    --line: #CFC9B8;
+    --shadow: 0 2px 10px rgba(15, 35, 49, 0.07);
+    --font-scale: 1.04;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: calc(16px * var(--font-scale)); }
+  body {
+    font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.54;
+    min-height: 100vh;
+    padding-bottom: 36px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 2px solid var(--mint);
+    box-shadow: 0 2px 10px rgba(15, 35, 49, 0.16);
+  }
+  .top-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1 1 auto; }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    background: rgba(117, 201, 181, 0.18);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(117, 201, 181, 0.7);
+    border-radius: 9px;
+    padding: 6px 9px;
+    min-height: 36px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: clamp(0.86rem, 3.4vw, 1rem);
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #FFFFFF;
+  }
+  .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .ctrl-btn {
+    border-radius: 9px;
+    padding: 6px 9px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1.5px solid var(--mint);
+  }
+  .btn-lang { background: var(--teal); color: #FFFFFF; }
+  .btn-aplus { background: #FFFFFF; color: var(--ink); min-width: 38px; }
+  .btn-aplus.active { background: var(--mint); color: var(--ink); }
+
+  .stage {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .hero-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .hero-card h1 { font-size: clamp(1.22rem, 4.8vw, 1.52rem); font-weight: 800; line-height: 1.24; }
+  .hero-card p { font-size: 0.88rem; color: #E1F2F0; margin-top: 4px; }
+  .privacy-pill {
+    display: inline-block;
+    margin-top: 9px;
+    background: rgba(117, 201, 181, 0.22);
+    border: 1px solid rgba(117, 201, 181, 0.7);
+    color: #FFFFFF;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .card h2 { font-size: 1.06rem; font-weight: 800; color: var(--navy); }
+  .date-chip {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* 7-day completion strip */
+  .week-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .day-dot {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 5px 2px;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .day-dot .dot-mark { display: block; font-size: 0.85rem; margin-top: 2px; }
+  .day-dot.partial { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-text); }
+  .day-dot.full { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+  .day-dot.today { border-width: 2px; border-color: var(--navy); }
+
+  /* Medicine Checklist */
+  .med-list { display: flex; flex-direction: column; gap: 8px; }
+  .chk-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 12px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .chk-box {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 2px solid #8D9BA6;
+    background: #FFFFFF;
+    color: transparent;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .chk-item.done { background: var(--teal-soft); border-color: var(--teal); }
+  .chk-item.done .chk-box { background: var(--teal); border-color: var(--teal-dark); color: #FFFFFF; }
+  .chk-title { font-size: 0.94rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .chk-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  .gentle-note {
+    margin-top: 10px;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber-border);
+    border-left: 4px solid #B37E18;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.82rem;
+    color: var(--amber-text);
+    font-weight: 600;
+  }
+
+  /* Vitals Form */
+  .vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    border: 1.5px solid #B5AEA0;
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    color: var(--ink);
+    background: #FFFFFF;
+    min-height: 44px;
+  }
+  .field.span-2 { grid-column: 1 / -1; }
+  .save-btn {
+    margin-top: 11px;
+    width: 100%;
+    background: var(--teal);
+    color: #FFFFFF;
+    border: 1.5px solid var(--teal-dark);
+    border-radius: 11px;
+    padding: 12px;
+    min-height: 46px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .save-btn:hover { background: var(--teal-dark); }
+  .form-msg {
+    margin-top: 7px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--teal-dark);
+    min-height: 1.2em;
+  }
+  .form-msg.err { color: var(--maroon); }
+
+  /* Log History */
+  .log-list { display: flex; flex-direction: column; gap: 9px; }
+  .log-item {
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .log-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .log-time { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+  .del-btn {
+    background: transparent;
+    color: var(--maroon);
+    border: 1px solid #DFA3AF;
+    border-radius: 7px;
+    padding: 2px 8px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .log-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v-chip {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+  .v-chip.ok { background: var(--teal-soft); border-color: #9CCAC0; color: var(--teal-dark); }
+  .v-chip.high { background: var(--maroon-soft); border-color: #DFA3AF; color: var(--maroon); }
+  .v-chip.mid { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-text); }
+  .log-note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+  .empty-state {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 18px 10px;
+    background: var(--bg);
+    border-radius: 12px;
+    border: 1px dashed var(--line);
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .act-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+    padding: 10px 10px;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    text-decoration: none;
+  }
+  .act-wa { background: #1B7A4A; color: #FFFFFF; }
+  .act-print { background: #FFFFFF; color: var(--ink); border-color: var(--teal); }
+  .act-csv { background: var(--teal-soft); color: var(--ink); border-color: var(--teal); }
+
+  @media (max-width: 480px) {
+    .actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .actions-grid .act-wa { grid-column: 1 / -1; }
+  }
+
+  @media print {
+    .topbar, .vitals-form-card, .actions-grid, .del-btn { display: none !important; }
+    body { background: #FFFFFF; padding-bottom: 0; }
+    .stage { max-width: 100%; padding: 0; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="top-left">
+    <a class="home-link" id="homeLink" href="./index.html?lang=hi" aria-label="Back to Home">← <span id="homeText">होम</span></a>
+    <span class="brand-title" id="brandTitle">दैनिक ट्रैकर</span>
+  </div>
+  <div class="top-actions">
+    <button class="ctrl-btn btn-lang" id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language">English</button>
+    <button class="ctrl-btn btn-aplus" id="aplusBtn" type="button" onclick="toggleAPlus()" aria-pressed="false" aria-label="Toggle larger text">A+</button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="hero-card">
+    <h1 id="heroTitle">दैनिक दवा और BP / शुगर ट्रैकर</h1>
+    <p id="heroSub">अपनी रीडिंग और दवाएँ रोज़ नोट करें और OPD में डॉक्टर को आसानी से दिखाएँ।</p>
+    <span class="privacy-pill" id="privacyPill">🔒 डेटा केवल आपके फ़ोन में सुरक्षित रहता है</span>
+  </section>
+
+  <!-- TODAY'S MEDICINE & WALK CHECKLIST -->
+  <section class="card" aria-label="Daily medicine checklist">
+    <div class="card-head">
+      <h2 id="medHeading">💊 आज की दवाएँ व दिनचर्या</h2>
+      <span class="date-chip" id="todayChip"></span>
+    </div>
+    <div class="week-strip" id="weekStrip" aria-label="Last 7 days progress"></div>
+    <div class="med-list" id="medList"></div>
+    <div class="gentle-note" id="medNote"></div>
+  </section>
+
+  <!-- LOG VITALS FORM -->
+  <section class="card vitals-form-card" aria-label="Add vital reading">
+    <div class="card-head">
+      <h2 id="logHeading">➕ नई रीडिंग जोड़ें (BP / Pulse / Sugar)</h2>
+    </div>
+    <form id="vitalsForm" onsubmit="saveReading(event)">
+      <div class="vitals-grid">
+        <div class="field">
+          <label for="inSys" id="lblSys">BP ऊपर वाला (Systolic)</label>
+          <input type="number" id="inSys" inputmode="numeric" min="60" max="260" placeholder="120">
+        </div>
+        <div class="field">
+          <label for="inDia" id="lblDia">BP नीचे वाला (Diastolic)</label>
+          <input type="number" id="inDia" inputmode="numeric" min="40" max="160" placeholder="80">
+        </div>
+        <div class="field">
+          <label for="inPulse" id="lblPulse">पल्स / धड़कन (bpm)</label>
+          <input type="number" id="inPulse" inputmode="numeric" min="30" max="220" placeholder="72">
+        </div>
+        <div class="field">
+          <label for="inSugar" id="lblSugar">शुगर (mg/dL, वैकल्पिक)</label>
+          <input type="number" id="inSugar" inputmode="numeric" min="30" max="600" placeholder="110">
+        </div>
+        <div class="field">
+          <label for="inSugarType" id="lblSugarType">शुगर समय</label>
+          <select id="inSugarType">
+            <option value="fasting" id="optFast">खाली पेट (Fasting)</option>
+            <option value="pp" id="optPp">खाने के बाद (Post-Meal)</option>
+            <option value="random" id="optRand">रैंडम (Random)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inNote" id="lblNote">नोट (वैकल्पिक)</label>
+          <input type="text" id="inNote" maxlength="80" placeholder="जैसे: सुबह दवा से पहले">
+        </div>
+      </div>
+      <button class="save-btn" id="saveBtn" type="submit">✓ रीडिंग सेव करें</button>
+      <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <!-- HISTORY & SHARING -->
+  <section class="card" aria-label="Saved readings">
+    <div class="card-head">
+      <h2 id="histHeading">📋 पिछली रीडिंग (अंतिम 14)</h2>
+      <span class="date-chip" id="countChip">0</span>
+    </div>
+    <div class="log-list" id="logList"></div>
+    <div class="actions-grid">
+      <button class="act-btn act-wa" id="btnShareWa" type="button" onclick="shareTrackerWA()">💬 WhatsApp पर डॉक्टर को भेजें</button>
+      <button class="act-btn act-print" id="btnPrint" type="button" onclick="window.print()">🖨️ प्रिंट / PDF</button>
+      <button class="act-btn act-csv" id="btnCsv" type="button" onclick="exportCSV()">⬇️ CSV डाउनलोड</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  const PREFS_KEY = 'dk_light_prefs';
+  const MEDS_KEY = 'dk_tracker_meds_v1';
+  const LOGS_KEY = 'dk_tracker_logs_v1';
+
+  let currentLang = 'hi';
+  let aPlusOn = false;
+
+  const medItems = [
+    { key: 'am_thin', hi: ['सुबह: खून पतला करने की दवा', 'Antiplatelet (नाश्ते के बाद)'], en: ['Morning: Blood Thinner', 'Antiplatelet (after breakfast)'] },
+    { key: 'pm_statin', hi: ['रात: कोलेस्ट्रॉल (Statin) व रात की दवा', 'यदि दिन में दो बार खून पतला दवा है तो वह भी'], en: ['Night: Statin & Evening Dose', 'Include evening blood thinner if prescribed'] },
+    { key: 'bp_sugar', hi: ['BP / शुगर की नियमित दवा', 'डॉक्टर की पर्ची के अनुसार'], en: ['Regular BP / Sugar Medicines', 'As prescribed on your chart'] },
+    { key: 'walk', hi: ['15–30 मिनट हल्की / तेज़ वॉक', 'सांस फूले तो तुरंत रुककर आराम करें'], en: ['15–30 Min Walk', 'Stop and rest if breathless'] }
+  ];
+
+  const i18n = {
+    hi: {
+      homeText: "होम",
+      brandTitle: "दैनिक ट्रैकर",
+      langBtn: "English",
+      heroTitle: "दैनिक दवा और BP / शुगर ट्रैकर",
+      heroSub: "अपनी रीडिंग और दवाएँ रोज़ नोट करें और OPD में डॉक्टर को आसानी से दिखाएँ।",
+      privacyPill: "🔒 डेटा केवल आपके फ़ोन में सुरक्षित रहता है",
+      medHeading: "💊 आज की दवाएँ व दिनचर्या",
+      medNote: "⚠️ डॉक्टर से पूछे बिना खून पतला करने की दवा या कोलेस्ट्रॉल (Statin) की दवा कभी बंद न करें।",
+      logHeading: "➕ नई रीडिंग जोड़ें",
+      lblSys: "BP ऊपर वाला (Systolic)",
+      lblDia: "BP नीचे वाला (Diastolic)",
+      lblPulse: "पल्स / धड़कन (bpm)",
+      lblSugar: "शुगर (mg/dL, वैकल्पिक)",
+      lblSugarType: "शुगर समय",
+      optFast: "खाली पेट (Fasting)",
+      optPp: "खाने के बाद (Post-Meal)",
+      optRand: "रैंडम (Random)",
+      lblNote: "नोट (वैकल्पिक)",
+      notePh: "जैसे: सुबह दवा से पहले",
+      saveBtn: "✓ रीडिंग सेव करें",
+      msgNeedOne: "कृपया कम से कम BP, पल्स या शुगर में से एक मान दर्ज करें।",
+      msgNeedPair: "BP के लिए ऊपर और नीचे दोनों मान भरें।",
+      msgSaved: "✓ रीडिंग सुरक्षित रूप से सेव हो गई।",
+      histHeading: "📋 पिछली रीडिंग (अंतिम 14)",
+      emptyLog: "अभी कोई रीडिंग सेव नहीं है। ऊपर अपनी पहली रीडिंग जोड़ें।",
+      delLabel: "हटाएँ",
+      bpHigh: "उच्च (जाँचें)",
+      bpOk: "नियंत्रित",
+      bpMid: "बॉर्डरलाइन",
+      sugarTag: { fasting: "खाली पेट", pp: "खाने बाद", random: "रैंडम" },
+      btnShareWa: "💬 WhatsApp पर डॉक्टर को भेजें",
+      btnPrint: "🖨️ प्रिंट / PDF",
+      btnCsv: "⬇️ CSV डाउनलोड",
+      todayWord: "आज"
+    },
+    en: {
+      homeText: "Home",
+      brandTitle: "Daily Tracker",
+      langBtn: "हिंदी",
+      heroTitle: "Daily Medicine & Vitals Tracker",
+      heroSub: "Log your blood pressure, pulse, sugar, and daily medicines offline to share at OPD visits.",
+      privacyPill: "🔒 Data stays private on your phone only",
+      medHeading: "💊 Today's Medicines & Walk",
+      medNote: "⚠️ Never stop blood thinners or statins without asking your cardiologist.",
+      logHeading: "➕ Add New Reading",
+      lblSys: "BP Top (Systolic)",
+      lblDia: "BP Bottom (Diastolic)",
+      lblPulse: "Pulse (bpm)",
+      lblSugar: "Blood Sugar (mg/dL, opt.)",
+      lblSugarType: "Sugar Timing",
+      optFast: "Fasting",
+      optPp: "Post-Meal (PP)",
+      optRand: "Random",
+      lblNote: "Note (optional)",
+      notePh: "e.g., Before morning tablet",
+      saveBtn: "✓ Save Reading",
+      msgNeedOne: "Please enter at least BP, pulse, or blood sugar.",
+      msgNeedPair: "Please enter both systolic and diastolic BP values.",
+      msgSaved: "✓ Reading saved safely on this device.",
+      histHeading: "📋 Recent Readings (Last 14)",
+      emptyLog: "No readings saved yet. Add your first reading above.",
+      delLabel: "Delete",
+      bpHigh: "High",
+      bpOk: "On Target",
+      bpMid: "Borderline",
+      sugarTag: { fasting: "Fasting", pp: "Post-Meal", random: "Random" },
+      btnShareWa: "💬 Share Log on WhatsApp",
+      btnPrint: "🖨️ Print / PDF",
+      btnCsv: "⬇️ Export CSV",
+      todayWord: "Today"
+    }
+  };
+
+  function isoToday(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function loadJson(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch (e) { return fallback; }
+  }
+
+  function savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ lang: currentLang, aPlusOn })); } catch (e) {}
+  }
+
+  function syncUrlLang() {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('lang', currentLang);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  function toggleMed(key) {
+    const all = loadJson(MEDS_KEY, {});
+    const today = isoToday();
+    if (!all[today]) all[today] = {};
+    all[today][key] = !all[today][key];
+    try { localStorage.setItem(MEDS_KEY, JSON.stringify(all)); } catch (e) {}
+    renderMeds();
+  }
+
+  function renderMeds() {
+    const t = i18n[currentLang];
+    const all = loadJson(MEDS_KEY, {});
+    const today = isoToday();
+    const todayState = all[today] || {};
+
+    const dObj = new Date();
+    document.getElementById('todayChip').textContent = dObj.toLocaleDateString(
+      currentLang === 'hi' ? 'hi-IN' : 'en-IN',
+      { day: 'numeric', month: 'short' }
+    );
+
+    // 7-day strip
+    const ws = document.getElementById('weekStrip');
+    ws.innerHTML = '';
+    for (let i = -6; i <= 0; i++) {
+      const key = isoToday(i);
+      const st = all[key] || {};
+      const count = medItems.filter(m => st[m.key]).length;
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const lbl = i === 0 ? t.todayWord : d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short' });
+      const div = document.createElement('div');
+      div.className = 'day-dot' + (count === medItems.length ? ' full' : count > 0 ? ' partial' : '') + (i === 0 ? ' today' : '');
+      div.innerHTML = `<span>${lbl}</span><span class="dot-mark">${count}/${medItems.length}</span>`;
+      ws.appendChild(div);
+    }
+
+    const list = document.getElementById('medList');
+    list.innerHTML = '';
+    medItems.forEach(m => {
+      const done = Boolean(todayState[m.key]);
+      const el = document.createElement('div');
+      el.className = 'chk-item' + (done ? ' done' : '');
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-pressed', done ? 'true' : 'false');
+      el.onclick = () => toggleMed(m.key);
+      el.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMed(m.key); }
+      };
+      const pair = m[currentLang];
+      el.innerHTML = `<div class="chk-box" aria-hidden="true">✓</div><div><div class="chk-title">${pair[0]}</div><div class="chk-sub">${pair[1]}</div></div>`;
+      list.appendChild(el);
+    });
+  }
+
+  function saveReading(e) {
+    e.preventDefault();
+    const t = i18n[currentLang];
+    const sysRaw = document.getElementById('inSys').value.trim();
+    const diaRaw = document.getElementById('inDia').value.trim();
+    const pulseRaw = document.getElementById('inPulse').value.trim();
+    const sugarRaw = document.getElementById('inSugar').value.trim();
+    const sugarType = document.getElementById('inSugarType').value;
+    const note = document.getElementById('inNote').value.trim();
+    const msg = document.getElementById('formMsg');
+
+    if ((sysRaw && !diaRaw) || (!sysRaw && diaRaw)) {
+      msg.className = 'form-msg err';
+      msg.textContent = t.msgNeedPair;
+      return;
+    }
+    if (!sysRaw && !pulseRaw && !sugarRaw) {
+      msg.className = 'form-msg err';
+      msg.textContent = t.msgNeedOne;
+      return;
+    }
+
+    const entry = {
+      id: Date.now(),
+      ts: new Date().toISOString(),
+      sys: sysRaw ? Number(sysRaw) : null,
+      dia: diaRaw ? Number(diaRaw) : null,
+      pulse: pulseRaw ? Number(pulseRaw) : null,
+      sugar: sugarRaw ? Number(sugarRaw) : null,
+      sugarType,
+      note
+    };
+    const logs = loadJson(LOGS_KEY, []);
+    logs.unshift(entry);
+    try { localStorage.setItem(LOGS_KEY, JSON.stringify(logs.slice(0, 60))); } catch (err) {}
+
+    document.getElementById('vitalsForm').reset();
+    msg.className = 'form-msg';
+    msg.textContent = t.msgSaved;
+    renderLogs();
+  }
+
+  function deleteReading(id) {
+    const logs = loadJson(LOGS_KEY, []).filter(x => x.id !== id);
+    try { localStorage.setItem(LOGS_KEY, JSON.stringify(logs)); } catch (e) {}
+    renderLogs();
+  }
+
+  function bpStatus(sys, dia) {
+    const t = i18n[currentLang];
+    if (sys >= 140 || dia >= 90) return { cls: 'high', label: t.bpHigh };
+    if (sys >= 130 || dia >= 80) return { cls: 'mid', label: t.bpMid };
+    return { cls: 'ok', label: t.bpOk };
+  }
+
+  function renderLogs() {
+    const t = i18n[currentLang];
+    const logs = loadJson(LOGS_KEY, []).slice(0, 14);
+    document.getElementById('countChip').textContent = String(logs.length);
+    const list = document.getElementById('logList');
+    if (!logs.length) {
+      list.innerHTML = `<div class="empty-state">${t.emptyLog}</div>`;
+      return;
+    }
+    list.innerHTML = '';
+    logs.forEach(item => {
+      const dt = new Date(item.ts);
+      const timeStr = dt.toLocaleString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', {
+        day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+      });
+      const chips = [];
+      if (item.sys && item.dia) {
+        const st = bpStatus(item.sys, item.dia);
+        chips.push(`<span class="v-chip ${st.cls}">BP: ${item.sys}/${item.dia} • ${st.label}</span>`);
+      }
+      if (item.pulse) chips.push(`<span class="v-chip">Pulse: ${item.pulse} bpm</span>`);
+      if (item.sugar) {
+        const lbl = t.sugarTag[item.sugarType] || '';
+        const sCls = (item.sugarType === 'fasting' && item.sugar >= 126) || (item.sugarType !== 'fasting' && item.sugar >= 200) ? 'high' : '';
+        chips.push(`<span class="v-chip ${sCls}">Sugar: ${item.sugar} mg/dL (${lbl})</span>`);
+      }
+      const card = document.createElement('div');
+      card.className = 'log-item';
+      const noteEl = item.note ? `<div class="log-note"></div>` : '';
+      card.innerHTML = `<div class="log-top"><span class="log-time">${timeStr}</span><button class="del-btn" type="button">${t.delLabel}</button></div><div class="log-chips">${chips.join('')}</div>${noteEl}`;
+      card.querySelector('.del-btn').onclick = () => deleteReading(item.id);
+      if (item.note) card.querySelector('.log-note').textContent = item.note;
+      list.appendChild(card);
+    });
+  }
+
+  function shareTrackerWA() {
+    const allMeds = loadJson(MEDS_KEY, {});
+    const todayState = allMeds[isoToday()] || {};
+    const doneCount = medItems.filter(m => todayState[m.key]).length;
+    const logs = loadJson(LOGS_KEY, []).slice(0, 7);
+    const header = currentLang === 'hi'
+      ? `नमस्ते Dr. Himanshu Parashar,\nDil Ka Doctor दैनिक लॉग (आज की दवाएँ: ${doneCount}/${medItems.length}):\n`
+      : `Hello Dr. Himanshu Parashar,\nDil Ka Doctor Daily Log (Today's checklist: ${doneCount}/${medItems.length}):\n`;
+    const lines = logs.map(item => {
+      const d = new Date(item.ts).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      const parts = [];
+      if (item.sys && item.dia) parts.push(`BP ${item.sys}/${item.dia}`);
+      if (item.pulse) parts.push(`Pulse ${item.pulse}`);
+      if (item.sugar) parts.push(`Sugar ${item.sugar} (${item.sugarType})`);
+      if (item.note) parts.push(item.note);
+      return `• ${d}: ${parts.join(', ')}`;
+    });
+    const text = header + (lines.length ? lines.join('\n') : (currentLang === 'hi' ? '• कोई रीडिंग दर्ज नहीं' : '• No vitals logged yet'));
+    window.open('https://wa.me/918901431430?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+  }
+
+  function exportCSV() {
+    const logs = loadJson(LOGS_KEY, []);
+    const rows = [['DateTime', 'Systolic_BP', 'Diastolic_BP', 'Pulse_bpm', 'Sugar_mgdL', 'Sugar_Timing', 'Note']];
+    logs.forEach(item => {
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      rows.push([item.ts, item.sys, item.dia, item.pulse, item.sugar, item.sugar ? item.sugarType : '', item.note].map(esc));
+    });
+    const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `dil-ka-doctor-vitals-${isoToday()}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
+  function setLang(lang) {
+    currentLang = lang === 'en' ? 'en' : 'hi';
+    document.documentElement.lang = currentLang;
+    const t = i18n[currentLang];
+    document.getElementById('homeText').textContent = t.homeText;
+    document.getElementById('homeLink').href = './index.html?lang=' + currentLang;
+    document.getElementById('brandTitle').textContent = t.brandTitle;
+    document.getElementById('langBtn').textContent = t.langBtn;
+    document.getElementById('heroTitle').textContent = t.heroTitle;
+    document.getElementById('heroSub').textContent = t.heroSub;
+    document.getElementById('privacyPill').textContent = t.privacyPill;
+    document.getElementById('medHeading').textContent = t.medHeading;
+    document.getElementById('medNote').textContent = t.medNote;
+    document.getElementById('logHeading').textContent = t.logHeading;
+    document.getElementById('lblSys').textContent = t.lblSys;
+    document.getElementById('lblDia').textContent = t.lblDia;
+    document.getElementById('lblPulse').textContent = t.lblPulse;
+    document.getElementById('lblSugar').textContent = t.lblSugar;
+    document.getElementById('lblSugarType').textContent = t.lblSugarType;
+    document.getElementById('optFast').textContent = t.optFast;
+    document.getElementById('optPp').textContent = t.optPp;
+    document.getElementById('optRand').textContent = t.optRand;
+    document.getElementById('lblNote').textContent = t.lblNote;
+    document.getElementById('inNote').placeholder = t.notePh;
+    document.getElementById('saveBtn').textContent = t.saveBtn;
+    document.getElementById('histHeading').textContent = t.histHeading;
+    document.getElementById('btnShareWa').textContent = t.btnShareWa;
+    document.getElementById('btnPrint').textContent = t.btnPrint;
+    document.getElementById('btnCsv').textContent = t.btnCsv;
+    document.getElementById('formMsg').textContent = '';
+
+    renderMeds();
+    renderLogs();
+    savePrefs();
+    syncUrlLang();
+  }
+
+  function toggleLang() { setLang(currentLang === 'hi' ? 'en' : 'hi'); }
+
+  function applyAPlus(enabled) {
+    aPlusOn = Boolean(enabled);
+    document.documentElement.style.setProperty('--font-scale', aPlusOn ? '1.18' : '1.04');
+    const btn = document.getElementById('aplusBtn');
+    btn.classList.toggle('active', aPlusOn);
+    btn.setAttribute('aria-pressed', aPlusOn ? 'true' : 'false');
+    savePrefs();
+  }
+  function toggleAPlus() { applyAPlus(!aPlusOn); }
+
+  const saved = loadJson(PREFS_KEY, {});
+  const qLang = new URLSearchParams(window.location.search).get('lang');
+  applyAPlus(Boolean(saved.aPlusOn));
+  setLang(qLang === 'en' || qLang === 'hi' ? qLang : (saved.lang === 'en' ? 'en' : 'hi'));
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

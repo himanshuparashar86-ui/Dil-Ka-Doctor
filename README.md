@@ -4,22 +4,24 @@ A lightweight, elder-friendly, offline-capable Progressive Web App (PWA) for car
 
 ## Contents
 
-- `index.html` — home portal with quick access cards, doctor & hospital details, call/directions/emergency actions, WhatsApp sharing, and install prompt
-- `book.html` — **Dil Ki Baatein**, an 8-chapter bilingual heart-health booklet with an interactive artery-blockage visual, responsive risk-target table, myth/fact cards, and emergency checklist
-- `check.html` — interactive 3-step heart-health symptom and risk check with personalized guidance and WhatsApp summary sharing
-- `care.html` — post-angioplasty (PTCA) and stent discharge care guide with Radial/Femoral route tabs, medication checklist, recovery timeline, diet guidance, and emergency numbers (`112` / `108`)
+- `index.html` — home portal with quick access cards, doctor & hospital details, call/directions/emergency actions, WhatsApp sharing, install prompt, and subtle clinic QR link
+- `book.html` — **Dil Ki Baatein**, an 8-chapter bilingual heart-health booklet with an interactive artery-blockage visual, responsive risk-target table, myth/fact cards, read-aloud (`🔊 सुनें / Listen`), and emergency checklist
+- `check.html` — interactive 3-step heart-health symptom and risk check with urgent `112 / 108` call buttons inside the urgent result banner, read-aloud summary, interactive *"Bring to Your OPD Visit"* checklist, and WhatsApp summary sharing
+- `care.html` — post-angioplasty (PTCA) and stent discharge care guide with Radial/Femoral route tabs, **Post-PTCA milestone date calculator** (`.ics` calendar reminder export), medication checklist, read-aloud, daily tracker link, and emergency numbers (`112` / `108`)
+- `tracker.html` — private, offline daily **BP / Pulse / Sugar & Medicine Tracker** stored on-device (`localStorage`) with a 7-day completion strip, WhatsApp log sharing, print/PDF, and CSV export
+- `qr.html` — printable clinic QR poster sheet (`qr-home.png`, `qr-care.png`, `qr-check.png`) for the waiting room, OPD desk, and discharge summaries
 - `manifest.webmanifest` — PWA metadata, standalone display config, and `any` + `maskable` icons
-- `sw.js` — service worker (`dil-ka-doctor-pwa-v42-refined`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
+- `sw.js` — service worker (`dil-ka-doctor-pwa-v43-daily-tools`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
 - `dil-kumar-mascot.png` — optimized 3D Dil Kumar mascot artwork (transparency holes repaired)
 - `icon-master.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-64.png` — cohesive PWA, iOS, and browser icons matching the mascot and brand palette
 
 ## Key Features
 
-- **Consistent single-row mobile header** across all pages with a direct `← Home` link on sub-pages, Hindi/English toggle, and `A+` larger-text toggle
+- **Consistent single-row mobile header** across all pages with a direct `← Home` link on sub-pages, Hindi/English toggle (synced via `history.replaceState`), and `A+` larger-text toggle
 - **Unified preference persistence** (`dk_light_prefs` in `localStorage`) synced across every page and `?lang=` links (with legacy fallback for existing users)
-- **Offline-first caching** for all 4 pages, icons, and mascot artwork; non-intrusive `"Update Now"` banner when a new service worker version is available
+- **Built-in Read-Aloud** (`Web Speech Synthesis`) across `book.html`, `check.html`, and `care.html` for older patients and low-literacy accessibility
+- **Offline-first caching** for all pages, QR posters, icons, and mascot artwork; non-intrusive `"Update Now"` banner when a new service worker version is available
 - **Elder-friendly, high-contrast light theme** (`#F2EFE6` warm ivory, `#142C3D` navy, `#005C63` teal, `#8F152A` emergency maroon) with full print/PDF stylesheets
-- **Accessible interactions** including keyboard-navigable cards, drawers (`Escape` to close), modals, and `aria-pressed` / `aria-live` support
 
 ## Deploy on GitHub Pages
 

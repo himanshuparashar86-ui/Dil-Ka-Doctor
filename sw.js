@@ -1,10 +1,12 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v42-refined';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v43-daily-tools';
 const APP_SHELL = [
   './',
   './index.html',
   './book.html',
   './check.html',
   './care.html',
+  './tracker.html',
+  './qr.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -12,7 +14,10 @@ const APP_SHELL = [
   './apple-touch-icon.png',
   './favicon-64.png',
   './dil-kumar-mascot.png',
-  './icon-master.png'
+  './icon-master.png',
+  './qr-home.png',
+  './qr-care.png',
+  './qr-check.png'
 ];
 
 self.addEventListener('install', (event) => {
