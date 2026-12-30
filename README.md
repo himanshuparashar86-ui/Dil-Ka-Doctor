@@ -9,10 +9,11 @@ A lightweight, elder-friendly, offline-capable Progressive Web App (PWA) for car
 - `check.html` — interactive 3-step heart-health symptom and risk check with urgent `112 / 108` call buttons inside the urgent result banner, read-aloud summary, interactive *"Bring to Your OPD Visit"* checklist, and WhatsApp summary sharing
 - `care.html` — post-angioplasty (PTCA) and stent discharge care guide with segmented Radial/Femoral route tabs, **Post-PTCA milestone date calculator** (`.ics` calendar reminder export), medication checklist, read-aloud, daily tracker link, floating reading pill, and emergency numbers (`112` / `108`)
 - `hf.html` — **Heart Failure Care** bilingual 6-chapter guide covering HFrEF vs. HFpEF visuals, interactive **Daily Morning Weight & Green-Yellow-Red Zone Checker** (`localStorage` + WhatsApp log sharing), salt/fluid Indian kitchen swaps, **4 pillar life-saving medicines (GDMT)** + NSAID warning, vaccines/activity pacing, read-aloud, and emergency (`112 / 108`) checklist
+- `bp.html` — **Blood Pressure Care** bilingual 6-chapter guide covering Systolic/Diastolic & silent organ damage, **interactive BP Zone Checker** + 6-step accurate home measurement checklist, Indian DASH low-salt swaps, medicine classes & 4 myth-vs-fact cards, lifestyle targets, read-aloud, and `180/120` / BE-FAST stroke emergency guidance (`112 / 108`)
 - `tracker.html` — private, offline daily **BP / Pulse / Sugar & Medicine Tracker** stored on-device (`localStorage`) with a 7-day completion strip, WhatsApp log sharing, print/PDF, CSV export, and floating translucent bottom nav pill
 - `qr.html` — printable Warm Terracotta clinic QR poster sheet (`qr-home.png`, `qr-care.png`, `qr-check.png`) for the waiting room, OPD desk, and discharge summaries
 - `manifest.webmanifest` — PWA metadata, standalone display config, Warm Terracotta theme colors, and `any` + `maskable` icons
-- `sw.js` — service worker (`dil-ka-doctor-pwa-v48-heart-failure`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
+- `sw.js` — service worker (`dil-ka-doctor-pwa-v49-bp-care`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
 - `dil-kumar-mascot.png` — optimized 3D Dil Kumar mascot artwork (transparency holes repaired)
 - `icon-master.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-64.png` — cohesive Warm Terracotta PWA, iOS, and browser icons matching the mascot and brand palette
 

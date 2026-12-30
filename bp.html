@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ब्लड प्रेशर देखभाल / Blood Pressure Care — Dr. Himanshu Parashar</title>
+<meta name="description" content="Bilingual High Blood Pressure (Hypertension) patient guide in Hindi and English by Dr. Himanshu Parashar, Cardiologist in Karnal. Accurate home BP measurement checklist, interactive BP zone checker, DASH Indian salt swaps, myths vs facts, and emergency signs.">
+<meta property="og:title" content="ब्लड प्रेशर देखभाल / Blood Pressure Care — Dr. Himanshu Parashar">
+<meta property="og:description" content="Home BP measurement steps, interactive BP category checker, Indian low-salt swaps, BP medicine rules, and emergency BE-FAST stroke signs.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FBF6F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF6F0;
+    --card: #FFFFFF;
+    --surface-soft: #F5ECE1;
+    --hero-a: #9E2B39;
+    --hero-b: #C4474E;
+    --ink: #271E1B;
+    --muted: #6C5B54;
+    --accent: #9E2B39;
+    --accent-dark: #7E202C;
+    --accent-soft: #FCECEB;
+    --sage: #4F7B6C;
+    --sage-soft: #E8F2EE;
+    --sage-dark: #2A4C40;
+    --maroon: #8C1527;
+    --maroon-soft: #FBECEE;
+    --amber-soft: #FDF3DF;
+    --amber-border: #D9AA4E;
+    --amber-text: #593B00;
+    --orange-soft: #FDEFE3;
+    --orange-border: #D98245;
+    --orange-text: #6E3208;
+    --line: rgba(39, 30, 27, 0.09);
+    --shadow: 0 2px 6px rgba(39, 30, 27, 0.04), 0 12px 26px rgba(158, 43, 57, 0.08);
+    --font-scale: 1.04;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: calc(16px * var(--font-scale)); }
+
+  body {
+    font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.58;
+    min-height: 100vh;
+    padding-bottom: 108px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 246, 240, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--ink);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .home-link {
+    display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+    background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 999px; padding: 6px 11px; min-height: 36px; font-size: 0.78rem;
+    font-weight: 800; white-space: nowrap; flex-shrink: 0;
+  }
+  .brand-title { font-size: clamp(0.88rem, 3.5vw, 1rem); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+  .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .ctrl-btn {
+    border-radius: 999px; padding: 6px 10px; min-height: 36px; font-family: inherit;
+    font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    box-shadow: 0 1px 3px rgba(39, 30, 27, 0.05);
+  }
+  .ctrl-btn:active { transform: scale(0.96); }
+  .btn-aplus { min-width: 38px; }
+  .btn-aplus.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+  .btn-menu { background: var(--surface-soft); color: var(--hero-a); min-width: 36px; }
+
+  .progress-wrap { position: sticky; top: 57px; z-index: 35; width: 100%; height: 3px; background: rgba(39, 30, 27, 0.08); }
+  .progress-bar { height: 100%; width: 14%; background: linear-gradient(90deg, var(--hero-a), var(--hero-b)); transition: width 0.25s ease; }
+
+  .update-bar { display: none; background: var(--hero-a); color: #FFFFFF; padding: 9px 14px; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.84rem; }
+  .update-bar.show { display: flex; }
+  .update-btn { background: #FFFFFF; color: var(--hero-a); border: none; border-radius: 999px; padding: 6px 13px; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; }
+
+  .drawer-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(39, 30, 27, 0.45); backdrop-filter: blur(3px); }
+  .drawer-backdrop.open { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: -320px; width: min(304px, 86vw); height: 100vh; z-index: 70;
+    background: var(--bg); color: var(--ink); border-left: 1px solid var(--line);
+    box-shadow: -10px 0 32px rgba(39, 30, 27, 0.16); padding: 18px 14px; overflow-y: auto; transition: right 0.24s ease;
+  }
+  .drawer.open { right: 0; }
+  .drawer h3 { display: flex; align-items: center; justify-content: space-between; font-size: 1.05rem; font-weight: 800; color: var(--hero-a); padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .drawer-close { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; width: 34px; height: 34px; font-weight: 800; cursor: pointer; }
+  .toc-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+    text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 14px; padding: 11px 13px; margin-bottom: 8px; font-family: inherit;
+    font-size: 0.86rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 5px rgba(39, 30, 27, 0.03);
+  }
+  .toc-item.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+  .toc-check { font-size: 0.8rem; opacity: 0.7; flex-shrink: 0; }
+  .toc-item.visited .toc-check { color: var(--sage); opacity: 1; font-weight: 900; }
+  .toc-item.active .toc-check { color: #FFFFFF; opacity: 0.95; }
+
+  .stage { max-width: 720px; margin: 0 auto; padding: 14px 14px 0; }
+  .book-card { background: var(--card); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow); }
+  .page { display: none; }
+  .page.active { display: block; animation: fadeUp 0.22s ease; }
+  @keyframes fadeUp { from { opacity: 0.3; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Curved Magazine Cover (~22% Warm Red, ~78% Cream) */
+  .cover-page { background: linear-gradient(180deg, #FFFDF9 0%, #FBF5EE 100%); color: var(--ink); padding: 24px 18px 30px; text-align: center; position: relative; overflow: hidden; }
+  .cover-page::before {
+    content: ""; position: absolute; left: -12%; right: -12%; top: 0; height: 164px;
+    background: linear-gradient(145deg, var(--hero-a) 0%, var(--hero-b) 100%);
+    border-bottom-left-radius: 50% 34px; border-bottom-right-radius: 50% 34px; pointer-events: none; z-index: 0;
+  }
+  .cover-page::after {
+    content: ""; position: absolute; left: -40px; top: -40px; width: 170px; height: 170px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%); pointer-events: none; z-index: 0;
+  }
+  .cover-badge { display: inline-block; background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.34); color: #FFFFFF; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 9px; position: relative; z-index: 1; }
+  .cover-title { font-size: clamp(1.46rem, 5.6vw, 2.02rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; color: #FFFFFF; position: relative; z-index: 1; }
+  .cover-mascot-wrap {
+    margin: 18px auto 11px; width: 132px; height: 132px; border-radius: 50%; background: #FFFFFF;
+    border: 4px solid #FFFFFF; box-shadow: 0 0 0 2px rgba(158, 43, 57, 0.2), 0 12px 26px rgba(158, 43, 57, 0.16);
+    display: flex; align-items: center; justify-content: center; padding: 9px; position: relative; z-index: 1;
+  }
+  .dil-kumar-cover { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cover-mascot-caption { font-size: 0.86rem; color: var(--accent-dark); font-weight: 800; margin-bottom: 8px; position: relative; z-index: 1; }
+  .cover-subtitle { font-size: 0.92rem; color: var(--muted); max-width: 470px; margin: 0 auto 12px; line-height: 1.48; position: relative; z-index: 1; }
+  .author-box { display: inline-block; background: rgba(255, 255, 255, 0.84); border: 1px solid rgba(158, 43, 57, 0.18); border-radius: 14px; padding: 8px 15px; margin: 6px auto 14px; position: relative; z-index: 1; }
+  .author-name { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
+  .read-time-pill { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+  .cover-cta-group { display: flex; flex-direction: column; gap: 9px; max-width: 350px; margin: 0 auto; position: relative; z-index: 1; }
+  .start-btn { width: 100%; background: var(--accent); color: #FFFFFF; border: none; border-radius: 999px; padding: 13px 20px; font-family: inherit; font-size: 0.96rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(158, 43, 57, 0.22); }
+  .continue-btn { display: none; width: 100%; background: var(--sage); color: #FFFFFF; border: none; border-radius: 999px; padding: 11px 18px; font-family: inherit; font-size: 0.9rem; font-weight: 800; cursor: pointer; }
+  .continue-btn.show { display: block; }
+  .quick-jumps { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; position: relative; z-index: 1; }
+  .qj-pill { background: rgba(255, 255, 255, 0.88); color: var(--ink); border: 1px solid rgba(39, 30, 27, 0.12); border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+
+  /* Chapter Header */
+  .page-header { background: linear-gradient(180deg, #FFF3F1 0%, #FFFFFF 100%); color: var(--ink); padding: 20px 18px 14px; border-top: 5px solid var(--accent); border-bottom: 1px solid var(--line); display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .chapter-pill { display: inline-block; background: var(--accent-soft); color: var(--accent-dark); font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 7px; }
+  .page-title { font-size: clamp(1.18rem, 4.5vw, 1.44rem); font-weight: 800; color: var(--hero-a); line-height: 1.26; letter-spacing: -0.015em; }
+  .page-num-badge { background: var(--surface-soft); color: var(--muted); border-radius: 999px; padding: 5px 11px; font-family: Georgia, 'Times New Roman', serif; font-size: 0.76rem; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+  .page-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+
+  .page-prog-strip { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; }
+  .cover-page .page-prog-strip { background: rgba(255, 255, 255, 0.78); border-color: rgba(39, 30, 27, 0.08); max-width: 440px; margin: 0 auto 12px; text-align: left; position: relative; z-index: 1; }
+  .page-prog-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .page-prog-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(39, 30, 27, 0.09); overflow: hidden; }
+  .page-prog-fill { height: 100%; background: var(--sage); border-radius: 999px; transition: width 0.25s ease; }
+
+  .lead-text { font-size: 0.96rem; color: var(--ink); font-weight: 600; }
+
+  /* Tabs */
+  .bp-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: var(--surface-soft); padding: 5px; border-radius: 16px; }
+  .bp-tab { background: transparent; color: var(--muted); border: none; border-radius: 12px; padding: 11px 10px; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; line-height: 1.28; min-height: 46px; transition: background 0.15s ease, color 0.15s ease; }
+  .bp-tab.active { background: #FFFFFF; color: var(--hero-a); box-shadow: 0 3px 10px rgba(158, 43, 57, 0.12); }
+  .bp-panel { display: none; }
+  .bp-panel.active { display: block; animation: fadeUp 0.18s ease; }
+
+  .info-card { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 15px; }
+  .info-card.card-accent { border-left: 4px solid var(--accent); }
+  .info-card.card-sage { background: var(--sage-soft); border-color: rgba(79, 123, 108, 0.24); border-left: 4px solid var(--sage); }
+  .info-card h4 { font-size: 0.98rem; font-weight: 800; color: var(--hero-a); margin-bottom: 6px; }
+  .info-card.card-sage h4 { color: var(--sage-dark); }
+  .info-card p, .bullet-list li { font-size: 0.92rem; color: var(--ink); line-height: 1.54; }
+  .bullet-list { padding-left: 19px; display: flex; flex-direction: column; gap: 7px; }
+  .svg-diagram { display: flex; justify-content: center; background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+
+  /* Interactive BP Checker */
+  .bp-box { background: #FFFFFF; border: 1.5px solid rgba(158, 43, 57, 0.22); border-top: 4px solid var(--accent); border-radius: 18px; padding: 15px; box-shadow: 0 4px 14px rgba(158, 43, 57, 0.06); }
+  .bp-box h4 { font-size: 1rem; font-weight: 800; color: var(--hero-a); margin-bottom: 4px; }
+  .bp-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 11px; }
+  .bp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .b-field label { display: block; font-size: 0.78rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .b-field input { width: 100%; border: 1.5px solid rgba(39, 30, 27, 0.16); border-radius: 12px; padding: 10px 11px; font-family: inherit; font-size: 0.96rem; color: var(--ink); background: var(--bg); min-height: 44px; }
+  .b-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+  .b-check-btn { flex: 1 1 180px; background: var(--accent); color: #FFFFFF; border: none; border-radius: 999px; padding: 11px 16px; min-height: 44px; font-family: inherit; font-size: 0.9rem; font-weight: 800; cursor: pointer; }
+  .b-wa-btn { flex: 1 1 150px; background: var(--sage); color: #FFFFFF; border: none; border-radius: 999px; padding: 11px 14px; min-height: 44px; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+  .zone-result { display: none; margin-top: 12px; border-radius: 14px; padding: 12px 13px; font-size: 0.88rem; border: 1px solid; border-left-width: 5px; font-weight: 600; }
+  .zone-result.show { display: block; }
+  .zone-result strong { display: block; font-size: 0.94rem; margin-bottom: 3px; }
+  .zone-result.ok { background: var(--sage-soft); border-color: rgba(79, 123, 108, 0.35); border-left-color: var(--sage); color: var(--sage-dark); }
+  .zone-result.warn { background: var(--amber-soft); border-color: rgba(217, 170, 78, 0.55); border-left-color: #C48E24; color: var(--amber-text); }
+  .zone-result.high { background: var(--orange-soft); border-color: rgba(217, 130, 69, 0.55); border-left-color: #C46321; color: var(--orange-text); }
+  .zone-result.danger { background: var(--maroon-soft); border-color: rgba(140, 21, 39, 0.35); border-left-color: var(--maroon); color: var(--maroon); }
+  .b-log { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .b-log-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 11px; font-size: 0.82rem; }
+  .b-chip { font-weight: 800; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; white-space: nowrap; }
+  .b-chip.ok { background: var(--sage-soft); color: var(--sage-dark); }
+  .b-chip.warn { background: var(--amber-soft); color: var(--amber-text); }
+  .b-chip.high { background: var(--orange-soft); color: var(--orange-text); }
+  .b-chip.danger { background: var(--maroon-soft); color: var(--maroon); }
+  .b-del { background: transparent; border: none; color: var(--maroon); font-weight: 800; cursor: pointer; padding: 2px 6px; font-size: 0.82rem; }
+
+  /* Myth-Fact Cards */
+  .myth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 9px; }
+  .myth-card { background: #FFFFFF; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 15px; padding: 12px 13px; cursor: pointer; text-align: left; font-family: inherit; transition: background 0.15s ease, border-color 0.15s ease; }
+  .myth-card.open { background: var(--sage-soft); border-left-color: var(--sage); }
+  .myth-tag { display: inline-block; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; background: var(--accent-soft); color: var(--accent-dark); padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+  .myth-card.open .myth-tag { background: #FFFFFF; color: var(--sage-dark); }
+  .myth-q { font-size: 0.88rem; font-weight: 800; color: var(--ink); line-height: 1.38; }
+  .myth-a { display: none; font-size: 0.84rem; color: var(--ink); margin-top: 6px; line-height: 1.46; }
+  .myth-card.open .myth-a { display: block; }
+
+  /* Med Class Grid */
+  .med-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .med-card { background: #FFFFFF; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 16px; padding: 13px; }
+  .med-card.sage-top { border-top-color: var(--sage); }
+  .med-card h5 { font-size: 0.94rem; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+  .med-card .ex { font-size: 0.76rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+  .med-card p { font-size: 0.84rem; color: var(--ink); line-height: 1.45; }
+
+  /* Zone Reference Table */
+  .zone-list { display: flex; flex-direction: column; gap: 8px; }
+  .z-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; font-size: 0.84rem; font-weight: 700; border: 1px solid; border-left-width: 5px; }
+  .z-row.ok { background: var(--sage-soft); border-color: rgba(79, 123, 108, 0.3); border-left-color: var(--sage); color: var(--sage-dark); }
+  .z-row.warn { background: var(--amber-soft); border-color: rgba(217, 170, 78, 0.5); border-left-color: #C48E24; color: var(--amber-text); }
+  .z-row.high { background: var(--orange-soft); border-color: rgba(217, 130, 69, 0.5); border-left-color: #C46321; color: var(--orange-text); }
+  .z-row.danger { background: var(--maroon-soft); border-color: rgba(140, 21, 39, 0.3); border-left-color: var(--maroon); color: var(--maroon); }
+  .z-val { font-weight: 800; white-space: nowrap; }
+
+  .med-alert { background: var(--amber-soft); border: 1px solid rgba(217, 170, 78, 0.5); border-left: 4px solid #C48E24; border-radius: 16px; padding: 13px 15px; font-size: 0.9rem; color: var(--ink); line-height: 1.52; }
+  .med-alert strong { color: var(--amber-text); }
+
+  .clean-table { width: 100%; border-collapse: collapse; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #FFFFFF; }
+  .clean-table th, .clean-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.88rem; vertical-align: top; }
+  .clean-table thead th.th-good { background: var(--sage-soft); color: var(--sage-dark); font-weight: 800; font-size: 0.82rem; }
+  .clean-table thead th.th-bad { background: var(--accent-soft); color: var(--accent-dark); font-weight: 800; font-size: 0.82rem; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 9px; }
+  .chk-item { display: flex; align-items: flex-start; gap: 10px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 15px; padding: 11px 12px; cursor: pointer; font-size: 0.88rem; text-align: left; font-family: inherit; color: var(--ink); }
+  .chk-box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid #B8ABA2; background: #FFFFFF; color: transparent; font-weight: 900; font-size: 0.85rem; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+  .chk-item.done { background: var(--sage-soft); border-color: var(--sage); }
+  .chk-item.done .chk-box { background: var(--sage); border-color: var(--sage-dark); color: #FFFFFF; }
+
+  .alert-banner { background: var(--maroon-soft); border: 1px solid rgba(140, 21, 39, 0.3); border-left: 5px solid var(--maroon); border-radius: 16px; padding: 15px; font-size: 0.9rem; color: var(--ink); }
+  .alert-banner h4 { color: var(--maroon); font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+  .amb-emerg-box { background: var(--card); border: 1.5px solid var(--maroon); border-radius: 18px; padding: 14px; text-align: center; }
+  .amb-emerg-title { font-size: 0.94rem; font-weight: 800; color: var(--maroon); margin-bottom: 10px; }
+  .amb-btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .amb-call-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; background: var(--maroon); color: #FFFFFF; border-radius: 999px; padding: 11px 12px; min-height: 46px; font-size: 0.88rem; font-weight: 800; }
+
+  .dil-tip { display: flex; align-items: flex-start; gap: 11px; background: var(--sage-soft); border: 1px solid rgba(79, 123, 108, 0.25); border-left: 4px solid var(--sage); border-radius: 16px; padding: 13px 14px; }
+  .dil-tip-icon { width: 36px; height: 36px; border-radius: 10px; background: #FFFFFF; border: 1px solid rgba(79, 123, 108, 0.2); display: grid; place-items: center; font-size: 1.12rem; flex-shrink: 0; }
+  .dil-tip-title { font-size: 0.9rem; font-weight: 800; color: var(--sage-dark); margin-bottom: 3px; }
+  .dil-tip-text { font-size: 0.88rem; color: var(--ink); line-height: 1.48; }
+
+  .cross-link-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none; background: var(--surface-soft); color: var(--ink); border-radius: 16px; padding: 13px 15px; font-weight: 800; font-size: 0.88rem; border: 1px solid rgba(158, 43, 57, 0.16); }
+  .cross-link-card span:last-child { color: var(--accent); flex-shrink: 0; }
+
+  .back-credentials-card { background: linear-gradient(150deg, #FAF1E6 0%, #F2E3D4 100%); color: var(--ink); border: 1px solid rgba(158, 43, 57, 0.18); border-left: 4px solid var(--accent); border-radius: 20px; padding: 18px; }
+  .doc-head { font-size: 1.18rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .doc-sub { font-size: 0.86rem; color: var(--muted); line-height: 1.46; margin-top: 2px; }
+  .doc-sub.doc-affil { color: var(--accent-dark); font-weight: 700; }
+  .doc-phones { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 11px; padding-top: 11px; border-top: 1px solid rgba(39, 30, 27, 0.1); font-size: 0.88rem; font-weight: 700; }
+  .doc-phones a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 2px; font-weight: 800; }
+
+  .page-contact-footer { display: flex; justify-content: center; }
+  .contact-dr-btn { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; width: 100%; text-decoration: none; background: var(--accent); color: #FFFFFF; border: none; border-radius: 999px; padding: 12px 16px; font-size: 0.9rem; font-weight: 800; min-height: 46px; box-shadow: 0 6px 16px rgba(158, 43, 57, 0.18); }
+  .phone-pill { background: #FFFFFF; color: var(--accent-dark); border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; font-weight: 800; white-space: nowrap; }
+
+  .cta-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .btn-whatsapp, .btn-print, .btn-home-end { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; border-radius: 999px; padding: 11px 14px; min-height: 44px; font-family: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; }
+  .btn-whatsapp { background: var(--sage); color: #FFFFFF; }
+  .btn-print { background: var(--surface-soft); color: var(--ink); border-color: var(--line); }
+  .btn-home-end { background: var(--accent-soft); color: var(--accent-dark); border-color: rgba(158, 43, 57, 0.2); }
+
+  .listen-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 12px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(39, 30, 27, 0.04); }
+  .listen-bar.hidden { display: none; }
+  .listen-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--accent-soft); color: var(--accent-dark); border: 1px solid rgba(158, 43, 57, 0.2); border-radius: 999px; padding: 6px 13px; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .listen-btn.speaking { background: var(--maroon); color: #FFFFFF; }
+  .tts-hint { font-size: 0.78rem; color: var(--muted); min-width: 0; }
+
+  .bottom-nav {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 35;
+    width: min(calc(100% - 28px), 440px); background: rgba(255, 253, 249, 0.94);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 10px 28px rgba(39, 30, 27, 0.14);
+  }
+  .nav-btn { background: var(--surface-soft); color: var(--ink); border: none; border-radius: 999px; padding: 9px 15px; min-height: 40px; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .nav-btn.primary-next { background: var(--accent); color: #FFFFFF; }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .page-indicator { font-family: Georgia, 'Times New Roman', serif; font-size: 0.82rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+  @media (max-width: 480px) {
+    .bp-tabs, .amb-btn-row, .bp-grid { grid-template-columns: 1fr; }
+    .clean-table, .clean-table thead, .clean-table tbody, .clean-table tr, .clean-table td { display: block; width: 100%; }
+    .clean-table thead { display: none; }
+    .clean-table { border: none; background: transparent; }
+    .clean-table tr { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; margin-bottom: 9px; }
+    .clean-table td { border: none; padding: 3px 0; }
+    .clean-table td::before { content: attr(data-label) ": "; font-weight: 800; color: var(--accent-dark); }
+  }
+
+  @media print {
+    .topbar, .progress-wrap, .update-bar, .bottom-nav, .drawer, .drawer-backdrop, .cta-row, .page-contact-footer, .listen-bar, .cross-link-card, .b-actions, .b-del, .quick-jumps { display: none !important; }
+    body { background: #FFFFFF; padding-bottom: 0; }
+    .stage { max-width: 100%; padding: 0; }
+    .book-card { border: none; box-shadow: none; }
+    .page, .bp-panel { display: block !important; }
+    .myth-a { display: block !important; }
+    .page { page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="top-left">
+    <a class="home-link" id="homeLink" href="./index.html?lang=hi" aria-label="Back to Home">← <span id="homeText">होम</span></a>
+    <span class="brand-title" id="brandTitle">BP देखभाल</span>
+  </div>
+  <div class="top-actions">
+    <button class="ctrl-btn" id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language">English</button>
+    <button class="ctrl-btn btn-aplus" id="aplusBtn" type="button" onclick="toggleAPlus()" aria-pressed="false" aria-label="Toggle larger text">A+</button>
+    <button class="ctrl-btn btn-menu" id="chapBtn" type="button" onclick="toggleDrawer()" aria-expanded="false" aria-controls="drawer" aria-label="Chapters">☰</button>
+  </div>
+</header>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="update-bar" id="updateBar" role="status" aria-live="polite">
+  <span id="updateText">नया अपडेट उपलब्ध है</span>
+  <button class="update-btn" id="updateBtn" type="button" onclick="applyUpdate()">Update Now</button>
+</div>
+
+<div class="drawer-backdrop" id="backdrop" onclick="toggleDrawer()"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
+  <h3><span id="tocTitle">अध्याय सूची</span><button class="drawer-close" type="button" onclick="toggleDrawer()" aria-label="Close">✕</button></h3>
+  <div id="tocList"></div>
+</aside>
+
+<main class="stage">
+  <div class="listen-bar hidden" id="listenBar">
+    <button class="listen-btn" id="listenBtn" type="button" onclick="toggleListen()">🔊 सुनें / Listen</button>
+    <span class="tts-hint" id="ttsHint">इस अध्याय को आवाज़ में सुनें</span>
+  </div>
+
+  <div class="book-card">
+    <!-- COVER -->
+    <section class="page cover-page active" data-toc-hi="मुखपृष्ठ (Cover)" data-toc-en="Cover" data-time="Cover">
+      <div class="cover-badge" id="coverBadge">✦ रोगी देखभाल गाइड</div>
+      <h1 class="cover-title" id="coverTitle">ब्लड प्रेशर देखभाल</h1>
+
+      <div class="cover-mascot-wrap">
+        <img class="dil-kumar-cover" src="./dil-kumar-mascot.png" alt="Dil Kumar, heart health guide mascot" width="114" height="114">
+      </div>
+      <div class="cover-mascot-caption" id="coverMascotCap">सही माप, कम नमक और नियमित दवा</div>
+      <p class="cover-subtitle" id="coverSub">हाई BP अक्सर बिना किसी लक्षण के दिल, दिमाग और किडनी को नुकसान पहुँचाता है — सही देखभाल से पूरा बचाव संभव है।</p>
+
+      <div class="page-prog-strip">
+        <div class="page-prog-meta"><span id="progMetaText0">0 / 6 अध्याय पढ़े</span><span id="progPct0">0%</span></div>
+        <div class="page-prog-track"><div class="page-prog-fill" id="progFill0" style="width:0%;"></div></div>
+      </div>
+
+      <div class="author-box">
+        <div class="author-name">Dr. Himanshu Parashar • Gajraj Hospital, Karnal</div>
+        <span class="read-time-pill" id="readTimePill">⏱️ ~5 मिनट पठन • 6 अध्याय</span>
+      </div>
+
+      <div class="cover-cta-group">
+        <button class="continue-btn" id="continueBtn" type="button" onclick="continueReading()">▶ जारी रखें</button>
+        <button class="start-btn" id="startBtn" type="button" onclick="goToPage(1)">गाइड पढ़ना शुरू करें →</button>
+      </div>
+
+      <div class="quick-jumps" aria-label="Quick chapter jumps">
+        <button class="qj-pill" type="button" onclick="goToPage(2)" id="qjMeasure">📏 सही माप व ज़ोन</button>
+        <button class="qj-pill" type="button" onclick="goToPage(3)" id="qjDiet">🥗 नमक व आहार</button>
+        <button class="qj-pill" type="button" onclick="goToPage(4)" id="qjMeds">💊 दवा व भ्रम</button>
+        <button class="qj-pill" type="button" onclick="goToPage(6)" id="qjEmerg">🚨 180/120</button>
+      </div>
+    </section>
+
+    <!-- CH 1: UNDERSTANDING HIGH BP -->
+    <section class="page" data-toc-hi="1. हाई BP क्या है?" data-toc-en="1. What is High BP?" data-time="1 min">
+      <div class="page-header">
+        <div><span class="chapter-pill" id="c1Pill">अध्याय 1</span><h2 class="page-title" id="c1Title">हाई ब्लड प्रेशर क्या होता है?</h2></div>
+        <span class="page-num-badge">1 / 6</span>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip"><div class="page-prog-meta"><span id="progMetaText1"></span><span id="progPct1"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="progFill1" style="width:17%;"></div></div></div>
+
+        <p class="lead-text" id="c1Lead">रक्तचाप (BP) वह दबाव है जो खून हमारी नसों (arteries) की दीवारों पर डालता है। <strong>ज्यादातर लोगों को हाई BP का कोई लक्षण नहीं दिखता</strong> — इसलिए इसे <strong>“Silent Killer”</strong> कहते हैं।</p>
+
+        <div class="bp-tabs" role="tablist">
+          <button class="bp-tab active" id="tabNums" type="button" role="tab" aria-selected="true" onclick="switchBpTab('nums')">2 नंबर समझें (Sys / Dia)</button>
+          <button class="bp-tab" id="tabOrg" type="button" role="tab" aria-selected="false" onclick="switchBpTab('org')">किन अंगों पर असर?</button>
+        </div>
+
+        <div class="bp-panel active" id="panelNums">
+          <div class="info-card card-accent">
+            <div class="svg-diagram">
+              <svg width="268" height="84" viewBox="0 0 268 84" role="img" aria-label="Systolic and diastolic blood pressure example 120 over 80">
+                <rect x="10" y="14" width="112" height="56" rx="14" fill="#FCECEB" stroke="#9E2B39" stroke-width="2"/>
+                <text x="66" y="39" text-anchor="middle" font-size="18" font-weight="800" fill="#7E202C">120</text>
+                <text x="66" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#271E1B" id="svgSysLbl">Systolic (ऊपर)</text>
+                <text x="134" y="49" text-anchor="middle" font-size="22" font-weight="800" fill="#6C5B54">/</text>
+                <rect x="146" y="14" width="112" height="56" rx="14" fill="#E8F2EE" stroke="#4F7B6C" stroke-width="2"/>
+                <text x="202" y="39" text-anchor="middle" font-size="18" font-weight="800" fill="#2A4C40">80</text>
+                <text x="202" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#271E1B" id="svgDiaLbl">Diastolic (नीचे)</text>
+              </svg>
+            </div>
+            <h4 id="numT">ऊपर (Systolic) और नीचे (Diastolic) का मतलब</h4>
+            <p id="numP"><strong>ऊपर वाला (Systolic):</strong> जब दिल धड़ककर खून बाहर पंप करता है तब का दबाव। <strong>नीचे वाला (Diastolic):</strong> जब दो धड़कनों के बीच दिल आराम करता है तब का दबाव। <strong>अधिकांश वयस्कों का लक्ष्य &lt;130/80 mmHg (सामान्य &lt;120/80) होता है।</strong></p>
+          </div>
+        </div>
+
+        <div class="bp-panel" id="panelOrg">
+          <div class="info-card card-sage">
+            <h4 id="orgT">लगातार हाई BP किन 4 मुख्य अंगों को प्रभावित करता है?</h4>
+            <ul class="bullet-list" id="orgL">
+              <li><strong>❤️ दिल (Heart):</strong> हार्ट अटैक, दिल का मोटा होना और हार्ट फेल्योर का खतरा</li>
+              <li><strong>🧠 दिमाग (Brain):</strong> लकवा (Stroke) और याददाश्त में कमी</li>
+              <li><strong>🫘 किडनी (Kidneys):</strong> गुर्दों की छलनी कमज़ोर होकर किडनी फेल्योर</li>
+              <li><strong>👁️ आँखें (Eyes):</strong> रेटिना की बारीक नसों को नुकसान और नज़र कमजोर होना</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dil-tip">
+          <div class="dil-tip-icon" aria-hidden="true">❤️</div>
+          <div>
+            <div class="dil-tip-title" id="tipT1">दिल कुमार की सलाह</div>
+            <div class="dil-tip-text" id="tip1">अच्छा महसूस होने या सिरदर्द न होने का मतलब यह नहीं कि BP ठीक है। <strong>जानने का एक ही तरीका है — नियमित माप!</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH 2: MEASURE CORRECTLY + INTERACTIVE BP CHECKER -->
+    <section class="page" data-toc-hi="2. सही BP माप व ज़ोन" data-toc-en="2. Measure & BP Zones" data-time="1 min">
+      <div class="page-header">
+        <div><span class="chapter-pill" id="c2Pill">अध्याय 2</span><h2 class="page-title" id="c2Title">घर पर सही BP कैसे मापें व लाइव चेक</h2></div>
+        <span class="page-num-badge">2 / 6</span>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip"><div class="page-prog-meta"><span id="progMetaText2"></span><span id="progPct2"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="progFill2" style="width:33%;"></div></div></div>
+
+        <div class="bp-box">
+          <h4 id="bBoxT">📊 अपनी BP रीडिंग तुरंत जांचें</h4>
+          <p class="bp-sub" id="bBoxSub">आपकी जाँच केवल आपके फ़ोन में निजी रूप से सेव होती है।</p>
+          <div class="bp-grid">
+            <div class="b-field"><label for="inSys" id="lblSys">ऊपर वाला — Systolic (mmHg)</label><input type="number" id="inSys" inputmode="numeric" min="60" max="260" placeholder="122"></div>
+            <div class="b-field"><label for="inDia" id="lblDia">नीचे वाला — Diastolic (mmHg)</label><input type="number" id="inDia" inputmode="numeric" min="40" max="160" placeholder="78"></div>
+          </div>
+          <div class="b-actions">
+            <button class="b-check-btn" type="button" onclick="checkBp()" id="btnCheckBp">✓ श्रेणी चेक व सेव करें</button>
+            <button class="b-wa-btn" type="button" onclick="shareBpWA()" id="btnWaBp">💬 WhatsApp पर भेजें</button>
+          </div>
+          <div class="zone-result" id="bpResult" role="status" aria-live="polite"></div>
+          <div class="b-log" id="bpLog"></div>
+        </div>
+
+        <div class="zone-list">
+          <div class="z-row ok"><span id="zr1L">🟢 सामान्य / बेहतर लक्ष्य</span><span class="z-val">&lt; 120 / 80</span></div>
+          <div class="z-row warn"><span id="zr2L">🟡 बढ़ा हुआ / बॉर्डरलाइन</span><span class="z-val">120–139 / 80–89</span></div>
+          <div class="z-row high"><span id="zr3L">🟠 हाई BP (डॉक्टर से दिखाएँ)</span><span class="z-val">140–179 / 90–119</span></div>
+          <div class="z-row danger"><span id="zr4L">🔴 आपातकाल (5 मिनट बाद दोबारा जांचें / 112)</span><span class="z-val" id="zr4V">≥ 180 या ≥ 120</span></div>
+        </div>
+
+        <div class="info-card">
+          <h4 id="mChkT">📏 सही माप के 6 नियम (टिक करके जाँचें)</h4>
+          <div class="grid-2" id="measureList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH 3: SALT, DASH & INDIAN DIET -->
+    <section class="page" data-toc-hi="3. नमक व भारतीय आहार" data-toc-en="3. Salt & DASH Diet" data-time="1 min">
+      <div class="page-header">
+        <div><span class="chapter-pill" id="c3Pill">अध्याय 3</span><h2 class="page-title" id="c3Title">नमक, DASH आहार और भारतीय रसोई</h2></div>
+        <span class="page-num-badge">3 / 6</span>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip"><div class="page-prog-meta"><span id="progMetaText3"></span><span id="progPct3"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="progFill3" style="width:50%;"></div></div></div>
+
+        <div class="grid-2">
+          <div class="info-card card-accent">
+            <h4 id="saltT">🧂 नमक घटाएँ — बड़ा असर</h4>
+            <p id="saltP">रोज़ कुल <strong>2 ग्राम सोडियम से कम (~आधा से 1 छोटा चम्मच नमक)</strong> लेने से ही BP में औसतन <strong>5–8 mmHg</strong> की गिरावट आ सकती है!</p>
+          </div>
+          <div class="info-card card-sage">
+            <h4 id="potT">🥬 DASH आहार (रंगीन थाली)</h4>
+            <p id="potP">हरी सब्ज़ियाँ, दाल, कम वसा वाला दही, फल व साबुत अनाज BP को प्राकृतिक रूप से संतुलित रखते हैं। <em>(किडनी रोग में पोटेशियम सीमा डॉक्टर से पूछें।)</em></p>
+          </div>
+        </div>
+
+        <table class="clean-table" aria-label="BP Indian food swaps">
+          <thead>
+            <tr><th class="th-bad" id="thAvoid">कम करें / बचें (Hidden Salt)</th><th class="th-good" id="thBetter">बेहतर विकल्प (BP-Friendly)</th></tr>
+          </thead>
+          <tbody id="dietRows"></tbody>
+        </table>
+
+        <div class="med-alert" id="saltSubAlert"><strong>⚠️ सेंधा / लो-सोडियम नमक सावधानी:</strong> काला/सेंधा नमक में भी सोडियम होता है, और पोटेशियम वाले “लो-सोडियम नमक” को किडनी रोग या Telmisartan/Ramipril जैसी दवा के साथ बिना पूछे न लें।</div>
+      </div>
+    </section>
+
+    <!-- CH 4: MEDICINES & MYTHS -->
+    <section class="page" data-toc-hi="4. दवा नियम व भ्रम" data-toc-en="4. Medicines & Myths" data-time="1 min">
+      <div class="page-header">
+        <div><span class="chapter-pill" id="c4Pill">अध्याय 4</span><h2 class="page-title" id="c4Title">BP की दवाइयाँ और 4 आम भ्रम</h2></div>
+        <span class="page-num-badge">4 / 6</span>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip"><div class="page-prog-meta"><span id="progMetaText4"></span><span id="progPct4"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="progFill4" style="width:67%;"></div></div></div>
+
+        <div class="med-grid">
+          <div class="med-card"><h5 id="m1T">ARB / ACEi</h5><div class="ex">Telmisartan, Olmesartan, Ramipril</div><p id="m1P">नसों को आराम देती है और दिल व किडनी दोनों की सुरक्षा करती है।</p></div>
+          <div class="med-card"><h5 id="m2T">Calcium Channel Blocker</h5><div class="ex">Amlodipine, Cilnidipine</div><p id="m2P">रक्त नलिकाओं को चौड़ा कर BP नीचे लाती है। हल्की टखनों की सूजन दिखे तो डॉक्टर को बताएँ।</p></div>
+          <div class="med-card sage-top"><h5 id="m3T">Diuretic (पानी की दवा)</h5><div class="ex">Chlorthalidone, Indapamide</div><p id="m3P">अतिरिक्त नमक व पानी बाहर निकालती है। अक्सर सुबह लेना बेहतर रहता है।</p></div>
+          <div class="med-card sage-top"><h5 id="m4T">Beta-Blocker</h5><div class="ex">Metoprolol, Bisoprolol, Nebivolol</div><p id="m4P">हार्ट अटैक के बाद, तेज़ धड़कन या हार्ट फेल्योर वाले मरीज़ों में खास उपयोगी।</p></div>
+        </div>
+
+        <h4 id="mythHeading" style="font-size:0.98rem;font-weight:800;color:var(--hero-a);">💬 टैप करके सच जानें (Myths vs Facts)</h4>
+        <div class="myth-grid" id="mythGrid"></div>
+
+        <div class="med-alert" id="medWarn"><strong>🚫 अचानक दवा बंद न करें:</strong> BP की दवा खुद छोड़ने से <strong>Rebound BP Spike</strong> होकर ब्रेन स्ट्रोक या हार्ट अटैक का खतरा बढ़ सकता है। बिना पूछे दर्द की गोलियाँ (Ibuprofen, Diclofenac, Nimesulide) भी न लें — ये BP बढ़ाती हैं।</div>
+
+        <a class="cross-link-card" id="linkTracker" href="./tracker.html?lang=hi">
+          <span id="c4TrackTxt">📋 रोज़ की दवाएँ और BP लॉग यहाँ रखें (Daily Tracker)</span><span>→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CH 5: LIFESTYLE THAT LOWERS BP -->
+    <section class="page" data-toc-hi="5. जीवनशैली से कंट्रोल" data-toc-en="5. Lifestyle Habits" data-time="1 min">
+      <div class="page-header">
+        <div><span class="chapter-pill" id="c5Pill">अध्याय 5</span><h2 class="page-title" id="c5Title">4 आदतें जो प्राकृतिक रूप से BP घटाती हैं</h2></div>
+        <span class="page-num-badge">5 / 6</span>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip"><div class="page-prog-meta"><span id="progMetaText5"></span><span id="progPct5"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="progFill5" style="width:83%;"></div></div></div>
+
+        <div class="grid-2">
+          <div class="info-card card-sage"><h4 id="ls1T">🚶 तेज़ वॉक (30 मिनट/दिन)</h4><p id="ls1P">हफ़्ते में कम से कम 5 दिन 30 मिनट तेज़ वॉक या साइकिलिंग से सिस्टोलिक BP लगभग <strong>5–8 mmHg</strong> घट सकता है।</p></div>
+          <div class="info-card card-accent"><h4 id="ls2T">⚖️ 5–10% वज़न घटाएँ</h4><p id="ls2P">यदि वज़न अधिक है, तो हर 1 kg वज़न कम होने पर BP करीब <strong>1 mmHg</strong> तक नीचे आता है।</p></div>
+          <div class="info-card"><h4 id="ls3T">😴 गहरी नींद व तनाव नियंत्रण</h4><p id="ls3P">7–8 घंटे नींद लें और रोज़ 10 मिनट धीमी सांस / प्राणायाम करें। तेज़ खर्राटे व दिन में झपकी आए तो <strong>Sleep Apnea</strong> की जांच करवाएँ।</p></div>
+          <div class="info-card"><h4 id="ls4T">🚭 तम्बाकू छोड़ें, शराब सीमित करें</h4><p id="ls4P">हर सिगरेट/बीड़ी तुरंत BP और धड़कन बढ़ाती है। तम्बाकू पूरी तरह छोड़ें और शराब से बचें।</p></div>
+        </div>
+
+        <div class="dil-tip">
+          <div class="dil-tip-icon" aria-hidden="true">☀️</div>
+          <div>
+            <div class="dil-tip-title" id="tipT5">दिल कुमार की सलाह</div>
+            <div class="dil-tip-text" id="tip5">सर्दियों में सुबह-सुबह ठंड के कारण BP थोड़ा बढ़ सकता है — सुबह की दवा समय पर लें और गर्म कपड़े पहनकर ही बाहर टहलें।</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH 6: EMERGENCY & FOLLOW-UP -->
+    <section class="page" data-toc-hi="6. आपातकाल व OPD तैयारी" data-toc-en="6. Emergency & OPD" data-time="1 min">
+      <div class="page-header">
+        <div><span class="chapter-pill" id="c6Pill">अध्याय 6</span><h2 class="page-title" id="c6Title">आपातकाल (180/120 व BE-FAST) व OPD तैयारी</h2></div>
+        <span class="page-num-badge">6 / 6</span>
+      </div>
+      <div class="page-body">
+        <div class="page-prog-strip"><div class="page-prog-meta"><span id="progMetaText6"></span><span id="progPct6"></span></div><div class="page-prog-track"><div class="page-prog-fill" id="progFill6" style="width:100%;"></div></div></div>
+
+        <div class="alert-banner">
+          <h4 id="emT">🚨 तुरंत अस्पताल जाएँ यदि BP ≥ 180/120 हो या ये लक्षण दिखें:</h4>
+          <ul class="bullet-list" id="emL"></ul>
+        </div>
+
+        <div class="amb-emerg-box">
+          <div class="amb-emerg-title" id="ambTitle">तुरंत एम्बुलेंस या आपातकाल कॉल करें</div>
+          <div class="amb-btn-row">
+            <a class="amb-call-btn" href="tel:112" id="btnCall112">🚑 112 कॉल करें</a>
+            <a class="amb-call-btn" href="tel:108" id="btnCall108">🚑 108 एम्बुलेंस</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h4 id="opdT">📋 अगले BP चेकअप पर साथ लाएँ</h4>
+          <div class="grid-2" id="opdList"></div>
+        </div>
+
+        <div class="back-credentials-card">
+          <div class="doc-head">Dr. Himanshu Parashar</div>
+          <div class="doc-sub">MBBS, MD (Medicine), DrNB (Cardiology) • MCSI • MACC • HMC: HN-22695</div>
+          <div class="doc-sub doc-affil">Gajraj Hospital, Karnal (24×7 Cath Lab & Emergency)</div>
+          <div class="doc-sub" id="docAddr">Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001 • सोमवार – शनिवार</div>
+          <div class="doc-phones">
+            <span>📞 OPD: <a href="tel:8901431430">890-143-1430</a></span>
+            <span>🚑 Emergency: <a href="tel:112">112</a> / <a href="tel:108">108</a></span>
+          </div>
+        </div>
+
+        <div class="page-contact-footer">
+          <a class="contact-dr-btn" id="waLinkDoc" href="https://wa.me/918901431430" target="_blank" rel="noopener noreferrer">
+            <span id="waDocLbl">💬 WhatsApp पर डॉक्टर से संपर्क करें</span>
+            <span class="phone-pill">890-143-1430</span>
+          </a>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-whatsapp" type="button" onclick="shareGuideWA()" id="btnShareGuide">📤 परिवार को भेजें</button>
+          <button class="btn-print" type="button" onclick="window.print()" id="btnPrint">🖨️ प्रिंट / PDF</button>
+          <a class="btn-home-end" id="endHomeLink" href="./index.html?lang=hi">← होम / Home</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<nav class="bottom-nav" aria-label="Guide page navigation">
+  <button class="nav-btn" id="prevBtn" type="button" onclick="changePage(-1)">← पिछला</button>
+  <span class="page-indicator" id="pageIndicator">कवर</span>
+  <button class="nav-btn primary-next" id="nextBtn" type="button" onclick="changePage(1)">अगला →</button>
+</nav>
+
+<script>
+  const PREFS_KEY = 'dk_light_prefs';
+  const LAST_KEY = 'dk_bp_last_page';
+  const VISITED_KEY = 'dk_bp_visited';
+  const CHECKS_KEY = 'dk_bp_checks_v1';
+  const MEASURE_KEY = 'dk_bp_measure_v1';
+  const OPD_KEY = 'dk_bp_opd_v1';
+
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const totalChapters = pages.length - 1;
+  let currentPage = 0, currentLang = 'hi', aPlusOn = false, speaking = false;
+  let visited = loadJson(VISITED_KEY, []);
+  let measureDone = loadJson(MEASURE_KEY, {});
+  let opdDone = loadJson(OPD_KEY, {});
+  let waitingWorker = null, swReg = null;
+
+  const measureItems = [
+    { key: 'rest', hi: 'मापने से पहले 5 मिनट शांत बैठें', en: 'Sit quietly for 5 minutes first' },
+    { key: 'bladder', hi: 'पेशाब करके आएँ (Empty bladder)', en: 'Empty your bladder before checking' },
+    { key: 'cuff', hi: 'नंगी बाँह पर सही आकार का कफ़ बाँधें', en: 'Place right-size cuff on bare arm' },
+    { key: 'heart', hi: 'बाँह दिल की ऊँचाई पर टिकाएँ', en: 'Rest arm supported at heart level' },
+    { key: 'feet', hi: 'पैर ज़मीन पर सीधे, पीठ सहारे पर', en: 'Feet flat on floor, back supported' },
+    { key: 'nocaf', hi: '30 मिनट पहले चाय/कॉफ़ी/तम्बाकू नहीं', en: 'No tea, coffee, or tobacco for 30 min' }
+  ];
+
+  const opdItems = [
+    { key: 'log', hi: 'पिछले 7 दिनों का सुबह-शाम BP लॉग', en: 'Last 7 days morning/evening BP log' },
+    { key: 'strips', hi: 'सभी चालू दवाओं के पत्ते', en: 'All current medicine strips' },
+    { key: 'device', hi: 'घर वाली BP मशीन (जांच के लिए)', en: 'Your home BP monitor (for calibration)' },
+    { key: 'labs', hi: 'क्रिएटिनिन, यूरिन, शुगर, लिपिड रिपोर्ट', en: 'Creatinine, urine, sugar & lipid reports' }
+  ];
+
+  const i18n = {
+    hi: {
+      homeText: 'होम', brandTitle: 'BP देखभाल', langBtn: 'English', updateText: 'नया अपडेट उपलब्ध है', tocTitle: 'अध्याय सूची',
+      listenStart: '🔊 सुनें / Listen', listenStop: '⏹ रोकें / Stop', ttsHint: 'इस अध्याय को आवाज़ में सुनें',
+      coverBadge: '✦ रोगी देखभाल गाइड', coverTitle: 'ब्लड प्रेशर देखभाल', coverMascotCap: 'सही माप, कम नमक और नियमित दवा',
+      coverSub: 'हाई BP अक्सर बिना किसी लक्षण के दिल, दिमाग और किडनी को नुकसान पहुँचाता है — सही देखभाल से पूरा बचाव संभव है।',
+      readTimePill: '⏱️ ~5 मिनट पठन • 6 अध्याय', startBtn: 'गाइड पढ़ना शुरू करें →', continuePrefix: '▶ जारी रखें: अध्याय ',
+      qjMeasure: '📏 सही माप व ज़ोन', qjDiet: '🥗 नमक व आहार', qjMeds: '💊 दवा व भ्रम', qjEmerg: '🚨 180/120',
+      prev: '← पिछला', next: 'अगला →', coverInd: 'कवर', pageInd: 'अध्याय ',
+      progTxt: (n, t) => `${n} / ${t} अध्याय पढ़े`,
+      c1Pill: 'अध्याय 1', c1Title: 'हाई ब्लड प्रेशर क्या होता है?',
+      c1Lead: 'रक्तचाप (BP) वह दबाव है जो खून हमारी नसों (arteries) की दीवारों पर डालता है। <strong>ज्यादातर लोगों को हाई BP का कोई लक्षण नहीं दिखता</strong> — इसलिए इसे <strong>“Silent Killer”</strong> कहते हैं।',
+      tabNums: '2 नंबर समझें (Sys / Dia)', tabOrg: 'किन अंगों पर असर?',
+      svgSysLbl: 'Systolic (ऊपर)', svgDiaLbl: 'Diastolic (नीचे)',
+      numT: 'ऊपर (Systolic) और नीचे (Diastolic) का मतलब',
+      numP: '<strong>ऊपर वाला (Systolic):</strong> जब दिल धड़ककर खून बाहर पंप करता है तब का दबाव। <strong>नीचे वाला (Diastolic):</strong> जब दो धड़कनों के बीच दिल आराम करता है तब का दबाव। <strong>अधिकांश वयस्कों का लक्ष्य &lt;130/80 mmHg (सामान्य &lt;120/80) होता है।</strong>',
+      orgT: 'लगातार हाई BP किन 4 मुख्य अंगों को प्रभावित करता है?',
+      orgL: ['<strong>❤️ दिल (Heart):</strong> हार्ट अटैक, दिल का मोटा होना और हार्ट फेल्योर का खतरा', '<strong>🧠 दिमाग (Brain):</strong> लकवा (Stroke) और याददाश्त में कमी', '<strong>🫘 किडनी (Kidneys):</strong> गुर्दों की छलनी कमज़ोर होकर किडनी फेल्योर', '<strong>👁️ आँखें (Eyes):</strong> रेटिना की बारीक नसों को नुकसान और नज़र कमजोर होना'],
+      tipT1: 'दिल कुमार की सलाह', tip1: 'अच्छा महसूस होने या सिरदर्द न होने का मतलब यह नहीं कि BP ठीक है। <strong>जानने का एक ही तरीका है — नियमित माप!</strong>',
+      c2Pill: 'अध्याय 2', c2Title: 'घर पर सही BP कैसे मापें व लाइव चेक',
+      bBoxT: '📊 अपनी BP रीडिंग तुरंत जांचें', bBoxSub: 'आपकी जाँच केवल आपके फ़ोन में निजी रूप से सेव होती है।',
+      lblSys: 'ऊपर वाला — Systolic (mmHg)', lblDia: 'नीचे वाला — Diastolic (mmHg)',
+      btnCheckBp: '✓ श्रेणी चेक व सेव करें', btnWaBp: '💬 WhatsApp पर भेजें',
+      zr1L: '🟢 सामान्य / बेहतर लक्ष्य', zr2L: '🟡 बढ़ा हुआ / बॉर्डरलाइन', zr3L: '🟠 हाई BP (डॉक्टर से दिखाएँ)', zr4L: '🔴 आपातकाल (5 मिनट बाद दोबारा जांचें / 112)',
+      mChkT: '📏 सही माप के 6 नियम (टिक करके जाँचें)',
+      c3Pill: 'अध्याय 3', c3Title: 'नमक, DASH आहार और भारतीय रसोई',
+      saltT: '🧂 नमक घटाएँ — बड़ा असर', saltP: 'रोज़ कुल <strong>2 ग्राम सोडियम से कम (~आधा से 1 छोटा चम्मच नमक)</strong> लेने से ही BP में औसतन <strong>5–8 mmHg</strong> की गिरावट आ सकती है!',
+      potT: '🥬 DASH आहार (रंगीन थाली)', potP: 'हरी सब्ज़ियाँ, दाल, कम वसा वाला दही, फल व साबुत अनाज BP को प्राकृतिक रूप से संतुलित रखते हैं। <em>(किडनी रोग में पोटेशियम सीमा डॉक्टर से पूछें।)</em>',
+      thAvoid: 'कम करें / बचें (Hidden Salt)', thBetter: 'बेहतर विकल्प (BP-Friendly)',
+      dietRows: [
+        ['अचार, पापड़, चटनी, नमकीन व चिप्स', 'नींबू, भुना जीरा, धनिया, अदरक, लहसुन'],
+        ['इंस्टेंट नूडल्स, पैकेज्ड सूप, सॉस', 'घर की बनी कम नमक सब्ज़ी, दाल, पोहा'],
+        ['सलाद, दही व खाने पर ऊपर से नमक', 'बिना ऊपर से नमक के ताज़ा सलाद व दही'],
+        ['बेकरी बिस्कुट, चीज़, प्रोसेस्ड स्नैक्स', 'बिना नमक के भुने चने, मखाना व फल']
+      ],
+      saltSubAlert: '<strong>⚠️ सेंधा / लो-सोडियम नमक सावधानी:</strong> काला/सेंधा नमक में भी सोडियम होता है, और पोटेशियम वाले “लो-सोडियम नमक” को किडनी रोग या Telmisartan/Ramipril जैसी दवा के साथ बिना पूछे न लें।',
+      c4Pill: 'अध्याय 4', c4Title: 'BP की दवाइयाँ और 4 आम भ्रम',
+      m1T: 'ARB / ACEi', m1P: 'नसों को आराम देती है और दिल व किडनी दोनों की सुरक्षा करती है।',
+      m2T: 'Calcium Channel Blocker', m2P: 'रक्त नलिकाओं को चौड़ा कर BP नीचे लाती है। हल्की टखनों की सूजन दिखे तो डॉक्टर को बताएँ।',
+      m3T: 'Diuretic (पानी की दवा)', m3P: 'अतिरिक्त नमक व पानी बाहर निकालती है। अक्सर सुबह लेना बेहतर रहता है।',
+      m4T: 'Beta-Blocker', m4P: 'हार्ट अटैक के बाद, तेज़ धड़कन या हार्ट फेल्योर वाले मरीज़ों में खास उपयोगी।',
+      mythHeading: '💬 टैप करके सच जानें (Myths vs Facts)',
+      myths: [
+        ['भ्रम 1', 'BP सामान्य आ जाए तो दवा बंद कर दें?', 'नहीं! BP सामान्य इसलिए है क्योंकि दवा काम कर रही है। बंद करते ही यह फिर से बढ़ जाएगा।'],
+        ['भ्रम 2', 'सिरदर्द नहीं है तो BP कंट्रोल है?', 'बिल्कुल नहीं। 80%+ मामलों में हाई BP चुपचाप रहता है — केवल मशीन से मापकर ही पता चलता है।'],
+        ['भ्रम 3', 'BP की दवा की “आदत” लग जाती है?', 'यह आदत नहीं, दिल और दिमाग की सुरक्षा कवच है — जैसे नज़र कमज़ोर होने पर चश्मा पहनना।'],
+        ['भ्रम 4', 'क्या सिर्फ़ नींबू या लहसुन से BP ठीक होगा?', 'ये अच्छे सहायक आहार हो सकते हैं, लेकिन तय खुराक की दवा का विकल्प कभी नहीं हैं।']
+      ],
+      medWarn: '<strong>🚫 अचानक दवा बंद न करें:</strong> BP की दवा खुद छोड़ने से <strong>Rebound BP Spike</strong> होकर ब्रेन स्ट्रोक या हार्ट अटैक का खतरा बढ़ सकता है। बिना पूछे दर्द की गोलियाँ (Ibuprofen, Diclofenac, Nimesulide) भी न लें — ये BP बढ़ाती हैं।',
+      c4TrackTxt: '📋 रोज़ की दवाएँ और BP लॉग यहाँ रखें (Daily Tracker)',
+      c5Pill: 'अध्याय 5', c5Title: '4 आदतें जो प्राकृतिक रूप से BP घटाती हैं',
+      ls1T: '🚶 तेज़ वॉक (30 मिनट/दिन)', ls1P: 'हफ़्ते में कम से कम 5 दिन 30 मिनट तेज़ वॉक या साइकिलिंग से सिस्टोलिक BP लगभग <strong>5–8 mmHg</strong> घट सकता है।',
+      ls2T: '⚖️ 5–10% वज़न घटाएँ', ls2P: 'यदि वज़न अधिक है, तो हर 1 kg वज़न कम होने पर BP करीब <strong>1 mmHg</strong> तक नीचे आता है।',
+      ls3T: '😴 गहरी नींद व तनाव नियंत्रण', ls3P: '7–8 घंटे नींद लें और रोज़ 10 मिनट धीमी सांस / प्राणायाम करें। तेज़ खर्राटे व दिन में झपकी आए तो <strong>Sleep Apnea</strong> की जांच करवाएँ।',
+      ls4T: '🚭 तम्बाकू छोड़ें, शराब सीमित करें', ls4P: 'हर सिगरेट/बीड़ी तुरंत BP और धड़कन बढ़ाती है। तम्बाकू पूरी तरह छोड़ें और शराब से बचें।',
+      tipT5: 'दिल कुमार की सलाह', tip5: 'सर्दियों में सुबह-सुबह ठंड के कारण BP थोड़ा बढ़ सकता है — सुबह की दवा समय पर लें और गर्म कपड़े पहनकर ही बाहर टहलें।',
+      c6Pill: 'अध्याय 6', c6Title: 'आपातकाल (180/120 व BE-FAST) व OPD तैयारी',
+      emT: '🚨 तुरंत अस्पताल जाएँ यदि BP ≥ 180/120 हो या ये लक्षण दिखें:',
+      emL: ['सीने में दर्द, भारीपन, सांस फूलना या पसीना आना', '<strong>BE-FAST (लकवे के संकेत):</strong> चेहरा टेढ़ा होना, एक हाथ में कमज़ोरी, बोलने में लड़खड़ाहट या आँखों के आगे धुँधलापन', 'अचानक तेज़ सिरदर्द, चक्कर, उल्टी या बेहोशी'],
+      ambTitle: 'तुरंत एम्बुलेंस या आपातकाल कॉल करें', btnCall112: '🚑 112 कॉल करें', btnCall108: '🚑 108 एम्बुलेंस',
+      opdT: '📋 अगले BP चेकअप पर साथ लाएँ',
+      docAddr: 'Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001 • सोमवार – शनिवार',
+      waDocLbl: '💬 WhatsApp पर डॉक्टर से संपर्क करें', btnShareGuide: '📤 परिवार को भेजें', btnPrint: '🖨️ प्रिंट / PDF',
+      shareGuideMsg: 'ब्लड प्रेशर देखभाल गाइड (Dr. Himanshu Parashar, Karnal) — सही BP माप, लाइव चेक, भारतीय नमक विकल्प व दवा नियम:\nhttps://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/bp.html?lang=hi',
+      errInvalid: 'कृपया सही Systolic (60–260) और Diastolic (40–160) मान भरें।',
+      catOk: '🟢 सामान्य / बेहतर BP', catOkSub: 'बहुत बढ़िया! अपनी नियमित दवा, कम नमक और वॉक जारी रखें।',
+      catWarn: '🟡 बढ़ा हुआ / बॉर्डरलाइन BP', catWarnSub: 'नमक व तनाव कम करें, रोज़ सुबह-शाम 1 हफ्ता BP नोट करें और OPD में दिखाएँ।',
+      catHigh: '🟠 हाई BP (Stage 2)', catHighSub: 'खुद दवा बंद या दोगुनी न करें — इस सप्ताह 890-143-1430 पर संपर्क कर परामर्श लें।',
+      catDanger: '🔴 गंभीर हाई BP (≥ 180 या ≥ 120)', catDangerSub: '5 मिनट शांत बैठकर दोबारा जांचें। यदि फिर इतना ही आए या सीने में दर्द/कमज़ोरी/धुँधलापन हो तो तुरंत 112 / 108 कॉल करें!',
+      cOk: 'सामान्य', cWarn: 'बॉर्डरलाइन', cHigh: 'हाई BP', cDanger: 'तुरंत'
+    },
+    en: {
+      homeText: 'Home', brandTitle: 'BP Care', langBtn: 'हिंदी', updateText: 'New update available', tocTitle: 'Chapters',
+      listenStart: '🔊 Listen / सुनें', listenStop: '⏹ Stop / रोकें', ttsHint: 'Listen to this chapter aloud',
+      coverBadge: '✦ Patient Care Guide', coverTitle: 'Blood Pressure Care', coverMascotCap: 'Right Measurement, Less Salt & Daily Meds',
+      coverSub: 'High BP often harms the heart, brain & kidneys silently — the right daily habits keep you protected.',
+      readTimePill: '⏱️ ~5 min read • 6 Chapters', startBtn: 'Start Reading Guide →', continuePrefix: '▶ Continue from Chapter ',
+      qjMeasure: '📏 Measure & Zones', qjDiet: '🥗 Salt & DASH', qjMeds: '💊 Meds & Myths', qjEmerg: '🚨 180/120',
+      prev: '← Prev', next: 'Next →', coverInd: 'Cover', pageInd: 'Ch ',
+      progTxt: (n, t) => `${n} / ${t} chapters read`,
+      c1Pill: 'Chapter 1', c1Title: 'What is High Blood Pressure?',
+      c1Lead: 'Blood pressure (BP) is the force of blood pushing against artery walls. <strong>Most people have zero symptoms</strong> — which is why it is called a <strong>“Silent Killer.”</strong>',
+      tabNums: '2 Numbers (Sys / Dia)', tabOrg: 'Organs Affected',
+      svgSysLbl: 'Systolic (Top)', svgDiaLbl: 'Diastolic (Bottom)',
+      numT: 'Understanding Top (Systolic) & Bottom (Diastolic)',
+      numP: '<strong>Top (Systolic):</strong> Pressure when the heart pumps blood out. <strong>Bottom (Diastolic):</strong> Pressure when the heart relaxes between beats. <strong>Target for most adults is &lt;130/80 mmHg (optimal &lt;120/80).</strong>',
+      orgT: '4 Vital Organs Harmed by Uncontrolled High BP',
+      orgL: ['<strong>❤️ Heart:</strong> Heart attack, thickened heart wall & heart failure', '<strong>🧠 Brain:</strong> Stroke (paralysis) & memory decline', '<strong>🫘 Kidneys:</strong> Progressive kidney damage / CKD', '<strong>👁️ Eyes:</strong> Damaged retinal vessels & blurred vision'],
+      tipT1: 'Dil Kumar’s Tip', tip1: 'Feeling fine or having no headache does NOT mean BP is normal. <strong>Checking is the only way to know!</strong>',
+      c2Pill: 'Chapter 2', c2Title: 'Measure Correctly & Check BP Zone',
+      bBoxT: '📊 Check Your BP Reading Instantly', bBoxSub: 'Saved privately on your phone only.',
+      lblSys: 'Top — Systolic (mmHg)', lblDia: 'Bottom — Diastolic (mmHg)',
+      btnCheckBp: '✓ Check & Save', btnWaBp: '💬 Share on WhatsApp',
+      zr1L: '🟢 Normal / Optimal Target', zr2L: '🟡 Elevated / Borderline', zr3L: '🟠 High BP (See Doctor)', zr4L: '🔴 Crisis (Recheck in 5 min / Call 112)', zr4V: '≥ 180 or ≥ 120',
+      mChkT: '📏 6 Rules for Accurate Home BP (Tap to tick)',
+      c3Pill: 'Chapter 3', c3Title: 'Salt, DASH Diet & Indian Kitchen Swaps',
+      saltT: '🧂 Cut Salt — Big Impact', saltP: 'Keeping sodium <strong>under 2 g/day (~½ to 1 tsp total salt)</strong> alone can lower BP by <strong>5–8 mmHg</strong>!',
+      potT: '🥬 DASH Plate (Colourful Foods)', potP: 'Green veggies, dal, low-fat curd, fruits & whole grains naturally lower BP. <em>(Ask your doctor about potassium if you have kidney disease.)</em>',
+      thAvoid: 'Limit / Avoid (Hidden Salt)', thBetter: 'Smart Swaps (BP-Friendly)',
+      dietRows: [
+        ['Pickles (achaar), papad, chutney, chips', 'Lemon, roasted jeera, coriander, ginger, garlic'],
+        ['Instant noodles, packet soups, sauces', 'Homemade low-salt sabzi, dal, poha'],
+        ['Extra salt sprinkled on salad, curd, dal', 'Fresh salad & curd without table salt'],
+        ['Bakery biscuits, cheese, salted snacks', 'Unsalted roasted chana, makhana & fruit']
+      ],
+      saltSubAlert: '<strong>⚠️ Salt Substitute Caution:</strong> Rock/pink salt still contains sodium, and potassium-based “low-sodium salt” should not be used without asking if you have kidney disease or take Telmisartan/Ramipril.',
+      c4Pill: 'Chapter 4', c4Title: 'BP Medicine Classes & 4 Common Myths',
+      m1T: 'ARB / ACEi', m1P: 'Relaxes blood vessels and protects both the heart and kidneys.',
+      m2T: 'Calcium Channel Blocker', m2P: 'Widens arteries to lower BP. Tell your doctor if mild ankle swelling appears.',
+      m3T: 'Diuretic (Water Pill)', m3P: 'Helps flush excess salt & water. Usually best taken in the morning.',
+      m4T: 'Beta-Blocker', m4P: 'Especially valuable after a heart attack, fast pulse, or heart failure.',
+      mythHeading: '💬 Tap to Reveal Facts (Myths vs Facts)',
+      myths: [
+        ['Myth 1', 'Stop BP tablets once BP is normal?', 'No! BP is normal because the medicine is working. Stopping lets BP climb right back up.'],
+        ['Myth 2', 'No headache means BP is controlled?', 'False. Over 80% of high BP has zero symptoms — only a cuff reading tells the truth.'],
+        ['Myth 3', 'BP tablets cause “addiction”?', 'Not addiction — protection for heart & brain, just like wearing glasses for weak eyesight.'],
+        ['Myth 4', 'Can lemon or garlic replace BP meds?', 'Healthy foods help support BP, but never replace prescribed medicines.']
+      ],
+      medWarn: '<strong>🚫 Never Stop Abruptly:</strong> Stopping BP pills suddenly can cause a dangerous <strong>rebound spike</strong> (stroke or heart attack risk). Avoid OTC painkillers (Ibuprofen, Diclofenac, Nimesulide) — they raise BP.',
+      c4TrackTxt: '📋 Keep daily meds & BP log here (Daily Tracker)',
+      c5Pill: 'Chapter 5', c5Title: '4 Daily Habits That Lower BP',
+      ls1T: '🚶 Brisk Walk (30 min/day)', ls1P: '30 min brisk walking at least 5 days/week lowers systolic BP by about <strong>5–8 mmHg</strong>.',
+      ls2T: '⚖️ Lose 5–10% Weight', ls2P: 'If overweight, every 1 kg lost lowers BP by roughly <strong>1 mmHg</strong>.',
+      ls3T: '😴 Quality Sleep & Stress Care', ls3P: 'Aim for 7–8 hrs sleep and 10 min slow breathing daily. Loud snoring + daytime sleepiness may signal <strong>sleep apnea</strong>.',
+      ls4T: '🚭 Quit Tobacco, Limit Alcohol', ls4P: 'Every cigarette/bidi spikes BP & heart rate right away. Quit tobacco completely and avoid alcohol.',
+      tipT5: 'Dil Kumar’s Tip', tip5: 'Cold winter mornings can nudge BP higher — take morning meds on time and dress warmly before early walks.',
+      c6Pill: 'Chapter 6', c6Title: 'Emergency (180/120 & BE-FAST) & OPD Prep',
+      emT: '🚨 Go to Hospital Immediately If BP ≥ 180/120 or You Notice:',
+      emL: ['Chest pain, pressure, shortness of breath, or sweating', '<strong>BE-FAST (Stroke signs):</strong> Face drooping, arm weakness, slurred speech, or sudden vision loss', 'Sudden severe headache, dizziness, vomiting, or fainting'],
+      ambTitle: 'Call Ambulance / Emergency Now', btnCall112: '🚑 Call 112', btnCall108: '🚑 Ambulance 108',
+      opdT: '📋 Bring to Your BP Follow-Up Visit',
+      docAddr: 'Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001 • Mon – Sat',
+      waDocLbl: '💬 Contact Dr. Himanshu Parashar', btnShareGuide: '📤 Share with Family', btnPrint: '🖨️ Print / PDF',
+      shareGuideMsg: 'Blood Pressure Care Guide (Dr. Himanshu Parashar, Karnal) — home BP measurement, instant zone check, low-salt Indian swaps & medicine rules:\nhttps://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/bp.html?lang=en',
+      errInvalid: 'Please enter valid Systolic (60–260) and Diastolic (40–160) values.',
+      catOk: '🟢 Normal / Target BP', catOkSub: 'Great work! Keep up your medicines, low salt, and daily walk.',
+      catWarn: '🟡 Elevated / Borderline BP', catWarnSub: 'Ease back on salt & stress, log morning/evening BP for 1 week, and discuss at OPD.',
+      catHigh: '🟠 High BP (Stage 2)', catHighSub: 'Do not skip or double doses yourself — contact 890-143-1430 this week to review.',
+      catDanger: '🔴 Hypertensive Crisis (≥ 180 or ≥ 120)', catDangerSub: 'Rest 5 min and recheck. If still ≥ 180/120 or any chest pain/weakness/vision change, call 112 / 108 immediately!',
+      cOk: 'Normal', cWarn: 'Borderline', cHigh: 'High BP', cDanger: 'Urgent'
+    }
+  };
+
+  function loadJson(k, f) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch (e) { return f; } }
+  function saveJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function savePrefs() { saveJson(PREFS_KEY, { lang: currentLang, aPlusOn }); }
+  function syncUrlLang() { try { const u = new URL(window.location.href); u.searchParams.set('lang', currentLang); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {} }
+
+  function updateProgressUI() {
+    const count = [...new Set(visited.filter(n => n >= 1 && n <= totalChapters))].length;
+    const pct = Math.round((count / totalChapters) * 100);
+    const txt = i18n[currentLang].progTxt(count, totalChapters);
+    for (let i = 0; i <= totalChapters; i++) {
+      const m = document.getElementById('progMetaText' + i);
+      const p = document.getElementById('progPct' + i);
+      const f = document.getElementById('progFill' + i);
+      if (m) m.textContent = txt;
+      if (p) p.textContent = pct + '%';
+      if (f) f.style.width = (i === 0 ? pct : Math.max(pct, Math.round((i / totalChapters) * 100))) + '%';
+    }
+    const last = parseInt(localStorage.getItem(LAST_KEY) || '0', 10);
+    const cBtn = document.getElementById('continueBtn');
+    if (last >= 1 && last <= totalChapters) { cBtn.textContent = i18n[currentLang].continuePrefix + last; cBtn.classList.add('show'); }
+    else cBtn.classList.remove('show');
+  }
+
+  function buildToc() {
+    const list = document.getElementById('tocList');
+    list.innerHTML = '';
+    pages.forEach((pg, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toc-item' + (idx === currentPage ? ' active' : '') + (visited.includes(idx) ? ' visited' : '');
+      const lbl = currentLang === 'hi' ? pg.dataset.tocHi : pg.dataset.tocEn;
+      const chk = idx > 0 ? (visited.includes(idx) ? '✓' : pg.dataset.time || '') : '';
+      btn.innerHTML = `<span>${lbl}</span><span class="toc-check">${chk}</span>`;
+      btn.onclick = () => { goToPage(idx); toggleDrawer(false); };
+      list.appendChild(btn);
+    });
+  }
+
+  function goToPage(idx) {
+    stopSpeech();
+    currentPage = Math.max(0, Math.min(pages.length - 1, idx));
+    pages.forEach((p, i) => p.classList.toggle('active', i === currentPage));
+    if (currentPage >= 1 && !visited.includes(currentPage)) { visited.push(currentPage); saveJson(VISITED_KEY, visited); }
+    if (currentPage >= 1) localStorage.setItem(LAST_KEY, String(currentPage));
+    document.getElementById('progressBar').style.width = Math.round(((currentPage + 1) / pages.length) * 100) + '%';
+    document.getElementById('prevBtn').disabled = currentPage === 0;
+    document.getElementById('nextBtn').disabled = currentPage === pages.length - 1;
+    const t = i18n[currentLang];
+    document.getElementById('pageIndicator').textContent = currentPage === 0 ? t.coverInd : `${t.pageInd}${currentPage} / ${totalChapters}`;
+    document.getElementById('listenBar').classList.toggle('hidden', currentPage === 0);
+    updateProgressUI(); buildToc();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function changePage(d) { goToPage(currentPage + d); }
+  function continueReading() { const last = parseInt(localStorage.getItem(LAST_KEY) || '1', 10); goToPage(last >= 1 && last <= totalChapters ? last : 1); }
+
+  function toggleDrawer(force) {
+    const dr = document.getElementById('drawer'), bd = document.getElementById('backdrop');
+    const open = typeof force === 'boolean' ? force : !dr.classList.contains('open');
+    dr.classList.toggle('open', open); bd.classList.toggle('open', open);
+    document.getElementById('chapBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) buildToc();
+  }
+
+  function switchBpTab(tab) {
+    const isNums = tab === 'nums';
+    document.getElementById('tabNums').classList.toggle('active', isNums);
+    document.getElementById('tabNums').setAttribute('aria-selected', isNums ? 'true' : 'false');
+    document.getElementById('tabOrg').classList.toggle('active', !isNums);
+    document.getElementById('tabOrg').setAttribute('aria-selected', !isNums ? 'true' : 'false');
+    document.getElementById('panelNums').classList.toggle('active', isNums);
+    document.getElementById('panelOrg').classList.toggle('active', !isNums);
+  }
+
+  function classifyBp(sys, dia) {
+    if (sys >= 180 || dia >= 120) return 'danger';
+    if (sys >= 140 || dia >= 90) return 'high';
+    if (sys >= 120 || dia >= 80) return 'warn';
+    return 'ok';
+  }
+
+  function renderBpLog() {
+    const logs = loadJson(CHECKS_KEY, []);
+    const wrap = document.getElementById('bpLog'); wrap.innerHTML = '';
+    const t = i18n[currentLang];
+    logs.slice(0, 7).forEach((e, idx) => {
+      const div = document.createElement('div'); div.className = 'b-log-item';
+      const lbl = e.zone === 'danger' ? t.cDanger : (e.zone === 'high' ? t.cHigh : (e.zone === 'warn' ? t.cWarn : t.cOk));
+      div.innerHTML = `<span><strong>${e.sys}/${e.dia} mmHg</strong> • ${e.date}</span><span style="display:flex;align-items:center;gap:6px;"><span class="b-chip ${e.zone}">${lbl}</span><button class="b-del" type="button" onclick="delBp(${idx})" aria-label="Delete">✕</button></span>`;
+      wrap.appendChild(div);
+    });
+  }
+  function delBp(idx) { const logs = loadJson(CHECKS_KEY, []); logs.splice(idx, 1); saveJson(CHECKS_KEY, logs); renderBpLog(); }
+
+  function checkBp() {
+    const t = i18n[currentLang];
+    const sys = parseInt(document.getElementById('inSys').value, 10);
+    const dia = parseInt(document.getElementById('inDia').value, 10);
+    const res = document.getElementById('bpResult');
+    if (isNaN(sys) || isNaN(dia) || sys < 60 || sys > 260 || dia < 40 || dia > 160 || sys <= dia) {
+      res.className = 'zone-result show danger'; res.innerHTML = `<strong>${t.errInvalid}</strong>`; return;
+    }
+    const zone = classifyBp(sys, dia);
+    const dStr = new Date().toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short' });
+    const logs = loadJson(CHECKS_KEY, []); logs.unshift({ sys, dia, zone, date: dStr }); saveJson(CHECKS_KEY, logs.slice(0, 14));
+    res.className = 'zone-result show ' + zone;
+    const map = { ok: [t.catOk, t.catOkSub], warn: [t.catWarn, t.catWarnSub], high: [t.catHigh, t.catHighSub], danger: [t.catDanger, t.catDangerSub] };
+    res.innerHTML = `<strong>${map[zone][0]} — ${sys}/${dia} mmHg</strong>${map[zone][1]}`;
+    renderBpLog();
+  }
+
+  function shareBpWA() {
+    const logs = loadJson(CHECKS_KEY, []);
+    const lines = logs.slice(0, 7).map(e => `• ${e.date}: ${e.sys}/${e.dia} mmHg (${e.zone})`);
+    const msg = (currentLang === 'hi' ? 'BP रीडिंग लॉग' : 'Home BP Readings Log') + '\n' + (lines.length ? lines.join('\n') : 'No readings yet');
+    window.open('https://wa.me/918901431430?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+  }
+
+  function renderChecklist(id, items, storeObj, storeKey) {
+    const wrap = document.getElementById(id); wrap.innerHTML = '';
+    items.forEach(item => {
+      const done = Boolean(storeObj[item.key]);
+      const el = document.createElement('button'); el.type = 'button';
+      el.className = 'chk-item' + (done ? ' done' : '');
+      el.setAttribute('aria-pressed', done ? 'true' : 'false');
+      el.innerHTML = `<span class="chk-box" aria-hidden="true">${done ? '✓' : ''}</span><span>${currentLang === 'hi' ? item.hi : item.en}</span>`;
+      el.onclick = () => { storeObj[item.key] = !storeObj[item.key]; saveJson(storeKey, storeObj); renderChecklist(id, items, storeObj, storeKey); };
+      wrap.appendChild(el);
+    });
+  }
+
+  function renderMyths() {
+    const wrap = document.getElementById('mythGrid'); wrap.innerHTML = '';
+    i18n[currentLang].myths.forEach(m => {
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'myth-card'; btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = `<span class="myth-tag">${m[0]}</span><div class="myth-q">${m[1]}</div><div class="myth-a">${m[2]}</div>`;
+      btn.onclick = () => { const open = btn.classList.toggle('open'); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      wrap.appendChild(btn);
+    });
+  }
+
+  function shareGuideWA() { window.open('https://wa.me/?text=' + encodeURIComponent(i18n[currentLang].shareGuideMsg), '_blank', 'noopener,noreferrer'); }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    speaking = false;
+    const btn = document.getElementById('listenBtn'); if (btn) { btn.classList.remove('speaking'); btn.textContent = i18n[currentLang].listenStart; }
+  }
+  function toggleListen() {
+    if (!('speechSynthesis' in window)) return;
+    if (speaking) { stopSpeech(); return; }
+    const txt = pages[currentPage] ? pages[currentPage].innerText : ''; if (!txt) return;
+    const u = new SpeechSynthesisUtterance(txt); u.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN'; u.rate = 0.94;
+    u.onend = stopSpeech; u.onerror = stopSpeech; speaking = true;
+    const btn = document.getElementById('listenBtn'); btn.classList.add('speaking'); btn.textContent = i18n[currentLang].listenStop;
+    window.speechSynthesis.speak(u);
+  }
+
+  function setLang(lang) {
+    stopSpeech(); currentLang = lang === 'en' ? 'en' : 'hi'; document.documentElement.lang = currentLang;
+    const t = i18n[currentLang];
+    const S = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const H = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+    S('homeText', t.homeText); S('brandTitle', t.brandTitle); S('langBtn', t.langBtn); S('updateText', t.updateText);
+    S('tocTitle', t.tocTitle); S('listenBtn', t.listenStart); S('ttsHint', t.ttsHint);
+    document.getElementById('homeLink').href = './index.html?lang=' + currentLang;
+    document.getElementById('endHomeLink').href = './index.html?lang=' + currentLang;
+    document.getElementById('linkTracker').href = './tracker.html?lang=' + currentLang;
+    S('coverBadge', t.coverBadge); S('coverTitle', t.coverTitle); S('coverMascotCap', t.coverMascotCap); S('coverSub', t.coverSub);
+    S('readTimePill', t.readTimePill); S('startBtn', t.startBtn);
+    S('qjMeasure', t.qjMeasure); S('qjDiet', t.qjDiet); S('qjMeds', t.qjMeds); S('qjEmerg', t.qjEmerg);
+    S('prevBtn', t.prev); S('nextBtn', t.next);
+    document.getElementById('pageIndicator').textContent = currentPage === 0 ? t.coverInd : `${t.pageInd}${currentPage} / ${totalChapters}`;
+
+    S('c1Pill', t.c1Pill); S('c1Title', t.c1Title); H('c1Lead', t.c1Lead);
+    S('tabNums', t.tabNums); S('tabOrg', t.tabOrg); S('svgSysLbl', t.svgSysLbl); S('svgDiaLbl', t.svgDiaLbl);
+    S('numT', t.numT); H('numP', t.numP); S('orgT', t.orgT);
+    document.getElementById('orgL').innerHTML = t.orgL.map(x => `<li>${x}</li>`).join('');
+    S('tipT1', t.tipT1); H('tip1', t.tip1);
+
+    S('c2Pill', t.c2Pill); S('c2Title', t.c2Title); S('bBoxT', t.bBoxT); S('bBoxSub', t.bBoxSub);
+    S('lblSys', t.lblSys); S('lblDia', t.lblDia); S('btnCheckBp', t.btnCheckBp); S('btnWaBp', t.btnWaBp);
+    S('zr1L', t.zr1L); S('zr2L', t.zr2L); S('zr3L', t.zr3L); S('zr4L', t.zr4L); S('zr4V', t.zr4V); S('mChkT', t.mChkT);
+
+    S('c3Pill', t.c3Pill); S('c3Title', t.c3Title); S('saltT', t.saltT); H('saltP', t.saltP); S('potT', t.potT); H('potP', t.potP);
+    S('thAvoid', t.thAvoid); S('thBetter', t.thBetter);
+    const lb = currentLang === 'hi' ? 'बचें' : 'Avoid', lg = currentLang === 'hi' ? 'बेहतर' : 'Better';
+    document.getElementById('dietRows').innerHTML = t.dietRows.map(r => `<tr><td data-label="${lb}">${r[0]}</td><td data-label="${lg}">${r[1]}</td></tr>`).join('');
+    H('saltSubAlert', t.saltSubAlert);
+
+    S('c4Pill', t.c4Pill); S('c4Title', t.c4Title);
+    S('m1T', t.m1T); S('m1P', t.m1P); S('m2T', t.m2T); S('m2P', t.m2P); S('m3T', t.m3T); S('m3P', t.m3P); S('m4T', t.m4T); S('m4P', t.m4P);
+    S('mythHeading', t.mythHeading); H('medWarn', t.medWarn); S('c4TrackTxt', t.c4TrackTxt);
+
+    S('c5Pill', t.c5Pill); S('c5Title', t.c5Title);
+    S('ls1T', t.ls1T); H('ls1P', t.ls1P); S('ls2T', t.ls2T); H('ls2P', t.ls2P);
+    S('ls3T', t.ls3T); H('ls3P', t.ls3P); S('ls4T', t.ls4T); H('ls4P', t.ls4P);
+    S('tipT5', t.tipT5); S('tip5', t.tip5);
+
+    S('c6Pill', t.c6Pill); S('c6Title', t.c6Title); S('emT', t.emT);
+    document.getElementById('emL').innerHTML = t.emL.map(x => `<li>${x}</li>`).join('');
+    S('ambTitle', t.ambTitle); S('btnCall112', t.btnCall112); S('btnCall108', t.btnCall108); S('opdT', t.opdT);
+    S('docAddr', t.docAddr); S('waDocLbl', t.waDocLbl); S('btnShareGuide', t.btnShareGuide); S('btnPrint', t.btnPrint);
+
+    updateProgressUI(); buildToc(); renderBpLog(); renderMyths();
+    renderChecklist('measureList', measureItems, measureDone, MEASURE_KEY);
+    renderChecklist('opdList', opdItems, opdDone, OPD_KEY);
+    savePrefs(); syncUrlLang();
+  }
+
+  function toggleLang() { setLang(currentLang === 'hi' ? 'en' : 'hi'); }
+  function applyAPlus(enabled) {
+    aPlusOn = Boolean(enabled);
+    document.documentElement.style.setProperty('--font-scale', aPlusOn ? '1.18' : '1.04');
+    const btn = document.getElementById('aplusBtn'); btn.classList.toggle('active', aPlusOn); btn.setAttribute('aria-pressed', aPlusOn ? 'true' : 'false');
+    savePrefs();
+  }
+  function toggleAPlus() { applyAPlus(!aPlusOn); }
+
+  document.addEventListener('keydown', (e) => {
+    const dr = document.getElementById('drawer');
+    if (e.key === 'Escape' && dr.classList.contains('open')) { toggleDrawer(false); return; }
+    if (dr.classList.contains('open')) return;
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' && currentPage < pages.length - 1) changePage(1);
+    if (e.key === 'ArrowLeft' && currentPage > 0) changePage(-1);
+  });
+
+  const savedPrefs = loadJson(PREFS_KEY, {});
+  const qLang = new URLSearchParams(window.location.search).get('lang');
+  applyAPlus(Boolean(savedPrefs.aPlusOn));
+  setLang(qLang === 'en' || qLang === 'hi' ? qLang : (savedPrefs.lang === 'en' ? 'en' : 'hi'));
+
+  function applyUpdate() { if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' }); setTimeout(() => window.location.reload(), 150); }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => {
+      try {
+        swReg = await navigator.serviceWorker.register('./sw.js');
+        if (swReg.waiting) { waitingWorker = swReg.waiting; document.getElementById('updateBar').classList.add('show'); }
+        swReg.addEventListener('updatefound', () => {
+          const nw = swReg.installing; if (!nw) return;
+          nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) { waitingWorker = nw; document.getElementById('updateBar').classList.add('show'); } });
+        });
+        swReg.update().catch(() => {});
+      } catch (e) {}
+    });
+  }
+</script>
+</body>
+</html>

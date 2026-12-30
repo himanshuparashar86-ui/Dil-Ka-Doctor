@@ -629,23 +629,35 @@ window.addEventListener('beforeinstallprompt', function(e) {
     </a>
   </div>
 
-  <!-- Featured Heart Failure Care Card -->
-  <a class="card featured-card" href="./hf.html?lang=hi" id="linkHf">
-    <div class="icon-badge accent" aria-hidden="true">
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 21s-7-4.5-9.2-8.7C.9 8.7 2.8 5 6.4 5c2 0 3.5 1 4.4 2.4h2.4C14.1 6 15.6 5 17.6 5c3.6 0 5.5 3.7 3.6 7.3C19 16.5 12 21 12 21z"/>
-        <path d="M6.5 12h3l1.5-2.5 2 5 1.5-2.5h3"/>
-      </svg>
-    </div>
-    <div class="featured-body">
-      <div class="featured-top">
-        <div class="card-title" id="tHf">हार्ट फेल्योर देखभाल</div>
-        <span class="badge-pill" id="hfBadge">6 अध्याय</span>
+  <!-- Specialized Condition Guides (2-Column Grid) -->
+  <div class="tool-grid">
+    <a class="card tool-card" href="./hf.html?lang=hi" id="linkHf">
+      <div class="icon-badge accent" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7-4.5-9.2-8.7C.9 8.7 2.8 5 6.4 5c2 0 3.5 1 4.4 2.4h2.4C14.1 6 15.6 5 17.6 5c3.6 0 5.5 3.7 3.6 7.3C19 16.5 12 21 12 21z"/>
+          <path d="M6.5 12h3l1.5-2.5 2 5 1.5-2.5h3"/>
+        </svg>
       </div>
-      <p class="card-desc" id="dHf">वज़न व 3-ज़ोन प्लान, नमक-पानी व 4 जीवन-रक्षक दवाएँ।</p>
-      <div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="hfProgFill" style="width:0%;"></div></div>
-    </div>
-  </a>
+      <div style="width:100%;">
+        <div class="card-title" id="tHf">हार्ट फेल्योर</div>
+        <p class="card-desc" id="dHf">वज़न ज़ोन, नमक व 4 दवाएँ</p>
+        <div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="hfProgFill" style="width:0%;"></div></div>
+      </div>
+    </a>
+
+    <a class="card tool-card" href="./bp.html?lang=hi" id="linkBp">
+      <div class="icon-badge sage" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 12l4-3"/><path d="M8 16h8"/>
+        </svg>
+      </div>
+      <div style="width:100%;">
+        <div class="card-title" id="tBp">BP देखभाल</div>
+        <p class="card-desc" id="dBp">सही माप, DASH व दवा नियम</p>
+        <div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="bpProgFill" style="width:0%;"></div></div>
+      </div>
+    </a>
+  </div>
 
   <!-- Quiet Daily Tracker Strip -->
   <a class="tracker-strip" href="./tracker.html?lang=hi" id="linkTrack">
@@ -745,8 +757,8 @@ window.addEventListener('beforeinstallprompt', function(e) {
       d1: "बचाव, स्टेंट भ्रम, भारतीय थाली और CPR गाइड।",
       t2: "दिल की जाँच", d2: "2-मिनट लक्षण व जोखिम चेक",
       t3: "स्टेंट देखभाल", d3: "दवाएँ व रिकवरी तारीखें",
-      tHf: "हार्ट फेल्योर देखभाल", hfBadge: "6 अध्याय",
-      dHf: "वज़न व 3-ज़ोन प्लान, नमक-पानी व 4 जीवन-रक्षक दवाएँ।",
+      tHf: "हार्ट फेल्योर", dHf: "वज़न ज़ोन, नमक व 4 दवाएँ",
+      tBp: "BP देखभाल", dBp: "सही माप, DASH व दवा नियम",
       tTrack: "दैनिक दवा व BP लॉग",
       t4: "वेबसाइट", t5: "अनुभव", t6: "शेयर करें",
       hospAddr: "<strong>Gajraj Hospital</strong> — Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001 • सोमवार – शनिवार",
@@ -770,8 +782,8 @@ window.addEventListener('beforeinstallprompt', function(e) {
       d1: "Prevention, stent myths, Indian thali & CPR guide.",
       t2: "Heart Check", d2: "2-min symptom & risk check",
       t3: "Stent Care", d3: "Meds & recovery dates",
-      tHf: "Heart Failure Care", hfBadge: "6 Chapters",
-      dHf: "Daily weight & zones, salt/fluid & 4 pillar medicines.",
+      tHf: "Heart Failure", dHf: "Weight zones, salt & 4 meds",
+      tBp: "BP Care", dBp: "Measurement, DASH & meds",
       tTrack: "Daily Meds & BP Log",
       t4: "Website", t5: "Feedback", t6: "Share",
       hospAddr: "<strong>Gajraj Hospital</strong> — Plot No. 75–76, Jarnailly Colony (Kunjpura Road, Behind Leela Grand Hotel), Karnal 132001 • Monday – Saturday",
@@ -803,6 +815,15 @@ window.addEventListener('beforeinstallprompt', function(e) {
       const count = Array.isArray(arr) ? arr.filter(n => n >= 1 && n <= 6).length : 0;
       const pct = count ? Math.max(16, Math.round((count / 6) * 100)) : 0;
       const el = document.getElementById('hfProgFill');
+      if (el) el.style.width = pct + '%';
+    } catch (e) {}
+
+    // Blood Pressure guide reading bar from visited chapters
+    try {
+      const arr = JSON.parse(localStorage.getItem('dk_bp_visited') || '[]');
+      const count = Array.isArray(arr) ? arr.filter(n => n >= 1 && n <= 6).length : 0;
+      const pct = count ? Math.max(16, Math.round((count / 6) * 100)) : 0;
+      const el = document.getElementById('bpProgFill');
       if (el) el.style.width = pct + '%';
     } catch (e) {}
 
@@ -840,8 +861,9 @@ window.addEventListener('beforeinstallprompt', function(e) {
     document.getElementById('t3').textContent = t.t3;
     document.getElementById('d3').textContent = t.d3;
     document.getElementById('tHf').textContent = t.tHf;
-    document.getElementById('hfBadge').textContent = t.hfBadge;
     document.getElementById('dHf').textContent = t.dHf;
+    document.getElementById('tBp').textContent = t.tBp;
+    document.getElementById('dBp').textContent = t.dBp;
     document.getElementById('tTrack').textContent = t.tTrack;
     document.getElementById('t4').textContent = t.t4;
     document.getElementById('t5').textContent = t.t5;
@@ -868,6 +890,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
     document.getElementById('linkCheck').href = './check.html?lang=' + lang;
     ['linkCare', 'navCare'].forEach(id => document.getElementById(id).href = './care.html?lang=' + lang);
     document.getElementById('linkHf').href = './hf.html?lang=' + lang;
+    document.getElementById('linkBp').href = './bp.html?lang=' + lang;
     ['linkTrack', 'navTrack'].forEach(id => document.getElementById(id).href = './tracker.html?lang=' + lang);
     document.getElementById('navHome').href = './index.html?lang=' + lang;
 

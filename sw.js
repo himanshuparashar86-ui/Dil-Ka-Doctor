@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v48-heart-failure';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v49-bp-care';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './check.html',
   './care.html',
   './hf.html',
+  './bp.html',
   './tracker.html',
   './qr.html',
   './manifest.webmanifest',
