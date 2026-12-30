@@ -1081,8 +1081,39 @@
     }
   }
 
+  /* Read-Aloud Bar */
+  .listen-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 7px 11px;
+    margin-bottom: 10px;
+  }
+  .listen-bar.hidden { display: none; }
+  .listen-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    border: 1.5px solid #9CCAC0;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .listen-btn.speaking { background: var(--maroon-soft); color: var(--maroon); border-color: #DFA3AF; }
+  .tts-hint { font-size: 0.78rem; color: var(--muted); min-width: 0; }
+
   @media print {
-    .topbar, .progress-wrap, .update-bar, .bottom-nav, .drawer, .drawer-backdrop, .cta-row, .page-contact-footer {
+    .topbar, .progress-wrap, .update-bar, .bottom-nav, .drawer, .drawer-backdrop, .cta-row, .page-contact-footer, .listen-bar {
       display: none !important;
     }
     body {
@@ -1134,6 +1165,10 @@
 </aside>
 
 <main class="stage" id="swipeArea">
+  <div class="listen-bar hidden" id="listenBar">
+    <button class="listen-btn" id="listenBtn" type="button" onclick="toggleReadPage()">🔊 <span id="listenLabel">सुनें</span></button>
+    <span class="tts-hint" id="ttsHint" aria-live="polite">इस पृष्ठ को आवाज़ में सुनें</span>
+  </div>
   <article class="book-card">
 
     <!-- PAGE 0: FRONT COVER -->
@@ -2135,12 +2170,71 @@
 
     document.getElementById('prevBtn').textContent = c.prevBtn;
     document.getElementById('nextBtn').textContent = c.nextBtn;
+    stopSpeech();
+    document.getElementById('ttsHint').textContent = currentLang === 'hi'
+      ? 'इस पृष्ठ को आवाज़ में सुनें'
+      : 'Listen to this page read aloud';
 
     buildTOC();
     updatePageIndicator();
     updateAllPageProgress();
     savePrefs();
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('lang', currentLang);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
   }
+
+  /* Read-Aloud (Web Speech Synthesis) */
+  let isSpeaking = false;
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    isSpeaking = false;
+    const btn = document.getElementById('listenBtn');
+    const lbl = document.getElementById('listenLabel');
+    if (btn) btn.classList.remove('speaking');
+    if (lbl) lbl.textContent = currentLang === 'hi' ? 'सुनें' : 'Listen';
+  }
+
+  function cleanForSpeech(str) {
+    return (str || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF✦✓→←•]/gu, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function toggleReadPage() {
+    const hint = document.getElementById('ttsHint');
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      hint.textContent = currentLang === 'hi' ? 'इस ब्राउज़र में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है।' : 'Read-aloud is unavailable in this browser.';
+      return;
+    }
+    if (isSpeaking) {
+      stopSpeech();
+      return;
+    }
+    const active = pages[currentPage];
+    if (!active) return;
+    const clone = active.cloneNode(true);
+    clone.querySelectorAll('.page-prog-strip, .sim-controls, .cta-row, .page-contact-footer, svg, script').forEach(el => el.remove());
+    const text = cleanForSpeech(clone.textContent);
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+    utter.rate = 0.92;
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(currentLang === 'hi' ? 'hi' : 'en-in'))
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(currentLang === 'hi' ? 'hi' : 'en'));
+    if (match) utter.voice = match;
+    utter.onend = () => stopSpeech();
+    utter.onerror = () => stopSpeech();
+    window.speechSynthesis.cancel();
+    isSpeaking = true;
+    document.getElementById('listenBtn').classList.add('speaking');
+    document.getElementById('listenLabel').textContent = currentLang === 'hi' ? 'रोकें' : 'Stop';
+    window.speechSynthesis.speak(utter);
+  }
+  window.addEventListener('beforeunload', stopSpeech);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeech(); });
 
   function toggleLang() {
     setLang(currentLang === 'hi' ? 'en' : 'hi');
@@ -2161,9 +2255,11 @@
 
   function goToPage(index) {
     if (index < 0 || index >= pages.length) return;
+    stopSpeech();
     pages[currentPage].classList.remove('active');
     currentPage = index;
     pages[currentPage].classList.add('active');
+    document.getElementById('listenBar').classList.toggle('hidden', currentPage === 0);
 
     document.querySelectorAll('.toc-item').forEach((el, i) => {
       el.classList.toggle('active', i === currentPage);

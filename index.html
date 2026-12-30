@@ -339,6 +339,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   .scroll-card.c-book   { border-left-color: #9E1B32; }
   .scroll-card.c-check  { border-left-color: #005C63; }
   .scroll-card.c-care   { border-left-color: #1B5E7A; }
+  .scroll-card.c-track  { border-left-color: #0E7460; }
   .scroll-card.c-web    { border-left-color: #8C621E; }
   .scroll-card.c-review { border-left-color: #4A3B7C; }
   .scroll-card.c-share  { border-left-color: #1B7A4A; }
@@ -371,6 +372,7 @@ window.addEventListener('beforeinstallprompt', function(e) {
   .c-book .card-icon   { background: #FCECEF; }
   .c-check .card-icon  { background: #E1F2F0; }
   .c-care .card-icon   { background: #E4F0F6; }
+  .c-track .card-icon  { background: #E3F5EE; }
   .c-web .card-icon    { background: #FAF2E1; }
   .c-review .card-icon { background: #EFEBF8; }
   .c-share .card-icon  { background: #E5F5EC; }
@@ -667,6 +669,17 @@ window.addEventListener('beforeinstallprompt', function(e) {
     <p class="card-desc" id="d3">डिस्चार्ज के बाद दवाओं, वॉक और देखभाल के नियम।</p>
   </a>
 
+  <a class="scroll-card c-track is-visible" data-reveal href="./tracker.html?lang=hi" id="linkTrack">
+    <div class="card-row-top">
+      <div class="card-title-wrap">
+        <span class="card-icon" aria-hidden="true">💊</span>
+        <div class="card-title" id="tTrack">दैनिक दवा व BP ट्रैकर</div>
+      </div>
+      <div class="card-go" aria-hidden="true">→</div>
+    </div>
+    <p class="card-desc" id="dTrack">अपनी दवाएँ, BP, पल्स व शुगर रोज़ निजी रूप से नोट करें।</p>
+  </a>
+
   <a class="scroll-card c-web" data-reveal href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener noreferrer" id="linkWeb">
     <div class="card-row-top">
       <div class="card-title-wrap">
@@ -715,8 +728,11 @@ window.addEventListener('beforeinstallprompt', function(e) {
     </div>
   </section>
 
-  <footer class="site-footer" id="footerNote">
-    यह ऐप केवल रोगी जागरूकता के लिए है; चिकित्सकीय परामर्श का विकल्प नहीं। आपात स्थिति में तुरंत 112 / 108 पर कॉल करें।
+  <footer class="site-footer">
+    <span id="footerNote">यह ऐप केवल रोगी जागरूकता के लिए है; चिकित्सकीय परामर्श का विकल्प नहीं। आपात स्थिति में तुरंत 112 / 108 पर कॉल करें।</span>
+    <div style="margin-top:8px;">
+      <a id="qrFooterLink" href="./qr.html" style="color:var(--teal); font-weight:700; text-decoration:underline; text-underline-offset:2px;">क्लिनिक QR पोस्टर (Clinic QR Posters)</a>
+    </div>
   </footer>
 </main>
 
@@ -753,6 +769,9 @@ window.addEventListener('beforeinstallprompt', function(e) {
       d2: "आसान सवालों से लक्षण व जोखिम समझें।",
       t3: "एंजियोप्लास्टी (PTCA) व स्टेंट देखभाल",
       d3: "डिस्चार्ज के बाद दवाओं, वॉक और देखभाल के नियम।",
+      tTrack: "दैनिक दवा व BP ट्रैकर",
+      dTrack: "अपनी दवाएँ, BP, पल्स व शुगर रोज़ निजी रूप से नोट करें।",
+      qrFooterLink: "क्लिनिक QR पोस्टर (Clinic QR Posters)",
       t4: "आधिकारिक वेबसाइट",
       d4: "डॉ. हिमांशु पाराशर की वेबसाइट देखें।",
       t5: "मरीज़ों के अनुभव",
@@ -784,6 +803,9 @@ window.addEventListener('beforeinstallprompt', function(e) {
       d2: "Answer simple questions to check symptoms & risk.",
       t3: "PTCA & Stent Care",
       d3: "Post-discharge medicine rules, walking & recovery care.",
+      tTrack: "Daily Medicine & BP Tracker",
+      dTrack: "Privately log your medicines, BP, pulse & sugar offline.",
+      qrFooterLink: "Printable Clinic QR Posters",
       t4: "Official Website",
       d4: "Visit Dr. Himanshu Parashar's website.",
       t5: "Patient Feedback",
@@ -826,6 +848,9 @@ window.addEventListener('beforeinstallprompt', function(e) {
     document.getElementById('d2').textContent = t.d2;
     document.getElementById('t3').textContent = t.t3;
     document.getElementById('d3').textContent = t.d3;
+    document.getElementById('tTrack').textContent = t.tTrack;
+    document.getElementById('dTrack').textContent = t.dTrack;
+    document.getElementById('qrFooterLink').textContent = t.qrFooterLink;
     document.getElementById('t4').textContent = t.t4;
     document.getElementById('d4').textContent = t.d4;
     document.getElementById('t5').textContent = t.t5;
@@ -848,8 +873,14 @@ window.addEventListener('beforeinstallprompt', function(e) {
     document.getElementById('linkBook').href = './book.html?lang=' + lang;
     document.getElementById('linkCheck').href = './check.html?lang=' + lang;
     document.getElementById('linkCare').href = './care.html?lang=' + lang;
+    document.getElementById('linkTrack').href = './tracker.html?lang=' + lang;
 
     savePrefs();
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('lang', lang);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
   }
 
   function toggleLang() {

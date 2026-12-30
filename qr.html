@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>क्लिनिक QR पोस्टर / Clinic QR Posters — Dil Ka Doctor</title>
+<meta name="description" content="Printable QR code posters for Dr. Himanshu Parashar's waiting room, OPD desk, and post-angioplasty discharge summaries.">
+<meta name="theme-color" content="#142C3D">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EFE6;
+    --card: #FFFFFF;
+    --ink: #0F2331;
+    --muted: #354B5C;
+    --navy: #142C3D;
+    --teal: #005C63;
+    --teal-soft: #E1F2F0;
+    --mint: #75C9B5;
+    --line: #CFC9B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding-bottom: 36px;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 2px solid var(--mint);
+  }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background: rgba(117, 201, 181, 0.18);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(117, 201, 181, 0.7);
+    border-radius: 9px;
+    padding: 6px 10px;
+    min-height: 36px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .brand-title { font-weight: 800; font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .print-top {
+    background: var(--teal);
+    color: #FFFFFF;
+    border: 1.5px solid var(--mint);
+    border-radius: 9px;
+    padding: 6px 11px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 12px 0;
+  }
+  .intro {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .intro h1 { font-size: 1.4rem; color: var(--navy); font-weight: 800; }
+  .intro p { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
+
+  .poster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .poster-card {
+    background: var(--card);
+    border: 2px solid var(--navy);
+    border-radius: 18px;
+    padding: 20px 16px 18px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(15, 35, 49, 0.08);
+    break-inside: avoid;
+  }
+  .poster-tag {
+    display: inline-block;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .poster-card h2 { font-size: 1.18rem; font-weight: 800; color: var(--navy); line-height: 1.25; }
+  .poster-sub { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+  .qr-img {
+    width: 210px;
+    height: 210px;
+    margin: 14px auto;
+    display: block;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #FFFFFF;
+  }
+  .poster-cta {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--teal);
+  }
+  .poster-url {
+    font-size: 0.72rem;
+    color: var(--muted);
+    word-break: break-all;
+    margin-top: 4px;
+  }
+  .poster-doc {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    text-decoration: none;
+    background: var(--teal);
+    color: #FFFFFF;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+
+  @media print {
+    .topbar, .intro, .dl-btn { display: none !important; }
+    body { background: #FFFFFF; padding: 0; }
+    .wrap { max-width: 100%; padding: 8px; }
+    .poster-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .poster-card { box-shadow: none; page-break-inside: avoid; }
+    .poster-card.poster-featured { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="home-link" href="./index.html">← होम / Home</a>
+  <span class="brand-title">Clinic QR Posters</span>
+  <button class="print-top" type="button" onclick="window.print()">🖨️ Print</button>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>OPD व डिस्चार्ज QR पोस्टर</h1>
+    <p>प्रिंट करके प्रतीक्षा कक्ष (Waiting Room), OPD डेस्क और एंजियोप्लास्टी डिस्चार्ज फाइल पर लगाएँ।</p>
+  </div>
+
+  <div class="poster-grid">
+    <section class="poster-card poster-featured">
+      <span class="poster-tag">OPD Waiting Room</span>
+      <h2>दिल का डॉक्टर • Dil Ka Doctor</h2>
+      <p class="poster-sub">निःशुल्क हृदय स्वास्थ्य ऐप (हिंदी व English)</p>
+      <img class="qr-img" src="./qr-home.png" alt="QR code for Dil Ka Doctor home app" width="210" height="210">
+      <div class="poster-cta">फ़ोन कैमरे से स्कैन करें • Scan to open</div>
+      <div class="poster-url">himanshuparashar86-ui.github.io/Dil-Ka-Doctor/</div>
+      <div class="poster-doc">Dr. Himanshu Parashar • Gajraj Hospital, Karnal • 890-143-1430</div>
+      <a class="dl-btn" href="./qr-home.png" download="dil-ka-doctor-qr-home.png">⬇️ Download PNG</a>
+    </section>
+
+    <section class="poster-card">
+      <span class="poster-tag">Post-PTCA Discharge</span>
+      <h2>स्टेंट के बाद देखभाल गाइड</h2>
+      <p class="poster-sub">Post-Angioplasty Care + Milestone Dates</p>
+      <img class="qr-img" src="./qr-care.png" alt="QR code for Post-Angioplasty Care Guide" width="210" height="210">
+      <div class="poster-cta">दवाएँ, वॉक व आपातकाल जानकारी</div>
+      <div class="poster-url">…/Dil-Ka-Doctor/care.html?lang=hi</div>
+      <div class="poster-doc">Dr. Himanshu Parashar • Gajraj Hospital, Karnal</div>
+      <a class="dl-btn" href="./qr-care.png" download="dil-ka-doctor-qr-care.png">⬇️ Download PNG</a>
+    </section>
+
+    <section class="poster-card">
+      <span class="poster-tag">OPD Desk Standee</span>
+      <h2>2-मिनट हृदय स्वास्थ्य जाँच</h2>
+      <p class="poster-sub">Quick Symptom &amp; Risk Assessment</p>
+      <img class="qr-img" src="./qr-check.png" alt="QR code for Heart Health Check" width="210" height="210">
+      <div class="poster-cta">OPD से पहले स्कैन करें • Check symptoms</div>
+      <div class="poster-url">…/Dil-Ka-Doctor/check.html?lang=hi</div>
+      <div class="poster-doc">Dr. Himanshu Parashar • Gajraj Hospital, Karnal</div>
+      <a class="dl-btn" href="./qr-check.png" download="dil-ka-doctor-qr-check.png">⬇️ Download PNG</a>
+    </section>
+  </div>
+</main>
+</body>
+</html>
