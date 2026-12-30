@@ -3,40 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>हृदय स्वास्थ्य जांच / Heart Health Check — Dr. Himanshu Parashar | Dr. Himanshu Parashar</title>
-<meta name="description" content="Interactive 2-minute heart health symptom and risk check in Hindi and English for patients.">
-<meta property="og:type" content="website">
+<title>हृदय स्वास्थ्य जांच / Heart Health Check — Dr. Himanshu Parashar</title>
+<meta name="description" content="Simple 2-minute interactive bilingual heart health symptom and risk check by Dr. Himanshu Parashar, Cardiologist in Karnal.">
 <meta property="og:title" content="हृदय स्वास्थ्य जांच / Heart Health Check — Dr. Himanshu Parashar">
-<meta property="og:description" content="Interactive 2-minute heart health symptom and risk check in Hindi and English.">
-
+<meta property="og:description" content="Understand your symptoms, risk factors, and recommended primary heart tests in Hindi and English.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#142C3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --teal: #00646B;
-    --teal-dark: #00474D;
-    --teal-light: #E6F4F5;
-    --navy: #0B1F3A;
-    --navy-deep: #071529;
-    --bone: #FAF8F5;
-    --ivory: #FFFFFF;
-    /* Crisp Aqua & Ice Cyan Theme */
-    --aqua: #00B4D8;
-    --aqua-bright: #38D2F2;
-    --cyan-ice: #90E0EF;
-    --cyan-mist: #EDF9FC;
-    --cyan-border: #BCEAF5;
-    --maroon: #9E1B32;
-    --maroon-soft: #FDF2F4;
-    --amber-soft: #FFF8EB;
-    --amber-border: #F5D08A;
-    --amber-text: #7A4B00;
-    --text-main: #162232;
-    --text-muted: #506073;
-    --border: #DCE6EB;
-    /* Fixed Large+ Typography Scale */
-    --font-scale: 1.16;
+    --bg: #F2EFE6;
+    --card: #FFFFFF;
+    --ink: #0F2331;
+    --muted: #354B5C;
+    --navy: #142C3D;
+    --teal: #005C63;
+    --teal-dark: #00444A;
+    --teal-soft: #E1F2F0;
+    --mint: #75C9B5;
+    --mint-light: #9BE8DC;
+    --maroon: #8F152A;
+    --maroon-soft: #FCECEF;
+    --amber-soft: #FFF7E6;
+    --amber-border: #C9962C;
+    --amber-text: #4D3200;
+    --line: #CFC9B8;
+    --shadow: 0 2px 10px rgba(15, 35, 49, 0.07);
+    --font-scale: 1.04;
   }
 
   * {
@@ -45,278 +45,429 @@
     padding: 0;
   }
 
-  body {
-    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
-    background: radial-gradient(circle at 20% 10%, #0D3547 0%, var(--navy-deep) 80%);
-    color: var(--text-main);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
+  html {
+    scroll-behavior: smooth;
+    font-size: calc(16px * var(--font-scale));
   }
 
-  /* Top Control Bar */
+  body {
+    font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.56;
+    min-height: 100vh;
+    padding-bottom: 36px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  /* Single-Row Sticky Top Bar */
   .topbar {
-    background: rgba(7, 21, 41, 0.94);
-    backdrop-filter: blur(12px);
-    color: #fff;
-    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 9px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    border-bottom: 1px solid rgba(144, 224, 239, 0.2);
-    position: sticky;
-    top: 0;
-    z-index: 50;
+    gap: 6px;
+    border-bottom: 2px solid var(--mint);
+    box-shadow: 0 2px 10px rgba(15, 35, 49, 0.16);
   }
 
-  .brand-mini {
+  .top-left {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 0.96rem;
+    gap: 7px;
+    min-width: 0;
+    flex: 1 1 auto;
   }
 
-  .brand-pulse {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, rgba(0, 180, 216, 0.25), rgba(0, 100, 107, 0.45));
-    border: 1px solid var(--aqua);
-    display: flex;
+  .home-link {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 12px rgba(0, 180, 216, 0.35);
+    gap: 4px;
+    text-decoration: none;
+    background: rgba(117, 201, 181, 0.18);
+    color: #FFFFFF;
+    border: 1.5px solid rgba(117, 201, 181, 0.7);
+    border-radius: 9px;
+    padding: 6px 9px;
+    min-height: 36px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
     flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: clamp(0.86rem, 3.4vw, 1rem);
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #FFFFFF;
   }
 
   .top-controls {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
+    flex-shrink: 0;
   }
 
-  /* Language Segmented Switch */
-  .lang-switch {
-    display: inline-flex;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(144, 224, 239, 0.35);
-    border-radius: 10px;
-    padding: 2px;
-  }
-
-  .lang-btn {
-    background: transparent;
-    color: var(--cyan-ice);
-    border: none;
-    padding: 5px 11px;
-    border-radius: 7px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-    transition: all 0.2s;
-  }
-
-  .lang-btn.active {
-    background: var(--aqua);
-    color: var(--navy-deep);
-    box-shadow: 0 2px 8px rgba(0, 180, 216, 0.4);
-  }
-
-  .reset-top-btn {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--cyan-ice);
-    border: 1px solid rgba(144, 224, 239, 0.3);
-    padding: 6px 12px;
+  .ctrl-btn {
     border-radius: 9px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
+    padding: 6px 9px;
+    min-height: 36px;
     font-family: inherit;
-    transition: all 0.2s;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
     white-space: nowrap;
+    border: 1.5px solid var(--mint);
+    transition: background 0.15s ease, transform 0.12s ease;
   }
 
-  .reset-top-btn:hover {
-    background: var(--aqua);
-    color: var(--navy-deep);
+  .ctrl-btn:active {
+    transform: scale(0.96);
   }
 
-  /* Step Progress Bar */
+  .btn-lang {
+    background: var(--teal);
+    color: #FFFFFF;
+  }
+
+  .btn-aplus {
+    background: #FFFFFF;
+    color: var(--ink);
+    min-width: 38px;
+  }
+
+  .btn-aplus.active {
+    background: var(--mint);
+    color: var(--ink);
+  }
+
+  .btn-reset {
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border-color: rgba(117, 201, 181, 0.65);
+  }
+
   .progress-wrap {
+    position: sticky;
+    top: 56px;
+    z-index: 35;
     width: 100%;
     height: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    background: #D9D3C4;
   }
 
   .progress-bar {
     height: 100%;
-    background: linear-gradient(90deg, var(--teal), var(--aqua-bright));
     width: 25%;
-    transition: width 0.35s ease;
-    box-shadow: 0 0 10px var(--aqua);
+    background: linear-gradient(90deg, var(--teal), var(--mint));
+    transition: width 0.25s ease;
+  }
+
+  /* Update Banner */
+  .update-bar {
+    display: none;
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 8px 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.86rem;
+  }
+
+  .update-bar.show {
+    display: flex;
+  }
+
+  .update-btn {
+    background: var(--mint);
+    color: var(--ink);
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
   }
 
   /* Main Container */
   .stage {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 16px 40px;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 12px 12px 0;
   }
 
   .app-card {
-    background: var(--bone);
-    width: 100%;
-    max-width: 780px;
-    border-radius: 22px;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(144, 224, 239, 0.32);
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    box-shadow: var(--shadow);
   }
 
   .step {
     display: none;
-    flex-direction: column;
-    animation: fadeSlide 0.3s ease;
   }
 
   .step.active {
-    display: flex;
+    display: block;
+    animation: fadeUp 0.22s ease;
   }
 
-  @keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes fadeUp {
+    from { opacity: 0.3; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Welcome Hero (compact so CTA fits above the fold at 390x844) */
+  .intro-hero {
+    background: linear-gradient(145deg, var(--navy) 0%, var(--teal) 100%);
+    color: #FFFFFF;
+    padding: 18px 16px 16px;
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+
+  .hero-mascot-wrap {
+    width: 88px;
+    height: 96px;
+    border-radius: 16px;
+    background: var(--bg);
+    border: 2px solid var(--mint);
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  }
+
+  .dil-kumar-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .step-pill {
+    display: inline-block;
+    background: rgba(117, 201, 181, 0.22);
+    border: 1px solid rgba(117, 201, 181, 0.7);
+    color: #E1F2F0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .intro-hero h1 {
+    font-size: clamp(1.26rem, 4.8vw, 1.6rem);
+    font-weight: 800;
+    line-height: 1.22;
+    color: #FFFFFF;
+  }
+
+  .intro-hero p {
+    font-size: 0.88rem;
+    color: #EAF7F5;
+    margin-top: 5px;
+    line-height: 1.44;
+  }
+
+  .doc-strip {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--mint-light);
+    font-weight: 700;
   }
 
   /* Step Header */
   .step-header {
     background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
-    color: #fff;
-    padding: 22px 26px;
-    border-bottom: 3px solid var(--aqua);
+    color: #FFFFFF;
+    padding: 15px 16px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
-  }
-
-  .step-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(0, 180, 216, 0.18);
-    border: 1px solid rgba(144, 224, 239, 0.45);
-    color: var(--cyan-ice);
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 3px 12px;
-    border-radius: 999px;
-    margin-bottom: 6px;
-    letter-spacing: 0.4px;
+    gap: 10px;
   }
 
   .step-title {
-    font-size: calc(1.38rem * var(--font-scale));
+    font-size: clamp(1.16rem, 4.5vw, 1.4rem);
     font-weight: 800;
-    line-height: 1.3;
+    color: #FFFFFF;
+    line-height: 1.26;
   }
 
   .step-badge {
-    background: rgba(7, 21, 41, 0.65);
-    border: 1px solid var(--aqua);
-    color: var(--cyan-ice);
-    padding: 6px 13px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.86rem;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 9px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .step-body {
-    padding: 24px 26px;
+    padding: 15px 16px 18px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    font-size: calc(1rem * var(--font-scale));
-    line-height: 1.68;
+    gap: 13px;
   }
 
-  /* Intro Hero */
-  .intro-hero {
-    background: radial-gradient(circle at top right, #007A85 0%, var(--navy) 70%, var(--navy-deep) 100%);
-    color: #fff;
-    padding: 30px 24px;
-    text-align: center;
-    position: relative;
+  /* Progress Strip */
+  .step-progress-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 11px;
   }
 
-  .intro-hero h1 {
-    font-size: calc(1.85rem * var(--font-scale));
+  .step-progress-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .step-progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #D9D3C4;
+    overflow: hidden;
+  }
+
+  .step-progress-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Form Fields */
+  .input-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .field-group {
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 0.86rem;
     font-weight: 800;
-    margin-bottom: 8px;
-    line-height: 1.3;
+    color: var(--navy);
+    margin-bottom: 5px;
   }
 
-  .intro-hero p {
-    color: #D4EEF3;
-    max-width: 590px;
-    margin: 0 auto;
-    font-size: calc(1rem * var(--font-scale));
+  .field-group input,
+  .field-group select {
+    width: 100%;
+    border: 1.5px solid #B5AEA0;
+    border-radius: 9px;
+    padding: 10px 11px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    color: var(--ink);
+    background: #FFFFFF;
+    min-height: 44px;
   }
 
-  .doc-strip {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(144, 224, 239, 0.35);
-    border-radius: 14px;
-    padding: 14px 18px;
-    margin: 18px auto 0;
-    max-width: 620px;
+  .hint-text {
+    color: var(--muted);
     font-size: 0.92rem;
-    line-height: 1.55;
+    font-weight: 600;
   }
 
-  .doc-strip strong {
-    color: var(--cyan-ice);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 1.05rem;
-  }
-
-  /* Interactive Option Cards */
+  /* Option Cards */
   .option-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
+    gap: 9px;
   }
 
   .opt-card {
-    background: var(--ivory);
-    border: 2px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    cursor: pointer;
     display: flex;
     align-items: flex-start;
-    gap: 12px;
-    transition: all 0.2s;
-    user-select: none;
+    gap: 11px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
   }
 
   .opt-card:hover {
-    border-color: var(--aqua);
-    background: #F7FCFE;
+    border-color: var(--teal);
+  }
+
+  .opt-card:active {
+    transform: scale(0.99);
+  }
+
+  .check-box {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 2px solid #9AA8B2;
+    background: #FFFFFF;
+    color: transparent;
+    font-weight: 900;
+    font-size: 0.92rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
 
   .opt-card.selected {
-    background: var(--cyan-mist);
-    border-color: var(--aqua);
-    box-shadow: 0 4px 14px rgba(0, 180, 216, 0.14);
+    background: var(--teal-soft);
+    border-color: var(--teal);
+    border-width: 2px;
+  }
+
+  .opt-card.selected .check-box {
+    background: var(--teal);
+    border-color: var(--teal-dark);
+    color: #FFFFFF;
   }
 
   .opt-card.urgent-opt.selected {
@@ -324,823 +475,319 @@
     border-color: var(--maroon);
   }
 
-  .check-box {
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    border: 2px solid #9FB3C8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 0.9rem;
-    color: transparent;
-    flex-shrink: 0;
-    margin-top: 2px;
-    background: #fff;
-  }
-
-  .opt-card.selected .check-box {
-    background: var(--teal);
-    border-color: var(--teal);
-    color: #fff;
-  }
-
   .opt-card.urgent-opt.selected .check-box {
     background: var(--maroon);
-    border-color: var(--maroon);
-    color: #fff;
+    border-color: #6B0E1E;
+    color: #FFFFFF;
   }
 
   .opt-title {
-    font-weight: 700;
-    color: var(--navy);
-    font-size: calc(0.98rem * var(--font-scale));
-    line-height: 1.4;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
   }
 
   .opt-sub {
-    font-size: 0.88rem;
-    color: var(--text-muted);
+    font-size: 0.84rem;
+    color: var(--muted);
     margin-top: 2px;
-    line-height: 1.45;
-  }
-
-  /* Form Inputs */
-  .input-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-  }
-
-  .field-group {
-    background: var(--ivory);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-  }
-
-  .field-group label {
-    display: block;
-    font-weight: 700;
-    color: var(--navy);
-    font-size: 0.95rem;
-    margin-bottom: 8px;
-  }
-
-  .field-group select, .field-group input {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1.5px solid var(--cyan-border);
-    font-size: 1rem;
-    font-family: inherit;
-    background: var(--bone);
-    color: var(--text-main);
-  }
-
-  /* Navigation Buttons */
-  .btn-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-top: 6px;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, var(--aqua-bright) 0%, var(--aqua) 100%);
-    color: var(--navy-deep);
-    border: none;
-    padding: 13px 26px;
-    border-radius: 12px;
-    font-size: 1.02rem;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 180, 216, 0.35);
-    font-family: inherit;
-    transition: transform 0.2s;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-1px);
-  }
-
-  .btn-secondary {
-    background: var(--ivory);
-    color: var(--navy);
-    border: 1.5px solid var(--border);
-    padding: 12px 20px;
-    border-radius: 12px;
-    font-size: 0.98rem;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-  }
-
-  /* Result Panels */
-  .result-banner {
-    border-radius: 16px;
-    padding: 18px 20px;
-    border: 2px solid;
-  }
-
-  .result-urgent {
-    background: var(--maroon-soft);
-    border-color: var(--maroon);
-    color: #5E111B;
-  }
-
-  .result-moderate {
-    background: var(--amber-soft);
-    border-color: var(--amber-border);
-    color: var(--amber-text);
-  }
-
-  .result-routine {
-    background: var(--cyan-mist);
-    border-color: var(--aqua);
-    color: var(--teal-dark);
-  }
-
-  .result-banner h3 {
-    font-size: calc(1.22rem * var(--font-scale));
-    margin-bottom: 6px;
-  }
-
-  .test-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 8px;
-  }
-
-  .test-chip {
-    background: var(--ivory);
-    border: 1.5px solid var(--teal);
-    color: var(--navy);
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.94rem;
+    line-height: 1.4;
   }
 
   /* Dil Kumar Tip */
   .dil-tip {
-    background: var(--ivory);
-    border: 1px solid var(--cyan-border);
-    border-left: 5px solid var(--aqua);
-    border-radius: 14px;
-    padding: 14px 16px;
     display: flex;
-    align-items: center;
-    gap: 14px;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--teal-soft);
+    border: 1.5px solid #9CCAC0;
+    border-left: 5px solid var(--teal);
+    border-radius: 12px;
+    padding: 11px 12px;
   }
 
   .dil-tip-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: var(--cyan-mist);
-    border: 1px solid var(--cyan-border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1px solid #B5D7CF;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
     flex-shrink: 0;
   }
 
-  /* Contact CTA */
-  .contact-dr-btn {
+  .dil-tip-title {
+    color: var(--teal-dark);
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+
+  .dil-tip-text {
+    font-size: 0.88rem;
+    color: var(--ink);
+    margin-top: 2px;
+    line-height: 1.44;
+  }
+
+  /* Buttons */
+  .btn-row {
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
+    justify-content: space-between;
     gap: 10px;
-    width: 100%;
-    background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
-    color: #FFFFFF;
+    flex-wrap: wrap;
+  }
+
+  .btn-row-end {
+    justify-content: flex-end;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     text-decoration: none;
-    border: 1.5px solid var(--aqua);
-    padding: 14px 22px;
-    border-radius: 14px;
-    font-size: 1.02rem;
+    border-radius: 11px;
+    padding: 12px 16px;
+    min-height: 46px;
+    font-family: inherit;
+    font-size: 0.94rem;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(0, 100, 107, 0.28);
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    transition: transform 0.12s ease, background 0.15s ease;
   }
 
-  .phone-pill {
-    background: var(--aqua);
-    color: var(--navy-deep);
-    padding: 3px 11px;
-    border-radius: 8px;
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #FFFFFF;
+    border: 1.5px solid var(--mint);
+    flex: 1 1 auto;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-dark);
+  }
+
+  .btn-secondary {
+    background: #FFFFFF;
+    color: var(--ink);
+    border: 1.5px solid #9CCAC0;
+  }
+
+  .btn-home-end {
+    background: var(--teal-soft);
+    color: var(--ink);
+    border-color: var(--teal);
+  }
+
+  .summary-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .summary-actions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .summary-actions .btn-home-end {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Result Banner */
+  .result-banner {
+    border-radius: 14px;
+    padding: 15px 14px;
+    border: 1.5px solid;
+    border-left-width: 6px;
+  }
+
+  .result-banner h3 {
+    font-size: 1.08rem;
     font-weight: 800;
-    font-size: 0.92rem;
+    margin-bottom: 5px;
+    line-height: 1.3;
   }
 
-  .disclaimer-note {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    background: var(--ivory);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 14px;
+  .result-banner p {
+    font-size: 0.92rem;
     line-height: 1.52;
   }
 
+  .result-urgent {
+    background: var(--maroon-soft);
+    border-color: #DFA3AF;
+    border-left-color: var(--maroon);
+  }
+  .result-urgent h3 { color: var(--maroon); }
+
+  .result-moderate {
+    background: var(--amber-soft);
+    border-color: var(--amber-border);
+    border-left-color: #B37E18;
+  }
+  .result-moderate h3 { color: var(--amber-text); }
+
+  .result-routine {
+    background: var(--teal-soft);
+    border-color: #8FC4B8;
+    border-left-color: var(--teal);
+  }
+  .result-routine h3 { color: var(--teal-dark); }
+
+  .test-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .test-chip {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 1.5px solid #9CCAC0;
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+  }
+
+  .summary-doc-card {
+    background: linear-gradient(135deg, var(--navy) 0%, #0D3C4A 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 15px;
+    border-left: 5px solid var(--mint);
+  }
+
+  .summary-doc-name {
+    font-size: 1.16rem;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  .summary-doc-qual {
+    font-size: 0.86rem;
+    color: #E7F4F6;
+    margin-top: 2px;
+  }
+
+  .summary-doc-affil {
+    font-size: 0.82rem;
+    color: var(--mint-light);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .summary-doc-addr {
+    font-size: 0.86rem;
+    color: #FFFFFF;
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(117, 201, 181, 0.35);
+    line-height: 1.48;
+  }
+
+  .contact-dr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    text-decoration: none;
+    background: #1B7A4A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    min-height: 48px;
+    text-align: center;
+  }
+
+  .phone-pill {
+    background: #FFFFFF;
+    color: var(--navy);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .disclaimer-note {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  @media (max-width: 380px) {
+    .intro-hero {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 11px;
+      padding: 15px 13px;
+    }
+    .hero-mascot-wrap {
+      width: 72px;
+      height: 80px;
+    }
+  }
+
   @media print {
-    body { background: #fff; }
-    .topbar, .progress-wrap, .btn-row { display: none !important; }
-    .stage { padding: 0; }
-    .app-card { box-shadow: none; max-width: 100%; border-radius: 0; }
-  }
-
-:root {
-  --teal: #00646B;
-  --teal-dark: #004A50;
-  --teal-light: #E4F2EF;
-  --navy: #142C3D;
-  --navy-deep: #0E1F2B;
-  --bone: #F5F2E9;
-  --ivory: #F5F2E9;
-  --aqua: #75C9B5;
-  --aqua-bright: #75C9B5;
-  --cyan-ice: #75C9B5;
-  --cyan-mist: #E6F4F0;
-  --cyan-border: #75C9B5;
-  --maroon: #9E1B32;
-  --maroon-soft: #F9ECEF;
-  --amber-soft: #FBF4E4;
-  --amber-border: #C99B3B;
-  --amber-text: #5E3B00;
-  --text-main: #142C3D;
-  --text-muted: #395061;
-  --border: #D9D5C9;
-}
-
-body {
-  background: linear-gradient(160deg, #142C3D 0%, #0E1F2B 60%, #004A50 100%);
-  color: var(--navy);
-}
-
-.topbar {
-  background: rgba(20, 44, 61, 0.96);
-  border-bottom: 1px solid rgba(117, 201, 181, 0.35);
-}
-
-.brand-pulse {
-  background: rgba(0, 100, 107, 0.45);
-  border: 1px solid #75C9B5;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-}
-
-.lang-btn.active {
-  background: #00646B;
-  color: #F5F2E9;
-  box-shadow: none;
-}
-
-.reset-top-btn:hover, .icon-btn:hover, .icon-btn.active {
-  background: #00646B;
-  color: #F5F2E9;
-  border-color: #75C9B5;
-}
-
-.progress-bar {
-  background: linear-gradient(90deg, #00646B 0%, #75C9B5 100%);
-  box-shadow: none;
-}
-
-.app-card {
-  background: #F5F2E9;
-  box-shadow: 0 24px 60px rgba(14, 31, 43, 0.45), 0 0 0 1px rgba(117, 201, 181, 0.35);
-}
-
-.intro-hero {
-  background: linear-gradient(155deg, #142C3D 0%, #00646B 100%);
-  color: #F5F2E9;
-}
-
-.intro-hero p {
-  color: #F5F2E9;
-}
-
-.doc-strip {
-  background: rgba(20, 44, 61, 0.55);
-  border: 1px solid rgba(117, 201, 181, 0.45);
-  color: #75C9B5;
-}
-
-.step-header {
-  background: linear-gradient(135deg, #00646B 0%, #142C3D 100%);
-  color: #F5F2E9;
-  border-bottom: 3px solid #75C9B5;
-}
-
-.step-pill {
-  background: rgba(117, 201, 181, 0.18);
-  border: 1px solid #75C9B5;
-  color: #75C9B5;
-}
-
-.step-badge {
-  background: rgba(20, 44, 61, 0.75);
-  border: 1px solid #75C9B5;
-  color: #75C9B5;
-}
-
-.opt-card, .field-group, .dil-tip, .disclaimer-note, .test-chip {
-  background: #F5F2E9;
-  border-color: #D8D3C5;
-  box-shadow: 0 6px 18px rgba(20, 44, 61, 0.05);
-}
-
-.opt-card:hover {
-  border-color: #00646B;
-  background: #EFECE2;
-}
-
-.opt-card.selected {
-  background: rgba(117, 201, 181, 0.22);
-  border-color: #00646B;
-}
-
-.opt-card.urgent-opt.selected {
-  background: #F9ECEF;
-  border-color: #9E1B32;
-}
-
-.opt-card.selected .check-box {
-  background: #00646B;
-  border-color: #00646B;
-  color: #F5F2E9;
-}
-
-.opt-card.urgent-opt.selected .check-box {
-  background: #9E1B32;
-  border-color: #9E1B32;
-  color: #F5F2E9;
-}
-
-.opt-title, .field-group label {
-  color: #142C3D;
-}
-
-.opt-sub, .disclaimer-note {
-  color: #395061;
-}
-
-.field-group select, .field-group input {
-  background: #FAF8F3;
-  border: 1.5px solid #C8C3B4;
-  color: #142C3D;
-}
-
-.dil-tip {
-  border-left: 5px solid #00646B;
-  border-top: 1px solid #75C9B5;
-  border-right: 1px solid #75C9B5;
-  border-bottom: 1px solid #75C9B5;
-}
-
-.dil-tip-icon {
-  background: rgba(117, 201, 181, 0.25);
-  border-color: #75C9B5;
-}
-
-.btn-primary {
-  background: #00646B;
-  color: #F5F2E9;
-  border: 1.5px solid #75C9B5;
-  box-shadow: 0 6px 16px rgba(20, 44, 61, 0.18);
-}
-
-.btn-primary:hover {
-  background: #142C3D;
-  color: #F5F2E9;
-}
-
-.btn-secondary {
-  background: #F5F2E9;
-  color: #142C3D;
-  border: 1.5px solid #B8B2A2;
-}
-
-.btn-secondary:hover {
-  border-color: #00646B;
-  background: #EAE5D8;
-}
-
-.test-chip {
-  border: 1.5px solid #00646B;
-  color: #142C3D;
-  background: rgba(117, 201, 181, 0.16);
-}
-
-.result-urgent {
-  background: #F9ECEF;
-  border-color: #9E1B32;
-  color: #5E111B;
-}
-
-.result-moderate {
-  background: var(--amber-soft);
-  border-color: var(--amber-border);
-  color: var(--amber-text);
-}
-
-.result-routine {
-  background: rgba(117, 201, 181, 0.18);
-  border-color: #00646B;
-  color: #142C3D;
-}
-
-.contact-dr-btn {
-  background: #00646B;
-  color: #F5F2E9;
-  border: 1.5px solid #75C9B5;
-  box-shadow: 0 8px 20px rgba(20, 44, 61, 0.22);
-}
-
-.contact-dr-btn:hover {
-  background: #142C3D;
-  color: #F5F2E9;
-}
-
-.phone-pill {
-  background: #75C9B5;
-  color: #142C3D;
-}
-
-:focus-visible {
-  outline: 3px solid #75C9B5;
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
-
-@media (max-width: 520px) {
-  .stage { padding: 12px 8px 32px; }
-  .step-body { padding: 18px 14px; }
-  .intro-hero h1 { font-size: calc(1.5rem * var(--font-scale)); }
-}
-
-@media print {
-  @page { size: A4; margin: 10mm; }
-  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #whatsappConsultBtn, #s3Edit, #s3Print, #s3Close { display: none !important; }
-}
-
-
-.step-progress-card {
-  background: #FAF8F3;
-  border: 1.5px solid #75C9B5;
-  border-radius: 14px;
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 4px 14px rgba(20, 44, 61, 0.05);
-}
-
-.step-progress-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: #142C3D;
-}
-
-.step-progress-done {
-  color: #00646B;
-}
-
-.step-progress-rem {
-  color: #9E1B32;
-}
-
-.step-progress-track {
-  width: 100%;
-  height: 9px;
-  border-radius: 999px;
-  background: #DFDBD0;
-  overflow: hidden;
-  border: 1px solid #C8C3B4;
-}
-
-.step-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #00646B 0%, #75C9B5 100%);
-  transition: width 0.3s ease;
-  border-radius: 999px;
-}
-
-
-.summary-doc-card {
-  background: linear-gradient(135deg, #142C3D 0%, #00646B 100%);
-  color: #F5F2E9;
-  border-radius: 16px;
-  padding: 16px 18px;
-  border: 1.5px solid #75C9B5;
-  box-shadow: 0 8px 20px rgba(20, 44, 61, 0.16);
-}
-
-.summary-doc-name {
-  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-  font-size: 1.18rem;
-  font-weight: 800;
-  color: #75C9B5;
-  line-height: 1.3;
-}
-
-.summary-doc-qual {
-  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-  font-size: 0.9rem;
-  color: #F5F2E9;
-  margin-top: 3px;
-  line-height: 1.45;
-}
-
-.summary-doc-affil {
-  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: #75C9B5;
-  margin-top: 4px;
-  line-height: 1.45;
-}
-
-.summary-doc-addr {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(117, 201, 181, 0.35);
-  font-size: 0.92rem;
-  color: #F5F2E9;
-  line-height: 1.55;
-}
-
-
-  .exit-btn {
-    min-height: 36px; padding: 6px 10px; border-radius: 9px;
-    border: 1px solid rgba(255, 190, 190, 0.65);
-    background: rgba(158, 27, 50, 0.88); color: #fff;
-    font: 700 0.78rem 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-    cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  }
-  .exit-btn:active { transform: scale(0.96); }
-
-
-/* Unified Dil Ka Doctor premium brand system + responsive shared header */
-:root {
-  --brand-navy:#142c3d;
-  --brand-teal:#00646b;
-  --brand-teal-deep:#07545b;
-  --brand-mint:#75c9b5;
-  --brand-ivory:#f5f0e5;
-  --brand-ink:#183544;
-  --brand-muted:#52666b;
-  --brand-border:rgba(117,201,181,.32);
-}
-html, body { max-width:100%; overflow-x:hidden; }
-.topbar {
-  box-sizing:border-box;
-  width:100%;
-  min-height:66px;
-  padding:10px clamp(12px,3vw,22px);
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px 12px;
-  background:rgba(20,44,61,.98);
-  border-bottom:1px solid var(--brand-border);
-}
-.brand-mini {
-  flex:1 1 145px;
-  min-width:0;
-  max-width:100%;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  line-height:1.15;
-}
-.brand-mini span {
-  display:block;
-  min-width:0;
-  max-width:100%;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap !important;
-  overflow-wrap:normal;
-  word-break:normal;
-  font-size:clamp(.92rem,2.8vw,1.02rem);
-  font-weight:800;
-  letter-spacing:-.02em;
-}
-.brand-pulse { flex:0 0 38px; width:38px; height:38px; border-radius:11px; }
-.top-actions, .top-controls {
-  display:flex;
-  flex:0 1 auto;
-  min-width:0;
-  max-width:100%;
-  align-items:center;
-  justify-content:flex-end;
-  flex-wrap:wrap;
-  gap:7px;
-}
-.lang-switch { flex:0 0 auto; white-space:nowrap; }
-.lang-btn { padding:7px 11px; min-height:36px; font-size:.84rem; }
-.share-btn, .size-btn, .icon-btn, .reset-top-btn, .exit-btn {
-  flex:0 0 auto;
-  min-height:36px;
-  white-space:nowrap;
-}
-.topbar button { touch-action:manipulation; }
-.progress-wrap { width:100%; }
-@media (max-width:520px) {
-  .topbar {
-    display:grid;
-    grid-template-columns:minmax(0,1fr);
-    justify-content:stretch;
-    gap:8px;
-    padding:9px 12px 10px;
-  }
-  .brand-mini { width:100%; flex:initial; min-height:38px; }
-  .brand-mini span { font-size:.98rem; }
-  .top-actions, .top-controls {
-    width:100%;
-    flex:initial;
-    justify-content:flex-end;
-    gap:6px;
-  }
-  .lang-btn { padding:6px 10px; min-width:58px; }
-  .top-actions button, .top-controls button { font-size:.82rem; }
-}
-@media (max-width:360px) {
-  .topbar { padding-left:10px; padding-right:10px; }
-  .top-actions, .top-controls { gap:5px; }
-  .lang-btn { padding:6px 8px; min-width:52px; }
-  .top-actions .icon-btn, .top-controls .reset-top-btn { padding-left:8px; padding-right:8px; }
-}
-
-
-.dil-kumar-cover{display:block;width:clamp(88px,22vw,124px);height:124px;object-fit:contain;margin:8px auto 12px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.12))}
-@media(max-width:420px){.dil-kumar-cover{width:104px;height:108px;margin:6px auto 9px}}
-
-</style>
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<meta name="theme-color" content="#06283B">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>
-
-/* Consistent compact Android-first header across all patient resources */
-@media(max-width:560px){
-  .topbar{
-    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
-    align-items:center!important;gap:8px!important;padding:9px 12px!important;
-    min-height:62px;overflow:visible;
-  }
-  .brand-mini,.brand,.header-brand{
-    min-width:0!important;max-width:100%;display:flex;align-items:center;gap:9px;
-  }
-  .brand-mini span,.brand-title,.header-title{
-    min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    font-size:clamp(.88rem,3.8vw,1rem)!important;line-height:1.2!important;
-  }
-  .top-actions,.top-controls{
-    grid-column:1/-1;width:100%;display:flex;justify-content:flex-end;
-    align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;
-  }
-  .lang-switch{flex:0 1 auto;min-width:0}
-  .lang-btn{padding:6px 9px!important;min-width:52px;white-space:nowrap}
-  .topbar button{min-height:36px}
-  .top-actions button,.top-controls button{font-size:.8rem}
-}
-@media(max-width:370px){
-  .topbar{padding:8px 9px!important}
-  .top-actions,.top-controls{gap:4px}
-  .lang-btn{padding:5px 7px!important;min-width:47px}
-}
-
-</style>
-
-<style id="elder-light-theme-override">
-  :root {
-    --bg: #F2EFE6;
-    --card: #FFFFFF;
-    --ink: #0F2331;
-    --muted: #1D3546;
-    --teal: #005C63;
-    --teal-dark: #00444A;
-    --teal-light: #E1F2F0;
-    --navy: #142C3D;
-    --navy-deep: #0E202C;
-    --bone: #F2EFE6;
-    --ivory: #FFFFFF;
-    --aqua: #005C63;
-    --aqua-bright: #00747D;
-    --cyan-ice: #E1F2F0;
-    --cyan-mist: #E6F4F1;
-    --cyan-border: #9CCAC0;
-    --maroon: #8F152A;
-    --maroon-soft: #FCECEF;
-    --amber-soft: #FFF7E6;
-    --amber-border: #C9962C;
-    --amber-text: #4D3200;
-    --text-main: #0F2331;
-    --text-muted: #1D3546;
-    --border: #C8C2B2;
-  }
-
-  body, .stage {
-    background: #F2EFE6 !important;
-    color: #0F2331 !important;
-  }
-
-  .book-card, .app-card, .info-card, .field-group, .opt-card, .sim-box, .flip-card, .chk-item, .clean-table, .disclaimer-note {
-    background: #FFFFFF !important;
-    color: #0F2331 !important;
-    border-color: #C8C2B2 !important;
-    box-shadow: 0 2px 8px rgba(15, 35, 49, 0.06) !important;
-    backdrop-filter: none !important;
-  }
-
-  .cover-page, .intro-hero, .page-header, .step-header {
-    background: linear-gradient(135deg, #142C3D 0%, #005C63 100%) !important;
-    color: #FFFFFF !important;
-  }
-
-  .cover-title, .cover-subtitle, .intro-hero h1, .intro-hero p, .page-title, .step-title {
-    color: #FFFFFF !important;
-    text-shadow: none !important;
-  }
-
-  .topbar, .bottom-nav {
-    background: #142C3D !important;
-    color: #FFFFFF !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-  }
-
-  .btn-primary, .start-btn, .nav-btn.primary-next, .contact-dr-btn {
-    background: #005C63 !important;
-    color: #FFFFFF !important;
-    border-color: #75C9B5 !important;
-    box-shadow: none !important;
-  }
-
-  .btn-secondary, .nav-btn, .sim-btn, .route-tab {
-    background: #FFFFFF !important;
-    color: #0F2331 !important;
-    border-color: #9CCAC0 !important;
-    box-shadow: none !important;
-  }
-
-  .sim-btn.active, .route-tab.active, .opt-card.selected, .chk-item.done {
-    background: #E1F2F0 !important;
-    color: #0F2331 !important;
-    border-color: #005C63 !important;
-  }
-
-  .opt-title, .opt-sub, .info-card h4, .info-card p, .info-card li, .lead-text, .page-body, .step-body {
-    color: #0F2331 !important;
+    .topbar, .progress-wrap, .update-bar, .btn-row, .summary-actions, .contact-dr-btn {
+      display: none !important;
+    }
+    body {
+      background: #FFFFFF;
+      padding-bottom: 0;
+    }
+    .stage {
+      max-width: 100%;
+      padding: 0;
+    }
+    .app-card {
+      border: none;
+      box-shadow: none;
+    }
   }
 </style>
-
 </head>
 <body>
 
 <header class="topbar">
-  <div class="brand-mini">
-    <div class="brand-pulse">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#75C9B5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-      </svg>
-    </div>
-    <span id="brandTitle">Dil Ka Doctor</span>
+  <div class="top-left">
+    <a class="home-link" id="homeLink" href="./index.html?lang=hi" aria-label="Back to Home">← <span id="homeText">होम</span></a>
+    <span class="brand-title" id="brandTitle">दिल की जाँच</span>
   </div>
   <div class="top-controls">
-    <div class="lang-switch" role="group" aria-label="Language Switch">
-      <button class="lang-btn active" id="btnHi" onclick="setLang('hi')">हिंदी</button>
-      <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
-    </div>
-    <button class="reset-top-btn" id="sizeBtn" onclick="cycleSize()" aria-label="Text size">A+</button>
-    <button class="reset-top-btn" id="resetBtn" onclick="resetTool()">↺ पुनः शुरू करें</button>
-    <button class="exit-btn" type="button" onclick="exitApp()" aria-label="Close app" title="Close app">✕</button>
+    <button class="ctrl-btn btn-lang" id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language">English</button>
+    <button class="ctrl-btn btn-aplus" id="aplusBtn" type="button" onclick="toggleAPlus()" aria-pressed="false" aria-label="Toggle larger text">A+</button>
+    <button class="ctrl-btn btn-reset" id="resetBtn" type="button" onclick="resetTool()" aria-label="Restart check">↺</button>
   </div>
 </header>
 <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="update-bar" id="updateBar" role="status" aria-live="polite">
+  <span id="updateText">नया अपडेट उपलब्ध है</span>
+  <button class="update-btn" id="updateBtn" type="button" onclick="applyUpdate()">Update Now</button>
+</div>
 
 <main class="stage">
   <article class="app-card">
@@ -1148,29 +795,32 @@ html, body { max-width:100%; overflow-x:hidden; }
     <!-- STEP 0: WELCOME -->
     <section class="step active" id="step0">
       <div class="intro-hero">
-        <div class="step-pill" id="s0Pill">✦ इंटरैक्टिव हृदय स्वास्थ्य मूल्यांकन • 2 मिनट</div>
-        <h1 id="s0Title">अपने दिल की सेहत जांचें</h1>
-<img class="dil-kumar-cover" src="./dil-kumar-mascot.png" alt="Dil Kumar, heart health guide mascot" loading="lazy">
-        <p id="s0Sub">अपने लक्षणों और स्वास्थ्य स्थितियों के आधार पर जानें कि आपके हृदय के लिए कौन-सी प्राथमिक जांच (ECG, 2D ECHO, TMT या ब्लड टेस्ट) उपयोगी हो सकती है।</p>
-        <div class="doc-strip" style="padding: 13px 18px;">
-          <strong>Awareness program by Dr. Himanshu Parashar</strong>
+        <div class="hero-mascot-wrap">
+          <img class="dil-kumar-cover" src="./dil-kumar-mascot.png" alt="Dil Kumar, heart health guide mascot" width="76" height="86">
+        </div>
+        <div class="hero-copy">
+          <div class="step-pill" id="s0Pill">✦ 2 मिनट • हृदय स्वास्थ्य जांच</div>
+          <h1 id="s0Title">अपने दिल की सेहत जांचें</h1>
+          <p id="s0Sub">लक्षणों और जोखिम के आधार पर जानें कि कौन-सी प्राथमिक जांच उपयोगी हो सकती है।</p>
+          <div class="doc-strip" id="s0Byline">Dr. Himanshu Parashar की जागरूकता पहल</div>
         </div>
       </div>
 
       <div class="step-body">
         <div class="step-progress-card" id="progCard0" aria-live="polite">
           <div class="step-progress-top">
-            <span class="step-progress-done" id="progDone0"></span>
-            <span class="step-progress-rem" id="progRem0"></span>
+            <span id="progDone0"></span>
+            <span id="progRem0"></span>
           </div>
           <div class="step-progress-track">
             <div class="step-progress-fill" id="progFill0" style="width:0%;"></div>
           </div>
         </div>
+
         <div class="input-row">
           <div class="field-group">
             <label for="patientName" id="lblName">मरीज़ का नाम (वैकल्पिक)</label>
-            <input type="text" id="patientName" placeholder="जैसे: रमेश कुमार">
+            <input type="text" id="patientName" placeholder="जैसे: रमेश कुमार" autocomplete="name">
           </div>
           <div class="field-group">
             <label for="patientAge" id="lblAge">आयु वर्ग (Age Group)</label>
@@ -1183,16 +833,16 @@ html, body { max-width:100%; overflow-x:hidden; }
           </div>
         </div>
 
-        <div class="dil-tip">
-          <div class="dil-tip-icon">❤️</div>
-          <div>
-            <strong style="color:var(--teal); font-size:0.92rem;" id="s0TipTitle">दिल कुमार का संदेश:</strong>
-            <p style="font-size:0.95rem; margin-top:2px;" id="s0TipText">यह टूल केवल शैक्षणिक जागरूकता के लिए है। किसी भी आपातकालीन लक्षण में तुरंत अस्पताल पहुँचें।</p>
-          </div>
+        <div class="btn-row btn-row-end">
+          <button class="btn-primary" id="btnStart" type="button" onclick="goStep(1)">जांच शुरू करें →</button>
         </div>
 
-        <div class="btn-row" style="justify-content:flex-end;">
-          <button class="btn-primary" id="btnStart" onclick="goStep(1)">जांच शुरू करें (Start Check) →</button>
+        <div class="dil-tip">
+          <div class="dil-tip-icon" aria-hidden="true">❤️</div>
+          <div>
+            <div class="dil-tip-title" id="s0TipTitle">दिल कुमार का संदेश:</div>
+            <p class="dil-tip-text" id="s0TipText">यह टूल केवल शैक्षणिक जागरूकता के लिए है। किसी भी आपातकालीन लक्षण में तुरंत अस्पताल पहुँचें।</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1201,7 +851,7 @@ html, body { max-width:100%; overflow-x:hidden; }
     <section class="step" id="step1">
       <div class="step-header">
         <div>
-          <div class="step-pill" id="s1Pill">चरण 1 / 3 • Symptoms</div>
+          <div class="step-pill" id="s1Pill">चरण 1 / 3 • लक्षण</div>
           <h2 class="step-title" id="s1Title">क्या आपको इनमें से कोई लक्षण महसूस हो रहा है?</h2>
         </div>
         <div class="step-badge">1 / 3</div>
@@ -1209,68 +859,68 @@ html, body { max-width:100%; overflow-x:hidden; }
       <div class="step-body">
         <div class="step-progress-card" id="progCard1" aria-live="polite">
           <div class="step-progress-top">
-            <span class="step-progress-done" id="progDone1"></span>
-            <span class="step-progress-rem" id="progRem1"></span>
+            <span id="progDone1"></span>
+            <span id="progRem1"></span>
           </div>
           <div class="step-progress-track">
-            <div class="step-progress-fill" id="progFill1" style="width:0%;"></div>
+            <div class="step-progress-fill" id="progFill1" style="width:33%;"></div>
           </div>
         </div>
-        <p style="color:var(--text-muted);" id="s1Hint">जो भी लागू हो उस पर टैप करें (एक से अधिक चुन सकते हैं):</p>
+        <p class="hint-text" id="s1Hint">जो भी लागू हो उस पर टैप करें (एक से अधिक चुन सकते हैं):</p>
 
         <div class="option-grid" id="symptomOptions">
-          <div class="opt-card urgent-opt" data-key="chest" data-type="urgent" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card urgent-opt" role="button" tabindex="0" aria-pressed="false" data-key="chest" data-type="urgent" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="symChestTitle">सीने में भारीपन, दबाव या जकड़न</div>
-              <div class="opt-sub" id="symChestSub">चलने पर या आराम करते समय सीने के बीच में दर्द या गैस जैसा भारीपन</div>
+              <div class="opt-title" id="symChestTitle"></div>
+              <div class="opt-sub" id="symChestSub"></div>
             </div>
           </div>
 
-          <div class="opt-card urgent-opt" data-key="radiating" data-type="urgent" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card urgent-opt" role="button" tabindex="0" aria-pressed="false" data-key="radiating" data-type="urgent" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="symRadTitle">बाएं हाथ, कंधे, पीठ या जबड़े में दर्द</div>
-              <div class="opt-sub" id="symRadSub">सीने से शुरू होकर हाथ या गर्दन की तरफ जाने वाला दर्द</div>
+              <div class="opt-title" id="symRadTitle"></div>
+              <div class="opt-sub" id="symRadSub"></div>
             </div>
           </div>
 
-          <div class="opt-card urgent-opt" data-key="breath" data-type="urgent" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card urgent-opt" role="button" tabindex="0" aria-pressed="false" data-key="breath" data-type="urgent" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="symBreathTitle">असामान्य सांस फूलना या ठंडा पसीना</div>
-              <div class="opt-sub" id="symBreathSub">सीढ़ियां चढ़ने या थोड़ा चलने पर ही सांस फूलना या घबराहट</div>
+              <div class="opt-title" id="symBreathTitle"></div>
+              <div class="opt-sub" id="symBreathSub"></div>
             </div>
           </div>
 
-          <div class="opt-card" data-key="palp" data-type="symptom" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-key="palp" data-type="symptom" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="symPalpTitle">दिल की धड़कन तेज़/अनियमित होना</div>
-              <div class="opt-sub" id="symPalpSub">घबराहट, धड़कन महसूस होना (Palpitations) या हल्का चक्कर</div>
+              <div class="opt-title" id="symPalpTitle"></div>
+              <div class="opt-sub" id="symPalpSub"></div>
             </div>
           </div>
 
-          <div class="opt-card" data-key="swelling" data-type="symptom" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-key="swelling" data-type="symptom" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="symSwellTitle">पैरों में सूजन या जल्दी थकान</div>
-              <div class="opt-sub" id="symSwellSub">शाम तक टखनों में सूजन या रोज़मर्रा के कामों में थकावट</div>
+              <div class="opt-title" id="symSwellTitle"></div>
+              <div class="opt-sub" id="symSwellSub"></div>
             </div>
           </div>
 
-          <div class="opt-card" data-key="none" data-type="none" onclick="selectNoneSymptom(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-key="none" data-type="none" onclick="selectNoneSymptom(this)" onkeydown="handleOptKey(event, this, true)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="symNoneTitle">कोई लक्षण नहीं है</div>
-              <div class="opt-sub" id="symNoneSub">मैं केवल नियमित हृदय स्वास्थ्य जांच (Preventive Check) चाहता/चाहती हूँ</div>
+              <div class="opt-title" id="symNoneTitle"></div>
+              <div class="opt-sub" id="symNoneSub"></div>
             </div>
           </div>
         </div>
 
         <div class="btn-row">
-          <button class="btn-secondary" id="s1Prev" onclick="goStep(0)">← पिछला</button>
-          <button class="btn-primary" id="s1Next" onclick="goStep(2)">अगला चरण →</button>
+          <button class="btn-secondary" id="s1Prev" type="button" onclick="goStep(0)">← पिछला</button>
+          <button class="btn-primary" id="s1Next" type="button" onclick="goStep(2)">अगला चरण →</button>
         </div>
       </div>
     </section>
@@ -1279,7 +929,7 @@ html, body { max-width:100%; overflow-x:hidden; }
     <section class="step" id="step2">
       <div class="step-header">
         <div>
-          <div class="step-pill" id="s2Pill">चरण 2 / 3 • Risk Factors</div>
+          <div class="step-pill" id="s2Pill">चरण 2 / 3 • रिस्क फैक्टर्स</div>
           <h2 class="step-title" id="s2Title">आपकी स्वास्थ्य पृष्ठभूमि और रिस्क फैक्टर्स</h2>
         </div>
         <div class="step-badge">2 / 3</div>
@@ -1287,77 +937,77 @@ html, body { max-width:100%; overflow-x:hidden; }
       <div class="step-body">
         <div class="step-progress-card" id="progCard2" aria-live="polite">
           <div class="step-progress-top">
-            <span class="step-progress-done" id="progDone2"></span>
-            <span class="step-progress-rem" id="progRem2"></span>
+            <span id="progDone2"></span>
+            <span id="progRem2"></span>
           </div>
           <div class="step-progress-track">
-            <div class="step-progress-fill" id="progFill2" style="width:0%;"></div>
+            <div class="step-progress-fill" id="progFill2" style="width:67%;"></div>
           </div>
         </div>
-        <p style="color:var(--text-muted);" id="s2Hint">लागू होने वाले विकल्प चुनें:</p>
+        <p class="hint-text" id="s2Hint">लागू होने वाले विकल्प चुनें:</p>
 
         <div class="option-grid" id="riskOptions">
-          <div class="opt-card" data-risk="bp" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="bp" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="rBpTitle">हाई ब्लड प्रेशर (High BP)</div>
-              <div class="opt-sub" id="rBpSub">BP 130/80 mmHg से अधिक रहता है या दवा चल रही है</div>
+              <div class="opt-title" id="rBpTitle"></div>
+              <div class="opt-sub" id="rBpSub"></div>
             </div>
           </div>
 
-          <div class="opt-card" data-risk="diabetes" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="diabetes" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="rDiaTitle">डायबिटीज़ (मधुमेह / शुगर)</div>
-              <div class="opt-sub" id="rDiaSub">ब्लड शुगर या HbA1c बढ़ा हुआ है</div>
+              <div class="opt-title" id="rDiaTitle"></div>
+              <div class="opt-sub" id="rDiaSub"></div>
             </div>
           </div>
 
-          <div class="opt-card" data-risk="lipid" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="lipid" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="rLipTitle">हाई कोलेस्ट्रॉल / ट्राइग्लिसराइड्स</div>
-              <div class="opt-sub" id="rLipSub">लिपिड प्रोफाइल में खराब कोलेस्ट्रॉल (LDL) अधिक है</div>
+              <div class="opt-title" id="rLipTitle"></div>
+              <div class="opt-sub" id="rLipSub"></div>
             </div>
           </div>
 
-          <div class="opt-card" data-risk="tobacco" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="tobacco" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="rTobTitle">धूम्रपान / बीड़ी / तम्बाकू</div>
-              <div class="opt-sub" id="rTobSub">वर्तमान में या पूर्व में तम्बाकू का सेवन</div>
+              <div class="opt-title" id="rTobTitle"></div>
+              <div class="opt-sub" id="rTobSub"></div>
             </div>
           </div>
 
-          <div class="opt-card" data-risk="family" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="family" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="rFamTitle">पारिवारिक इतिहास (Family History)</div>
-              <div class="opt-sub" id="rFamSub">माता-पिता या भाई-बहन को कम उम्र में हृदय रोग</div>
+              <div class="opt-title" id="rFamTitle"></div>
+              <div class="opt-sub" id="rFamSub"></div>
             </div>
           </div>
 
-          <div class="opt-card" data-risk="prior" onclick="toggleCard(this)">
-            <div class="check-box">✓</div>
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="prior" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
             <div>
-              <div class="opt-title" id="rPriTitle">पहले स्टेंट या हार्ट प्रॉब्लम रही है</div>
-              <div class="opt-sub" id="rPriSub">फॉलो-अप या नियमित जांच के लिए</div>
+              <div class="opt-title" id="rPriTitle"></div>
+              <div class="opt-sub" id="rPriSub"></div>
             </div>
           </div>
         </div>
 
         <div class="btn-row">
-          <button class="btn-secondary" id="s2Prev" onclick="goStep(1)">← पिछला</button>
-          <button class="btn-primary" id="s2Next" onclick="generateSummary()">रिपोर्ट और सुझाव देखें →</button>
+          <button class="btn-secondary" id="s2Prev" type="button" onclick="goStep(1)">← पिछला</button>
+          <button class="btn-primary" id="s2Next" type="button" onclick="generateSummary(true)">रिपोर्ट और सुझाव देखें →</button>
         </div>
       </div>
     </section>
 
-    <!-- STEP 3: PERSONALIZED SUMMARY -->
+    <!-- STEP 3: SUMMARY -->
     <section class="step" id="step3">
       <div class="step-header">
         <div>
-          <div class="step-pill" id="s3Pill">चरण 3 / 3 • Assessment Summary</div>
+          <div class="step-pill" id="s3Pill">चरण 3 / 3 • सारांश</div>
           <h2 class="step-title" id="s3Title">आपका हृदय स्वास्थ्य सारांश</h2>
         </div>
         <div class="step-badge" id="s3Badge">पूर्ण</div>
@@ -1365,44 +1015,43 @@ html, body { max-width:100%; overflow-x:hidden; }
       <div class="step-body">
         <div class="step-progress-card" id="progCard3" aria-live="polite">
           <div class="step-progress-top">
-            <span class="step-progress-done" id="progDone3"></span>
-            <span class="step-progress-rem" id="progRem3"></span>
+            <span id="progDone3"></span>
+            <span id="progRem3"></span>
           </div>
           <div class="step-progress-track">
-            <div class="step-progress-fill" id="progFill3" style="width:0%;"></div>
+            <div class="step-progress-fill" id="progFill3" style="width:100%;"></div>
           </div>
         </div>
-        <div id="resultBanner" class="result-banner result-routine">
+
+        <div id="resultBanner" class="result-banner result-routine" aria-live="polite">
           <h3 id="resultHeading"></h3>
           <p id="resultText"></p>
         </div>
 
         <div class="field-group">
-          <strong style="color:var(--navy); display:block; margin-bottom:6px;" id="testsHeading">🩺 कार्डियोलॉजी ओपीडी में आमतौर पर की जाने वाली प्राथमिक जांचें:</strong>
+          <strong style="color:var(--navy); display:block; margin-bottom:8px; font-size:0.92rem;" id="testsHeading"></strong>
           <div class="test-chips" id="recommendedTests"></div>
         </div>
 
-        <div class="summary-doc-card" id="summaryDocCard">
+        <div class="summary-doc-card">
           <div class="summary-doc-name">Dr. Himanshu Parashar</div>
           <div class="summary-doc-qual">MBBS, MD (Medicine), DrNB (Cardiology) • Senior Consultant &amp; Interventional Cardiologist</div>
           <div class="summary-doc-affil">Affiliations: MCSI • MACC • IMA Karnal &nbsp;|&nbsp; HMC: HN-22695</div>
-          <div class="summary-doc-addr" id="hospLine"><strong>Dr. Himanshu Parashar</strong><br> • सोम–शनि (Mon–Sat) | Emergency: Call 112 / 108</div>
+          <div class="summary-doc-addr" id="hospLine"></div>
         </div>
 
-        <a id="whatsappConsultBtn" class="contact-dr-btn" href="https://wa.me/918901431430" target="_blank" rel="noopener">
-          <span id="waBtnText">💬 अपनी रिपोर्ट WhatsApp पर Dr. Himanshu Parashar को भेजें</span>
+        <a id="whatsappConsultBtn" class="contact-dr-btn" href="https://wa.me/918901431430" target="_blank" rel="noopener noreferrer">
+          <span id="waBtnText"></span>
           <span class="phone-pill">890-143-1430</span>
         </a>
 
-        <div class="btn-row">
-          <button class="btn-secondary" id="s3Edit" onclick="goStep(2)">← बदलाव करें</button>
-          <button class="btn-secondary" id="s3Print" onclick="window.print()">🖨️ Print / Save Summary</button>
-          <button class="btn-secondary" id="s3Close" style="border-color: var(--maroon); color: var(--maroon);" onclick="closeApp()">✕ बंद करें (Close)</button>
+        <div class="summary-actions">
+          <button class="btn-secondary" id="s3Edit" type="button" onclick="goStep(2)">← बदलाव करें</button>
+          <button class="btn-secondary" id="s3Print" type="button" onclick="window.print()">🖨️ Print / Save</button>
+          <a class="btn-secondary btn-home-end" id="s3Home" href="./index.html?lang=hi">← मुख्य पृष्ठ</a>
         </div>
 
-        <div class="disclaimer-note" id="disclaimerText">
-          <strong>अस्वीकरण (Medical Disclaimer):</strong> यह डिजिटल टूल केवल प्रारंभिक स्वास्थ्य जागरूकता के लिए है और चिकित्सकीय निदान (Medical Diagnosis) का विकल्प नहीं है। सटीक जांच और उपचार के लिए Dr. Himanshu Parashar से परामर्श लें।
-        </div>
+        <div class="disclaimer-note" id="disclaimerText"></div>
       </div>
     </section>
 
@@ -1410,24 +1059,33 @@ html, body { max-width:100%; overflow-x:hidden; }
 </main>
 
 <script>
+  const PREFS_KEY = 'dk_light_prefs';
   let currentStep = 0;
   let currentLang = 'hi';
+  let aPlusOn = false;
+  let swReg = null;
+  let waitingWorker = null;
 
   const i18n = {
     hi: {
-      brandTitle: "Dil Ka Doctor",
-      resetBtn: "↺ पुनः शुरू करें",
-      s0Pill: "✦ इंटरैक्टिव हृदय स्वास्थ्य मूल्यांकन • 2 मिनट",
+      homeText: "होम",
+      brandTitle: "दिल की जाँच",
+      langBtn: "English",
+      resetAria: "पुनः शुरू करें",
+      updateText: "नया अपडेट उपलब्ध है",
+      updateBtn: "Update Now",
+      s0Pill: "✦ 2 मिनट • हृदय स्वास्थ्य जांच",
       s0Title: "अपने दिल की सेहत जांचें",
-      s0Sub: "अपने लक्षणों और स्वास्थ्य स्थितियों के आधार पर जानें कि आपके हृदय के लिए कौन-सी प्राथमिक जांच (ECG, 2D ECHO, TMT या ब्लड टेस्ट) उपयोगी हो सकती है।",
+      s0Sub: "लक्षणों और जोखिम के आधार पर जानें कि कौन-सी प्राथमिक जांच (ECG, 2D ECHO, TMT) उपयोगी हो सकती है।",
+      s0Byline: "Dr. Himanshu Parashar की जागरूकता पहल",
       lblName: "मरीज़ का नाम (वैकल्पिक)",
       namePlaceholder: "जैसे: रमेश कुमार",
       lblAge: "आयु वर्ग (Age Group)",
       ages: ["35 वर्ष से कम", "35 – 50 वर्ष", "51 – 65 वर्ष", "65 वर्ष से अधिक"],
       s0TipTitle: "दिल कुमार का संदेश:",
       s0TipText: "यह टूल केवल शैक्षणिक जागरूकता के लिए है। किसी भी आपातकालीन लक्षण में तुरंत अस्पताल पहुँचें।",
-      btnStart: "जांच शुरू करें (Test Your Heart) →",
-      s1Pill: "चरण 1 / 3 • Symptoms",
+      btnStart: "जांच शुरू करें →",
+      s1Pill: "चरण 1 / 3 • लक्षण",
       s1Title: "क्या आपको इनमें से कोई लक्षण महसूस हो रहा है?",
       s1Hint: "जो भी लागू हो उस पर टैप करें (एक से अधिक चुन सकते हैं):",
       symptoms: {
@@ -1440,7 +1098,7 @@ html, body { max-width:100%; overflow-x:hidden; }
       },
       s1Prev: "← पिछला",
       s1Next: "अगला चरण →",
-      s2Pill: "चरण 2 / 3 • Risk Factors",
+      s2Pill: "चरण 2 / 3 • रिस्क फैक्टर्स",
       s2Title: "आपकी स्वास्थ्य पृष्ठभूमि और रिस्क फैक्टर्स",
       s2Hint: "लागू होने वाले विकल्प चुनें:",
       risks: {
@@ -1453,30 +1111,35 @@ html, body { max-width:100%; overflow-x:hidden; }
       },
       s2Prev: "← पिछला",
       s2Next: "रिपोर्ट और सुझाव देखें →",
-      s3Pill: "चरण 3 / 3 • Assessment Summary",
+      s3Pill: "चरण 3 / 3 • सारांश",
       s3Title: "आपका हृदय स्वास्थ्य सारांश",
       s3Badge: "पूर्ण",
       testsHeading: "🩺 कार्डियोलॉजी ओपीडी में आमतौर पर की जाने वाली प्राथमिक जांचें:",
-      hospLine: "<strong>Dr. Himanshu Parashar</strong><br> • सोम–शनि (Mon–Sat) | Emergency: Call 112 / 108",
-      waBtnText: "💬 अपनी रिपोर्ट WhatsApp पर Dr. Himanshu Parashar को भेजें",
+      hospLine: "<strong>Gajraj Hospital</strong>, Plot No. 75–76, Jarnailly Colony, Karnal 132001<br>सोमवार – शनिवार • 24×7 Cardiac Emergency (Call 112 / 108)",
+      waBtnText: "💬 अपनी रिपोर्ट WhatsApp पर भेजें",
       s3Edit: "← बदलाव करें",
-      s3Print: "🖨️ Print / Save Summary",
-      s3Close: "✕ बंद करें (Close)",
+      s3Print: "🖨️ प्रिंट / सेव करें",
+      s3Home: "← मुख्य पृष्ठ",
       disclaimerHTML: "<strong>अस्वीकरण (Medical Disclaimer):</strong> यह डिजिटल टूल केवल प्रारंभिक स्वास्थ्य जागरूकता के लिए है और चिकित्सकीय निदान (Medical Diagnosis) का विकल्प नहीं है। सटीक जांच और उपचार के लिए Dr. Himanshu Parashar से परामर्श लें।"
     },
     en: {
-      brandTitle: "Dil Ka Doctor",
-      resetBtn: "↺ Restart",
-      s0Pill: "✦ Interactive Heart Health Assessment • 2 Mins",
+      homeText: "Home",
+      brandTitle: "Heart Check",
+      langBtn: "हिंदी",
+      resetAria: "Restart check",
+      updateText: "New app version available",
+      updateBtn: "Update Now",
+      s0Pill: "✦ 2 Mins • Heart Health Check",
       s0Title: "Check Your Heart Health",
-      s0Sub: "Based on your current symptoms and health profile, see which primary cardiac evaluations (ECG, 2D ECHO, TMT, or blood tests) are typically recommended.",
+      s0Sub: "See which primary cardiac evaluations (ECG, 2D ECHO, TMT, or blood tests) suit your profile.",
+      s0Byline: "Awareness program by Dr. Himanshu Parashar",
       lblName: "Patient Name (Optional)",
       namePlaceholder: "e.g., Ramesh Kumar",
       lblAge: "Age Group",
       ages: ["Under 35 Years", "35 – 50 Years", "51 – 65 Years", "Above 65 Years"],
       s0TipTitle: "Message from Dil Kumar:",
       s0TipText: "This tool is strictly for educational awareness. In case of any acute emergency symptoms, please reach the hospital immediately.",
-      btnStart: "Test Your Heart →",
+      btnStart: "Start Heart Check →",
       s1Pill: "Step 1 / 3 • Symptoms",
       s1Title: "Are you experiencing any of these symptoms?",
       s1Hint: "Tap all that apply (you may select multiple options):",
@@ -1503,53 +1166,78 @@ html, body { max-width:100%; overflow-x:hidden; }
       },
       s2Prev: "← Back",
       s2Next: "View Summary & Guidance →",
-      s3Pill: "Step 3 / 3 • Assessment Summary",
+      s3Pill: "Step 3 / 3 • Summary",
       s3Title: "Your Heart Health Summary",
       s3Badge: "Completed",
       testsHeading: "🩺 Primary Cardiac Evaluations Typically Assessed in OPD:",
-      hospLine: "<strong>Dr. Himanshu Parashar</strong><br> • Mon–Sat (Emergency: Call 112 / 108)",
-      waBtnText: "💬 Share Summary on WhatsApp with Dr. Himanshu Parashar",
+      hospLine: "<strong>Gajraj Hospital</strong>, Plot No. 75–76, Jarnailly Colony, Karnal 132001<br>Monday – Saturday • 24×7 Cardiac Emergency (Call 112 / 108)",
+      waBtnText: "💬 Share Summary on WhatsApp",
       s3Edit: "← Edit Answers",
-      s3Print: "🖨️ Print / Save Summary",
-      s3Close: "✕ Close",
-      s3Close: "✕ बंद करें (Close)",
+      s3Print: "🖨️ Print / Save",
+      s3Home: "← Back to Home",
       disclaimerHTML: "<strong>Medical Disclaimer:</strong> This digital tool is intended solely for patient awareness and does not replace a clinical medical diagnosis. Please consult Dr. Himanshu Parashar for an accurate evaluation."
     }
   };
 
-  function exitApp() {
-    const isHindi = document.documentElement.lang !== 'en';
-    const promptText = isHindi
-      ? 'क्या आप Dil Ka Doctor बंद करना चाहते हैं? OK दबाने पर ऐप बंद करने की कोशिश होगी।'
-      : 'Would you like to close Dil Ka Doctor? The app will attempt to close.';
-    if (!window.confirm(promptText)) return;
-    window.close();
-    window.setTimeout(() => {
-      window.alert(isHindi
-        ? 'यह ऐप स्वयं को पूरी तरह बंद नहीं कर सकता। बंद करने के लिए अपने फ़ोन का Back या Home बटन इस्तेमाल करें, या Recent Apps से ऐप हटाएँ।'
-        : 'Your phone does not allow this app to close itself. Use your phone’s Back or Home control, or dismiss it from Recent Apps.');
-    }, 250);
+  const progressLabels = {
+    hi: [
+      { done: "प्रगति: 0% (शुरुआत)", rem: "बाकी: 3 चरण", pct: 0 },
+      { done: "प्रगति: 33% (1 / 3 चरण)", rem: "बाकी: 2 चरण", pct: 33 },
+      { done: "प्रगति: 67% (2 / 3 चरण)", rem: "बाकी: 1 चरण", pct: 67 },
+      { done: "प्रगति: 100% (पूर्ण)", rem: "रिपोर्ट तैयार", pct: 100 }
+    ],
+    en: [
+      { done: "Progress: 0% (Start)", rem: "3 steps remaining", pct: 0 },
+      { done: "Progress: 33% (1 / 3)", rem: "2 steps remaining", pct: 33 },
+      { done: "Progress: 67% (2 / 3)", rem: "1 step remaining", pct: 67 },
+      { done: "Progress: 100% (Done)", rem: "Summary ready", pct: 100 }
+    ]
+  };
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify({ lang: currentLang, aPlusOn }));
+    } catch (e) {}
+  }
+
+  function updateStepProgressUI() {
+    const info = progressLabels[currentLang][currentStep] || progressLabels[currentLang][0];
+    for (let i = 0; i < 4; i++) {
+      const doneEl = document.getElementById('progDone' + i);
+      const remEl = document.getElementById('progRem' + i);
+      const fillEl = document.getElementById('progFill' + i);
+      if (doneEl) doneEl.textContent = info.done;
+      if (remEl) remEl.textContent = info.rem;
+      if (fillEl) fillEl.style.width = info.pct + '%';
+    }
   }
 
   function setLang(lang) {
-    currentLang = lang;
-    document.documentElement.lang = lang;
-    document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
-    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    currentLang = lang === 'en' ? 'en' : 'hi';
+    document.documentElement.lang = currentLang;
+    const t = i18n[currentLang];
 
-    const t = i18n[lang];
+    document.getElementById('homeText').textContent = t.homeText;
+    document.getElementById('homeLink').href = './index.html?lang=' + currentLang;
+    document.getElementById('s3Home').href = './index.html?lang=' + currentLang;
+    document.getElementById('s3Home').textContent = t.s3Home;
     document.getElementById('brandTitle').textContent = t.brandTitle;
-    document.getElementById('resetBtn').textContent = t.resetBtn;
+    document.getElementById('langBtn').textContent = t.langBtn;
+    document.getElementById('resetBtn').setAttribute('aria-label', t.resetAria);
+    document.getElementById('resetBtn').setAttribute('title', t.resetAria);
+    document.getElementById('updateText').textContent = t.updateText;
+    document.getElementById('updateBtn').textContent = t.updateBtn;
+
     document.getElementById('s0Pill').textContent = t.s0Pill;
     document.getElementById('s0Title').textContent = t.s0Title;
     document.getElementById('s0Sub').textContent = t.s0Sub;
+    document.getElementById('s0Byline').textContent = t.s0Byline;
     document.getElementById('lblName').textContent = t.lblName;
     document.getElementById('patientName').placeholder = t.namePlaceholder;
     document.getElementById('lblAge').textContent = t.lblAge;
-    document.getElementById('optAge1').textContent = t.ages[0];
-    document.getElementById('optAge2').textContent = t.ages[1];
-    document.getElementById('optAge3').textContent = t.ages[2];
-    document.getElementById('optAge4').textContent = t.ages[3];
+    ['optAge1', 'optAge2', 'optAge3', 'optAge4'].forEach((id, i) => {
+      document.getElementById(id).textContent = t.ages[i];
+    });
     document.getElementById('s0TipTitle').textContent = t.s0TipTitle;
     document.getElementById('s0TipText').textContent = t.s0TipText;
     document.getElementById('btnStart').textContent = t.btnStart;
@@ -1557,36 +1245,36 @@ html, body { max-width:100%; overflow-x:hidden; }
     document.getElementById('s1Pill').textContent = t.s1Pill;
     document.getElementById('s1Title').textContent = t.s1Title;
     document.getElementById('s1Hint').textContent = t.s1Hint;
-    document.getElementById('symChestTitle').textContent = t.symptoms.chest[0];
-    document.getElementById('symChestSub').textContent = t.symptoms.chest[1];
-    document.getElementById('symRadTitle').textContent = t.symptoms.radiating[0];
-    document.getElementById('symRadSub').textContent = t.symptoms.radiating[1];
-    document.getElementById('symBreathTitle').textContent = t.symptoms.breath[0];
-    document.getElementById('symBreathSub').textContent = t.symptoms.breath[1];
-    document.getElementById('symPalpTitle').textContent = t.symptoms.palp[0];
-    document.getElementById('symPalpSub').textContent = t.symptoms.palp[1];
-    document.getElementById('symSwellTitle').textContent = t.symptoms.swelling[0];
-    document.getElementById('symSwellSub').textContent = t.symptoms.swelling[1];
-    document.getElementById('symNoneTitle').textContent = t.symptoms.none[0];
-    document.getElementById('symNoneSub').textContent = t.symptoms.none[1];
+    const symMap = {
+      chest: ['symChestTitle', 'symChestSub'],
+      radiating: ['symRadTitle', 'symRadSub'],
+      breath: ['symBreathTitle', 'symBreathSub'],
+      palp: ['symPalpTitle', 'symPalpSub'],
+      swelling: ['symSwellTitle', 'symSwellSub'],
+      none: ['symNoneTitle', 'symNoneSub']
+    };
+    for (const k in symMap) {
+      document.getElementById(symMap[k][0]).textContent = t.symptoms[k][0];
+      document.getElementById(symMap[k][1]).textContent = t.symptoms[k][1];
+    }
     document.getElementById('s1Prev').textContent = t.s1Prev;
     document.getElementById('s1Next').textContent = t.s1Next;
 
     document.getElementById('s2Pill').textContent = t.s2Pill;
     document.getElementById('s2Title').textContent = t.s2Title;
     document.getElementById('s2Hint').textContent = t.s2Hint;
-    document.getElementById('rBpTitle').textContent = t.risks.bp[0];
-    document.getElementById('rBpSub').textContent = t.risks.bp[1];
-    document.getElementById('rDiaTitle').textContent = t.risks.diabetes[0];
-    document.getElementById('rDiaSub').textContent = t.risks.diabetes[1];
-    document.getElementById('rLipTitle').textContent = t.risks.lipid[0];
-    document.getElementById('rLipSub').textContent = t.risks.lipid[1];
-    document.getElementById('rTobTitle').textContent = t.risks.tobacco[0];
-    document.getElementById('rTobSub').textContent = t.risks.tobacco[1];
-    document.getElementById('rFamTitle').textContent = t.risks.family[0];
-    document.getElementById('rFamSub').textContent = t.risks.family[1];
-    document.getElementById('rPriTitle').textContent = t.risks.prior[0];
-    document.getElementById('rPriSub').textContent = t.risks.prior[1];
+    const riskMap = {
+      bp: ['rBpTitle', 'rBpSub'],
+      diabetes: ['rDiaTitle', 'rDiaSub'],
+      lipid: ['rLipTitle', 'rLipSub'],
+      tobacco: ['rTobTitle', 'rTobSub'],
+      family: ['rFamTitle', 'rFamSub'],
+      prior: ['rPriTitle', 'rPriSub']
+    };
+    for (const k in riskMap) {
+      document.getElementById(riskMap[k][0]).textContent = t.risks[k][0];
+      document.getElementById(riskMap[k][1]).textContent = t.risks[k][1];
+    }
     document.getElementById('s2Prev').textContent = t.s2Prev;
     document.getElementById('s2Next').textContent = t.s2Next;
 
@@ -1598,37 +1286,74 @@ html, body { max-width:100%; overflow-x:hidden; }
     document.getElementById('waBtnText').textContent = t.waBtnText;
     document.getElementById('s3Edit').textContent = t.s3Edit;
     document.getElementById('s3Print').textContent = t.s3Print;
-    document.getElementById('s3Close').textContent = t.s3Close;
     document.getElementById('disclaimerText').innerHTML = t.disclaimerHTML;
 
     if (currentStep === 3) {
       generateSummary(false);
     }
+    updateStepProgressUI();
+    savePrefs();
+  }
+
+  function toggleLang() {
+    setLang(currentLang === 'hi' ? 'en' : 'hi');
+  }
+
+  function applyAPlus(enabled) {
+    aPlusOn = Boolean(enabled);
+    document.documentElement.style.setProperty('--font-scale', aPlusOn ? '1.18' : '1.04');
+    const btn = document.getElementById('aplusBtn');
+    btn.classList.toggle('active', aPlusOn);
+    btn.setAttribute('aria-pressed', aPlusOn ? 'true' : 'false');
+    savePrefs();
+  }
+
+  function toggleAPlus() {
+    applyAPlus(!aPlusOn);
   }
 
   function goStep(stepIndex) {
     document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
     document.getElementById('step' + stepIndex).classList.add('active');
     currentStep = stepIndex;
-
-    const pct = ((stepIndex + 1) / 4) * 100;
-    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressBar').style.width = (((stepIndex + 1) / 4) * 100) + '%';
+    updateStepProgressUI();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function syncCardAria(el) {
+    el.setAttribute('aria-pressed', el.classList.contains('selected') ? 'true' : 'false');
   }
 
   function toggleCard(el) {
     if (el.parentElement.id === 'symptomOptions' && el.getAttribute('data-type') !== 'none') {
       const noneCard = document.querySelector('#symptomOptions [data-type="none"]');
-      if (noneCard) noneCard.classList.remove('selected');
+      if (noneCard) {
+        noneCard.classList.remove('selected');
+        syncCardAria(noneCard);
+      }
     }
     el.classList.toggle('selected');
+    syncCardAria(el);
   }
 
   function selectNoneSymptom(el) {
     document.querySelectorAll('#symptomOptions .opt-card').forEach(c => {
-      if (c !== el) c.classList.remove('selected');
+      if (c !== el) {
+        c.classList.remove('selected');
+        syncCardAria(c);
+      }
     });
     el.classList.toggle('selected');
+    syncCardAria(el);
+  }
+
+  function handleOptKey(e, el, isNone) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (isNone) selectNoneSymptom(el);
+      else toggleCard(el);
+    }
   }
 
   function generateSummary(shouldNavigate = true) {
@@ -1640,7 +1365,6 @@ html, body { max-width:100%; overflow-x:hidden; }
 
     const selectedSymptoms = Array.from(document.querySelectorAll('#symptomOptions .opt-card.selected'));
     const selectedRisks = Array.from(document.querySelectorAll('#riskOptions .opt-card.selected'));
-
     const hasUrgent = selectedSymptoms.some(c => c.getAttribute('data-type') === 'urgent');
     const hasOtherSymptom = selectedSymptoms.some(c => c.getAttribute('data-type') === 'symptom');
     const riskKeys = selectedRisks.map(c => c.getAttribute('data-risk'));
@@ -1651,8 +1375,7 @@ html, body { max-width:100%; overflow-x:hidden; }
     const testsContainer = document.getElementById('recommendedTests');
 
     banner.className = 'result-banner';
-
-    let tests = currentLang === 'hi'
+    const tests = currentLang === 'hi'
       ? ['ECG (ईसीजी)', 'Blood Pressure & Pulse Check']
       : ['ECG (Electrocardiogram)', 'Blood Pressure & Pulse Check'];
 
@@ -1661,12 +1384,12 @@ html, body { max-width:100%; overflow-x:hidden; }
       if (currentLang === 'hi') {
         const g = name ? `${name} जी, ` : '';
         heading.textContent = '🚨 तत्काल हृदय रोग विशेषज्ञ से जांच आवश्यक है';
-        text.textContent = `${g}आपके द्वारा चुने गए लक्षणों (जैसे सीने में भारीपन, दर्द फैलना या सांस फूलना) की तुरंत जांच ज़रूरी है। तुरंत 112 (या एम्बुलेंस 108) पर संपर्क करें और देरी किए बिना Dr. Himanshu Parashar में तत्काल ECG व कार्डियोलॉजी परामर्श लें।`;
+        text.textContent = `${g}आपके द्वारा चुने गए लक्षणों (जैसे सीने में भारीपन, दर्द फैलना या सांस फूलना) की तुरंत जांच ज़रूरी है। तुरंत 112 (या एम्बुलेंस 108) पर कॉल करें और देरी किए बिना Gajraj Hospital, Karnal में तत्काल ECG व कार्डियोलॉजी परामर्श लें।`;
         tests.push('2D ECHO (इकोकार्डियोग्राफी)', 'Cardiac Biomarkers (Troponin)', 'Lipid Profile & HbA1c');
       } else {
         const g = name ? `${name}, ` : '';
         heading.textContent = '🚨 Immediate Cardiology Evaluation Recommended';
-        text.textContent = `${g}the symptoms you selected (such as chest heaviness, radiating discomfort, or breathlessness) require prompt evaluation. Please call 112 (or ambulance 108) immediately and visit Dr. Himanshu Parashar without delay for an ECG and cardiology consultation.`;
+        text.textContent = `${g}the symptoms you selected (such as chest heaviness, radiating discomfort, or breathlessness) require prompt evaluation. Please call 112 (or ambulance 108) immediately and visit Gajraj Hospital, Karnal without delay for an ECG and cardiology consultation.`;
         tests.push('2D ECHO (Echocardiography)', 'Cardiac Biomarkers (Troponin)', 'Lipid Profile & HbA1c');
       }
     } else if (hasOtherSymptom || riskKeys.includes('prior') || riskKeys.length >= 2 || ageVal === 'over65') {
@@ -1702,26 +1425,25 @@ html, body { max-width:100%; overflow-x:hidden; }
     const sympList = selectedSymptoms.length
       ? selectedSymptoms.map(c => t.symptoms[c.getAttribute('data-key')][2]).join(', ')
       : (currentLang === 'hi' ? 'कोई विशेष लक्षण नहीं' : 'No specific symptoms');
-
     const riskList = selectedRisks.length
       ? selectedRisks.map(c => t.risks[c.getAttribute('data-risk')][2]).join(', ')
       : (currentLang === 'hi' ? 'कोई ज्ञात रिस्क फैक्टर नहीं' : 'No known risk factors');
 
     const waMsg = currentLang === 'hi'
       ? `नमस्ते Dr. Himanshu Parashar,\n` +
-        `मैंने वेबसाइट पर Heart Health Check पूरा किया है:\n` +
+        `मैंने Dil Ka Doctor पर Heart Health Check पूरा किया है:\n` +
         (name ? `• नाम: ${name}\n` : '') +
         `• आयु वर्ग: ${ageLabel}\n` +
         `• लक्षण: ${sympList}\n` +
         `• रिस्क फैक्टर्स: ${riskList}\n\n` +
-        `कृपया Dr. Himanshu Parashar में OPD परामर्श का समय बताएं।`
+        `कृपया Gajraj Hospital, Karnal में OPD परामर्श का समय बताएं।`
       : `Hello Dr. Himanshu Parashar,\n` +
-        `I have completed the Heart Health Check on your website:\n` +
+        `I have completed the Heart Health Check on Dil Ka Doctor:\n` +
         (name ? `• Name: ${name}\n` : '') +
         `• Age Group: ${ageLabel}\n` +
         `• Symptoms: ${sympList}\n` +
         `• Risk Factors: ${riskList}\n\n` +
-        `Please let me know OPD consultation availability at Dr. Himanshu Parashar.`;
+        `Please let me know OPD consultation availability at Gajraj Hospital, Karnal.`;
 
     document.getElementById('whatsappConsultBtn').href =
       'https://wa.me/918901431430?text=' + encodeURIComponent(waMsg);
@@ -1731,169 +1453,57 @@ html, body { max-width:100%; overflow-x:hidden; }
     }
   }
 
-
-  function closeApp() {
-    window.location.href = './index.html';
-  }
-
   function resetTool() {
-    document.querySelectorAll('.opt-card.selected').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.opt-card.selected').forEach(c => {
+      c.classList.remove('selected');
+      syncCardAria(c);
+    });
     document.getElementById('patientName').value = '';
     document.getElementById('patientAge').value = '35to50';
     goStep(0);
   }
 
-  const sizes = [100, 116, 130];
-  let sizeIdx = 0;
-  function applySize() {
-    document.documentElement.style.fontSize = sizes[sizeIdx] + '%';
+  /* Restore unified prefs (with legacy fallback) */
+  let saved = {}, legacyCheck = {}, legacyHub = {};
+  try { saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); } catch (e) {}
+  try { legacyCheck = JSON.parse(localStorage.getItem('dkhc') || '{}'); } catch (e) {}
+  try { legacyHub = JSON.parse(localStorage.getItem('dkhub') || '{}'); } catch (e) {}
+  const qLang = new URLSearchParams(window.location.search).get('lang');
+  const initialLang = (qLang === 'en' || qLang === 'hi')
+    ? qLang
+    : (saved.lang === 'en' || saved.lang === 'hi'
+        ? saved.lang
+        : (legacyHub.l === 'en' || legacyCheck.l === 'en' ? 'en' : 'hi'));
+  applyAPlus(saved.aPlusOn !== undefined ? saved.aPlusOn : (legacyCheck.s >= 1));
+  setLang(initialLang);
+
+  /* Non-intrusive service worker update banner */
+  function applyUpdate() {
+    if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    setTimeout(() => window.location.reload(), 150);
   }
-  function saveCheckState() {
-    try {
-      localStorage.setItem('dkhc', JSON.stringify({ l: currentLang, s: sizeIdx }));
-    } catch (e) {}
-  }
-  function cycleSize() {
-    sizeIdx = (sizeIdx + 1) % sizes.length;
-    applySize();
-    saveCheckState();
-  }
-  const _origSetLang = setLang;
-  setLang = function(lang) {
-    _origSetLang(lang);
-    const sb = document.getElementById('sizeBtn');
-    if (sb) sb.title = lang === 'hi' ? 'अक्षर का आकार' : 'Text size';
-    saveCheckState();
-    try { const h = JSON.parse(localStorage.getItem('dkhub') || '{}'); h.l = lang; localStorage.setItem('dkhub', JSON.stringify(h)); } catch (e) {}
-  };
-  let savedCheck = {};
-  try {
-    savedCheck = JSON.parse(localStorage.getItem('dkhc') || '{}');
-  } catch (e) {}
-  sizeIdx = (savedCheck.s >= 0 && savedCheck.s < sizes.length) ? savedCheck.s : 0;
-  applySize();
-  const incomingLang = new URLSearchParams(window.location.search).get('lang');
-  let hubLang = null;
-  try { const hubState = JSON.parse(localStorage.getItem('dkhub') || '{}'); if (hubState.l === 'en' || hubState.l === 'hi') hubLang = hubState.l; } catch (e) {}
-  setLang(incomingLang === 'en' || incomingLang === 'hi' ? incomingLang : (hubLang || (savedCheck.l === 'en' ? 'en' : 'hi')));
-  document.getElementById('btnHi').setAttribute('aria-label', 'हिंदी');
-  document.getElementById('btnEn').setAttribute('aria-label', 'English');
-
-
-  const progressLabels = {
-    hi: [
-      { done: "प्रगति: 0% पूर्ण (शुरुआत)", rem: "बाकी: 3 चरण (लक्षण • रिस्क • रिपोर्ट) • 100% शेष", pct: 0 },
-      { done: "प्रगति: 33% पूर्ण (1 / 3 चरण पूरा)", rem: "बाकी: 2 चरण (रिस्क फैक्टर्स और रिपोर्ट) • 67% शेष", pct: 33 },
-      { done: "प्रगति: 67% पूर्ण (2 / 3 चरण पूरे)", rem: "बाकी: 1 चरण (अंतिम रिपोर्ट) • 33% शेष", pct: 67 },
-      { done: "प्रगति: 100% पूर्ण (3 / 3 चरण पूरे)", rem: "बाकी: 0 चरण (जांच पूर्ण)", pct: 100 }
-    ],
-    en: [
-      { done: "Progress: 0% Completed (Not Started)", rem: "Remaining: 3 Steps (Symptoms • Risk • Summary) • 100% Left", pct: 0 },
-      { done: "Progress: 33% Completed (1 of 3 Steps Done)", rem: "Remaining: 2 Steps (Risk Factors & Summary) • 67% Left", pct: 33 },
-      { done: "Progress: 67% Completed (2 of 3 Steps Done)", rem: "Remaining: 1 Step (Final Summary) • 33% Left", pct: 67 },
-      { done: "Progress: 100% Completed (All 3 Steps Done)", rem: "Remaining: 0 Steps (Assessment Complete)", pct: 100 }
-    ]
-  };
-
-  function updateStepProgressUI() {
-    const info = progressLabels[currentLang][currentStep] || progressLabels[currentLang][0];
-    for (let i = 0; i < 4; i++) {
-      const doneEl = document.getElementById('progDone' + i);
-      const remEl = document.getElementById('progRem' + i);
-      const fillEl = document.getElementById('progFill' + i);
-      if (doneEl) doneEl.textContent = info.done;
-      if (remEl) remEl.textContent = info.rem;
-      if (fillEl) fillEl.style.width = info.pct + '%';
-    }
-  }
-
-  const _origGoStep = goStep;
-  goStep = function(stepIndex) {
-    _origGoStep(stepIndex);
-    updateStepProgressUI();
-  };
-
-  const _prevSetLang = setLang;
-  setLang = function(lang) {
-    _prevSetLang(lang);
-    updateStepProgressUI();
-  };
-
-  updateStepProgressUI();
-
-</script>
-
-<script>
-/* Dil Ka Doctor: quiet PWA update checks.
-   Checks at startup, when the app returns to the foreground, and at least every 24 hours.
-   A newly activated worker refreshes the page only after the user returns from background. */
-(function () {
-  if (!('serviceWorker' in navigator)) return;
-  var registration = null;
-  var updatePending = false;
-  var wasHidden = document.visibilityState === 'hidden';
-  var reloadKey = 'dkd-sw-reloaded';
-
-  function safeReloadOnReturn() {
-    if (updatePending && wasHidden && document.visibilityState === 'visible') {
-      updatePending = false;
-      if (sessionStorage.getItem(reloadKey) !== '1') {
-        sessionStorage.setItem(reloadKey, '1');
-        window.location.reload();
-      }
-    }
-  }
-
-  navigator.serviceWorker.addEventListener('controllerchange', function () {
-    updatePending = true;
-    safeReloadOnReturn();
-  });
-
-  function checkForUpdate() {
-    if (!registration || !navigator.onLine) return;
-    var now = Date.now();
-    var last = Number(localStorage.getItem('dkd-last-update-check') || 0);
-    if (now - last >= 24 * 60 * 60 * 1000) {
-      localStorage.setItem('dkd-last-update-check', String(now));
-      registration.update().catch(function () {});
-    } else {
-      /* Still ask the browser to check when the app is opened or resumed. */
-      registration.update().catch(function () {});
-    }
-  }
-
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js')
-      .then(function (reg) {
-        registration = reg;
-        checkForUpdate();
-        reg.addEventListener('updatefound', function () {
-          var installing = reg.installing;
-          if (!installing) return;
-          installing.addEventListener('statechange', function () {
-            if (installing.state === 'installed' && navigator.serviceWorker.controller) {
-              /* The worker activates itself; reload is deferred until the next return. */
-              updatePending = true;
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => {
+      try {
+        swReg = await navigator.serviceWorker.register('./sw.js');
+        if (swReg.waiting) {
+          waitingWorker = swReg.waiting;
+          document.getElementById('updateBar').classList.add('show');
+        }
+        swReg.addEventListener('updatefound', () => {
+          const nw = swReg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              waitingWorker = nw;
+              document.getElementById('updateBar').classList.add('show');
             }
           });
         });
-      }).catch(function () {});
-  });
-
-  window.addEventListener('pageshow', checkForUpdate);
-  window.addEventListener('focus', checkForUpdate);
-  document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'hidden') {
-      wasHidden = true;
-      sessionStorage.removeItem(reloadKey);
-    } else {
-      checkForUpdate();
-      if (wasHidden) safeReloadOnReturn();
-      wasHidden = false;
-    }
-  });
-})();
+        swReg.update().catch(() => {});
+      } catch (e) {}
+    });
+  }
 </script>
-
 </body>
 </html>
