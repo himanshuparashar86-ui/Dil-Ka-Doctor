@@ -455,6 +455,33 @@
     border-color: var(--teal);
   }
 
+  .req-mark {
+    color: #B42318;
+    font-weight: 900;
+  }
+
+  .field-group.invalid {
+    border-color: #B42318;
+    background: #FFF5F5;
+  }
+
+  .field-group.invalid input {
+    border-color: #B42318;
+  }
+
+  .field-error {
+    display: none;
+    margin-top: 6px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: #9E2B39;
+    line-height: 1.35;
+  }
+
+  .field-error.show {
+    display: block;
+  }
+
   .hint-text {
     color: var(--muted);
     font-size: 0.9rem;
@@ -950,18 +977,20 @@
         </div>
 
         <div class="input-row">
-          <div class="field-group">
-            <label for="patientName" id="lblName">मरीज़ का नाम (वैकल्पिक)</label>
-            <input type="text" id="patientName" placeholder="जैसे: रमेश कुमार" autocomplete="name">
+          <div class="field-group" id="nameField">
+            <label for="patientName"><span id="lblName">मरीज़ का नाम</span> <span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="text" id="patientName" placeholder="जैसे: रमेश कुमार" autocomplete="name" required aria-required="true" aria-describedby="errName">
+            <div class="field-error" id="errName" role="alert"></div>
           </div>
-          <div class="field-group">
-            <label for="patientAge" id="lblAge">आयु (वर्षों में, वैकल्पिक)</label>
-            <input type="number" id="patientAge" inputmode="numeric" min="1" max="120" step="1" placeholder="जैसे: 45">
+          <div class="field-group" id="ageField">
+            <label for="patientAge"><span id="lblAge">आयु (वर्षों में)</span> <span class="req-mark" aria-hidden="true">*</span></label>
+            <input type="number" id="patientAge" inputmode="numeric" min="1" max="120" step="1" placeholder="जैसे: 45" required aria-required="true" aria-describedby="errAge">
+            <div class="field-error" id="errAge" role="alert"></div>
           </div>
         </div>
 
         <div class="btn-row btn-row-end">
-          <button class="btn-primary" id="btnStart" type="button" onclick="goStep(1)">जांच शुरू करें →</button>
+          <button class="btn-primary" id="btnStart" type="button" onclick="startCheck()">जांच शुरू करें →</button>
         </div>
 
         <div class="dil-tip">
@@ -1217,10 +1246,12 @@
       s0Title: "अपने दिल की सेहत जांचें",
       s0Sub: "लक्षणों और जोखिम के आधार पर जानें कि कौन-सी प्राथमिक जांच (ECG, 2D ECHO, TMT) उपयोगी हो सकती है।",
       s0Byline: "Dr. Himanshu Parashar की जागरूकता पहल",
-      lblName: "मरीज़ का नाम (वैकल्पिक)",
+      lblName: "मरीज़ का नाम",
       namePlaceholder: "जैसे: रमेश कुमार",
-      lblAge: "आयु (वर्षों में, वैकल्पिक)",
+      lblAge: "आयु (वर्षों में)",
       agePlaceholder: "जैसे: 45",
+      errNameRequired: "कृपया मरीज़ का नाम लिखें।",
+      errAgeRequired: "कृपया 1 से 120 के बीच सही आयु (वर्षों में) लिखें।",
       s0TipTitle: "दिल कुमार का संदेश:",
       s0TipText: "यह टूल केवल शैक्षणिक जागरूकता के लिए है। किसी भी आपातकालीन लक्षण में तुरंत अस्पताल पहुँचें।",
       btnStart: "जांच शुरू करें →",
@@ -1285,10 +1316,12 @@
       s0Title: "Check Your Heart Health",
       s0Sub: "See which primary cardiac evaluations (ECG, 2D ECHO, TMT, or blood tests) suit your profile.",
       s0Byline: "Awareness program by Dr. Himanshu Parashar",
-      lblName: "Patient Name (Optional)",
+      lblName: "Patient Name",
       namePlaceholder: "e.g., Ramesh Kumar",
-      lblAge: "Age (in Years, Optional)",
+      lblAge: "Age (in Years)",
       agePlaceholder: "e.g., 45",
+      errNameRequired: "Please enter the patient's name.",
+      errAgeRequired: "Please enter a valid age in years (1–120).",
       s0TipTitle: "Message from Dil Kumar:",
       s0TipText: "This tool is strictly for educational awareness. In case of any acute emergency symptoms, please reach the hospital immediately.",
       btnStart: "Start Heart Check →",
@@ -1401,6 +1434,12 @@
     document.getElementById('patientName').placeholder = t.namePlaceholder;
     document.getElementById('lblAge').textContent = t.lblAge;
     document.getElementById('patientAge').placeholder = t.agePlaceholder;
+    if (document.getElementById('errName').classList.contains('show')) {
+      document.getElementById('errName').textContent = t.errNameRequired;
+    }
+    if (document.getElementById('errAge').classList.contains('show')) {
+      document.getElementById('errAge').textContent = t.errAgeRequired;
+    }
     document.getElementById('s0TipTitle').textContent = t.s0TipTitle;
     document.getElementById('s0TipText').textContent = t.s0TipText;
     document.getElementById('btnStart').textContent = t.btnStart;
@@ -1567,6 +1606,64 @@
     applyAPlus(!aPlusOn);
   }
 
+  function setFieldInvalid(fieldId, inputId, errId, message) {
+    const field = document.getElementById(fieldId);
+    const input = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    const invalid = Boolean(message);
+    if (field) field.classList.toggle('invalid', invalid);
+    if (input) input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    if (err) {
+      err.textContent = message || '';
+      err.classList.toggle('show', invalid);
+    }
+  }
+
+  function clearPatientErrors() {
+    setFieldInvalid('nameField', 'patientName', 'errName', '');
+    setFieldInvalid('ageField', 'patientAge', 'errAge', '');
+  }
+
+  function validatePatientDetails(focusInvalid = true) {
+    const t = i18n[currentLang];
+    const nameEl = document.getElementById('patientName');
+    const ageEl = document.getElementById('patientAge');
+    const name = nameEl.value.trim();
+    const rawAge = ageEl.value.trim();
+    const ageNum = /^\d+$/.test(rawAge) ? parseInt(rawAge, 10) : NaN;
+    const nameValid = name.length > 0;
+    const ageValid = !isNaN(ageNum) && ageNum >= 1 && ageNum <= 120;
+
+    setFieldInvalid('nameField', 'patientName', 'errName', nameValid ? '' : t.errNameRequired);
+    setFieldInvalid('ageField', 'patientAge', 'errAge', ageValid ? '' : t.errAgeRequired);
+
+    if (focusInvalid) {
+      if (!nameValid) nameEl.focus();
+      else if (!ageValid) ageEl.focus();
+    }
+    return nameValid && ageValid;
+  }
+
+  function startCheck() {
+    if (!validatePatientDetails(true)) return;
+    goStep(1);
+  }
+
+  ['patientName', 'patientAge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      if (id === 'patientName') setFieldInvalid('nameField', 'patientName', 'errName', '');
+      else setFieldInvalid('ageField', 'patientAge', 'errAge', '');
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        startCheck();
+      }
+    });
+  });
+
   function goStep(stepIndex) {
     stopSpeech();
     document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
@@ -1613,10 +1710,15 @@
   }
 
   function generateSummary(shouldNavigate = true) {
+    if (shouldNavigate && !validatePatientDetails(false)) {
+      goStep(0);
+      validatePatientDetails(true);
+      return;
+    }
     const t = i18n[currentLang];
     const name = document.getElementById('patientName').value.trim();
     const rawAge = document.getElementById('patientAge').value.trim();
-    const ageNum = rawAge ? parseInt(rawAge, 10) : NaN;
+    const ageNum = /^\d+$/.test(rawAge) ? parseInt(rawAge, 10) : NaN;
     const hasValidAge = !isNaN(ageNum) && ageNum >= 1 && ageNum <= 120;
 
     const selectedSymptoms = Array.from(document.querySelectorAll('#symptomOptions .opt-card.selected'));
@@ -1718,6 +1820,7 @@
     });
     document.getElementById('patientName').value = '';
     document.getElementById('patientAge').value = '';
+    clearPatientErrors();
     goStep(0);
   }
 
