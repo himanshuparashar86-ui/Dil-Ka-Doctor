@@ -955,13 +955,8 @@
             <input type="text" id="patientName" placeholder="जैसे: रमेश कुमार" autocomplete="name">
           </div>
           <div class="field-group">
-            <label for="patientAge" id="lblAge">आयु वर्ग (Age Group)</label>
-            <select id="patientAge">
-              <option value="under35" id="optAge1">35 वर्ष से कम</option>
-              <option value="35to50" id="optAge2" selected>35 – 50 वर्ष</option>
-              <option value="50to65" id="optAge3">51 – 65 वर्ष</option>
-              <option value="over65" id="optAge4">65 वर्ष से अधिक</option>
-            </select>
+            <label for="patientAge" id="lblAge">आयु (वर्षों में, वैकल्पिक)</label>
+            <input type="number" id="patientAge" inputmode="numeric" min="1" max="120" step="1" placeholder="जैसे: 45">
           </div>
         </div>
 
@@ -1224,8 +1219,8 @@
       s0Byline: "Dr. Himanshu Parashar की जागरूकता पहल",
       lblName: "मरीज़ का नाम (वैकल्पिक)",
       namePlaceholder: "जैसे: रमेश कुमार",
-      lblAge: "आयु वर्ग (Age Group)",
-      ages: ["35 वर्ष से कम", "35 – 50 वर्ष", "51 – 65 वर्ष", "65 वर्ष से अधिक"],
+      lblAge: "आयु (वर्षों में, वैकल्पिक)",
+      agePlaceholder: "जैसे: 45",
       s0TipTitle: "दिल कुमार का संदेश:",
       s0TipText: "यह टूल केवल शैक्षणिक जागरूकता के लिए है। किसी भी आपातकालीन लक्षण में तुरंत अस्पताल पहुँचें।",
       btnStart: "जांच शुरू करें →",
@@ -1292,8 +1287,8 @@
       s0Byline: "Awareness program by Dr. Himanshu Parashar",
       lblName: "Patient Name (Optional)",
       namePlaceholder: "e.g., Ramesh Kumar",
-      lblAge: "Age Group",
-      ages: ["Under 35 Years", "35 – 50 Years", "51 – 65 Years", "Above 65 Years"],
+      lblAge: "Age (in Years, Optional)",
+      agePlaceholder: "e.g., 45",
       s0TipTitle: "Message from Dil Kumar:",
       s0TipText: "This tool is strictly for educational awareness. In case of any acute emergency symptoms, please reach the hospital immediately.",
       btnStart: "Start Heart Check →",
@@ -1405,9 +1400,7 @@
     document.getElementById('lblName').textContent = t.lblName;
     document.getElementById('patientName').placeholder = t.namePlaceholder;
     document.getElementById('lblAge').textContent = t.lblAge;
-    ['optAge1', 'optAge2', 'optAge3', 'optAge4'].forEach((id, i) => {
-      document.getElementById(id).textContent = t.ages[i];
-    });
+    document.getElementById('patientAge').placeholder = t.agePlaceholder;
     document.getElementById('s0TipTitle').textContent = t.s0TipTitle;
     document.getElementById('s0TipText').textContent = t.s0TipText;
     document.getElementById('btnStart').textContent = t.btnStart;
@@ -1622,9 +1615,9 @@
   function generateSummary(shouldNavigate = true) {
     const t = i18n[currentLang];
     const name = document.getElementById('patientName').value.trim();
-    const ageSelect = document.getElementById('patientAge');
-    const ageLabel = ageSelect.options[ageSelect.selectedIndex].text;
-    const ageVal = ageSelect.value;
+    const rawAge = document.getElementById('patientAge').value.trim();
+    const ageNum = rawAge ? parseInt(rawAge, 10) : NaN;
+    const hasValidAge = !isNaN(ageNum) && ageNum >= 1 && ageNum <= 120;
 
     const selectedSymptoms = Array.from(document.querySelectorAll('#symptomOptions .opt-card.selected'));
     const selectedRisks = Array.from(document.querySelectorAll('#riskOptions .opt-card.selected'));
@@ -1657,7 +1650,7 @@
         text.textContent = `${lead} symptoms you selected (such as chest heaviness, radiating discomfort, or breathlessness) require prompt evaluation. Please call 112 (or ambulance 108) immediately and visit Gajraj Hospital, Karnal without delay for an ECG and cardiology consultation.`;
         tests.push('2D ECHO (Echocardiography)', 'Cardiac Biomarkers (Troponin)', 'Lipid Profile & HbA1c');
       }
-    } else if (hasOtherSymptom || riskKeys.includes('prior') || riskKeys.length >= 2 || ageVal === 'over65') {
+    } else if (hasOtherSymptom || riskKeys.includes('prior') || riskKeys.length >= 2 || (hasValidAge && ageNum > 65)) {
       banner.classList.add('result-moderate');
       if (currentLang === 'hi') {
         const g = name ? `${name} जी, ` : '';
@@ -1698,14 +1691,14 @@
       ? `नमस्ते Dr. Himanshu Parashar,\n` +
         `मैंने Dil Ka Doctor पर Heart Health Check पूरा किया है:\n` +
         (name ? `• नाम: ${name}\n` : '') +
-        `• आयु वर्ग: ${ageLabel}\n` +
+        (hasValidAge ? `• आयु: ${ageNum} वर्ष\n` : '') +
         `• लक्षण: ${sympList}\n` +
         `• रिस्क फैक्टर्स: ${riskList}\n\n` +
         `कृपया Gajraj Hospital, Karnal में OPD परामर्श का समय बताएं।`
       : `Hello Dr. Himanshu Parashar,\n` +
         `I have completed the Heart Health Check on Dil Ka Doctor:\n` +
         (name ? `• Name: ${name}\n` : '') +
-        `• Age Group: ${ageLabel}\n` +
+        (hasValidAge ? `• Age: ${ageNum} years\n` : '') +
         `• Symptoms: ${sympList}\n` +
         `• Risk Factors: ${riskList}\n\n` +
         `Please let me know OPD consultation availability at Gajraj Hospital, Karnal.`;
@@ -1724,7 +1717,7 @@
       syncCardAria(c);
     });
     document.getElementById('patientName').value = '';
-    document.getElementById('patientAge').value = '35to50';
+    document.getElementById('patientAge').value = '';
     goStep(0);
   }
 

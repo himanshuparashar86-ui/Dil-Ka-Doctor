@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v49-bp-care';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v50-exact-age';
 const APP_SHELL = [
   './',
   './index.html',
