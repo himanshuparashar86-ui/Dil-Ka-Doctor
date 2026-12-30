@@ -13,7 +13,7 @@ A lightweight, elder-friendly, offline-capable Progressive Web App (PWA) for car
 - `tracker.html` — private, offline daily **BP / Pulse / Sugar & Medicine Tracker** stored on-device (`localStorage`) with a 7-day completion strip, WhatsApp log sharing, print/PDF, CSV export, and floating translucent bottom nav pill
 - `qr.html` — printable Warm Terracotta clinic QR poster sheet (`qr-home.png`, `qr-care.png`, `qr-check.png`) for the waiting room, OPD desk, and discharge summaries
 - `manifest.webmanifest` — PWA metadata, standalone display config, Warm Terracotta theme colors, and `any` + `maskable` icons
-- `sw.js` — service worker (`dil-ka-doctor-pwa-v50-exact-age`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
+- `sw.js` — service worker (`dil-ka-doctor-pwa-v51-required-details`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
 - `dil-kumar-mascot.png` — optimized 3D Dil Kumar mascot artwork (transparency holes repaired)
 - `icon-master.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-64.png` — cohesive Warm Terracotta PWA, iOS, and browser icons matching the mascot and brand palette
 
