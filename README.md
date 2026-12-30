@@ -1,64 +1,35 @@
-# Dil Ka Doctor — GitHub Pages Installable PWA
+# Dil Ka Doctor — Bilingual Heart Health PWA
 
-## Package contents
-- `index.html` — home screen / patient portal
-- `book.html` — bilingual heart-health booklet
-- `check.html` — heart-health check tool
-- `care.html` — post-angioplasty and stent care guide
-- `manifest.webmanifest` — PWA identity, standalone display and app icons
-- `sw.js` — service worker and offline app-shell cache
-- `icon-192.png`, `icon-512.png` — supplied Dil Kumar app icon in required PWA sizes
-- `apple-touch-icon.png`, `favicon-64.png` — iOS home-screen and browser icons
+A lightweight, elder-friendly, offline-capable Progressive Web App (PWA) for cardiac patient awareness by **Dr. Himanshu Parashar** (Gajraj Hospital, Karnal). Designed to run directly on GitHub Pages with zero build step.
 
-## Publish on GitHub Pages
-1. Extract this ZIP.
-2. Upload **the contents** (not the enclosing folder) to the root of your GitHub repository.
-3. In GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then Save.
-5. Open the published HTTPS URL. The service worker requires HTTPS (GitHub Pages provides it) or localhost.
-6. Android: open the site in Chrome and use **Install app** / **Add to Home screen**. iPhone/iPad: open in Safari → Share → **Add to Home Screen**.
+## Contents
 
-## Updating after deployment
-After replacing files, refresh the site once while online. The service worker uses cache version `v5` and will replace the previous app cache on activation.
+- `index.html` — home portal with quick access cards, doctor & hospital details, call/directions/emergency actions, WhatsApp sharing, and install prompt
+- `book.html` — **Dil Ki Baatein**, an 8-chapter bilingual heart-health booklet with an interactive artery-blockage visual, responsive risk-target table, myth/fact cards, and emergency checklist
+- `check.html` — interactive 3-step heart-health symptom and risk check with personalized guidance and WhatsApp summary sharing
+- `care.html` — post-angioplasty (PTCA) and stent discharge care guide with Radial/Femoral route tabs, medication checklist, recovery timeline, diet guidance, and emergency numbers (`112` / `108`)
+- `manifest.webmanifest` — PWA metadata, standalone display config, and `any` + `maskable` icons
+- `sw.js` — service worker (`dil-ka-doctor-pwa-v42-refined`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
+- `dil-kumar-mascot.png` — optimized 3D Dil Kumar mascot artwork (transparency holes repaired)
+- `icon-master.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-64.png` — cohesive PWA, iOS, and browser icons matching the mascot and brand palette
 
-## Notes
-- The app opens in standalone mode when installed and caches the main pages for offline use after the first successful online load.
-- External Google Fonts and external website links may still require an internet connection.
-- This package uses independent `Dil Ka Doctor` / `Dr. Himanshu Parashar` branding and does not include Syros Healthcare or Gajraj Hospital logos.
+## Key Features
 
+- **Consistent single-row mobile header** across all pages with a direct `← Home` link on sub-pages, Hindi/English toggle, and `A+` larger-text toggle
+- **Unified preference persistence** (`dk_light_prefs` in `localStorage`) synced across every page and `?lang=` links (with legacy fallback for existing users)
+- **Offline-first caching** for all 4 pages, icons, and mascot artwork; non-intrusive `"Update Now"` banner when a new service worker version is available
+- **Elder-friendly, high-contrast light theme** (`#F2EFE6` warm ivory, `#142C3D` navy, `#005C63` teal, `#8F152A` emergency maroon) with full print/PDF stylesheets
+- **Accessible interactions** including keyboard-navigable cards, drawers (`Escape` to close), modals, and `aria-pressed` / `aria-live` support
 
-## Language switching
-The home screen language selector switches the visible navigation and patient-resource labels between Hindi and English. The Booklet, Heart Check, and Post-Stent Care pages also include their own Hindi/English selector. The service-worker cache version is v5 so browsers refresh the updated files after deployment.
+## Deploy on GitHub Pages
 
+1. Push the repository root files to `main`.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/(root)`, then **Save**.
+4. Open the published HTTPS URL:
+   - **Android (Chrome):** Tap **Install App** (or menu `⋮` → **Add to Home screen**).
+   - **iPhone / iPad (Safari):** Tap **Share** → **Add to Home Screen**.
 
-### WhatsApp sharing
-The home screen now includes a WhatsApp share button. It opens WhatsApp with a ready-to-send message and the app's current public URL. Deploy the app to GitHub Pages (or your hosting URL) before sharing so recipients receive a working link.
+## Updating After Deployment
 
-
-### Close / Exit control
-A Close (✕) control is available in the top bar on the home screen, booklet, heart check and post-stent care pages. It asks for confirmation and attempts the browser close command. For security reasons, installed PWAs and browser tabs generally cannot force-close themselves; if the phone blocks the command, the app explains how to leave using the phone's Back/Home controls or Recent Apps.
-
-The service-worker cache version is v5 so deployed clients can refresh the updated interface.
-
-
-Version 7: Fixed language switching on the home page. Removed a JavaScript reference to a missing heroSub element that stopped setLang() before patient-resource labels could update. Cache version bumped to v7.
-
-
-## Premium Dil Kumar update
-- Updated 3D heart mascot app icon assets (192, 512, Apple touch, favicon).
-- Added matching in-app Dil Kumar mascot artwork.
-- Home screen WhatsApp share action moved below the content; A+ remains in the header.
-- Home hero now clearly identifies the program as an initiative by Dr. Himanshu Parashar.
-- Home resource cards use a consistent Android-first height, spacing and text clamp.
-- Service worker cache version bumped to v15.
-
-
-## Latest UI update — Portrait 3D resource deck
-
-- Reworked the home-screen resource carousel into tall portrait cards (height greater than width).
-- Added a layered 3D deck with a prominent centre card and partially visible angled side cards.
-- Side cards can be tapped to bring them to the centre; users can also swipe, use arrows, or select dots.
-- The six resources continue in a circular loop with automatic progression.
-- Preserved the bilingual Hindi/English content, existing resource destinations, Google review link, WhatsApp sharing, and PWA install guidance.
-- Applied compact, consistent Android-first header refinements to the booklet, heart-check, and post-PTCA pages.
-- Updated the service-worker cache version so installed copies can fetch this release.
+When you publish changes, bump `CACHE_NAME` in `sw.js`. Existing clients will detect the update, show the non-intrusive **Update Now** banner, and replace the previous cache on activation.
