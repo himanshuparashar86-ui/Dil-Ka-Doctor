@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v45-terracotta';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v46-cream-terracotta';
 const APP_SHELL = [
   './',
   './index.html',
