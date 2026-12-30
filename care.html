@@ -8,9 +8,9 @@
 <meta property="og:title" content="एंजियोप्लास्टी के बाद देखभाल / Post-Angioplasty Care — Dr. Himanshu Parashar">
 <meta property="og:description" content="Wrist/groin site care, blood thinner rules, walking timeline, diet, and emergency signs after angioplasty and stenting.">
 <meta property="og:type" content="article">
-<meta name="theme-color" content="#7F2432">
+<meta name="theme-color" content="#FBF6F0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -21,17 +21,17 @@
   :root {
     --bg: #FBF6F0;
     --card: #FFFFFF;
-    --surface-soft: #F6EDE4;
-    --hero-a: #7F2432;
-    --hero-b: #B23F4A;
+    --surface-soft: #F5ECE1;
+    --hero-a: #A04638;
+    --hero-b: #BC614E;
     --ink: #271E1B;
     --muted: #6C5B54;
-    --navy: #7F2432;
-    --teal: #962E3C;
-    --teal-dark: #74202C;
-    --teal-soft: #F9EAE8;
+    --navy: #5D2F27;
+    --teal: #A04638;
+    --teal-dark: #803429;
+    --teal-soft: #F8ECE6;
     --mint: #C8D9D1;
-    --mint-light: #F7D9D6;
+    --mint-light: #F3DFD5;
     --sage: #4F7B6C;
     --sage-soft: #E8F2EE;
     --sage-dark: #2A4C40;
@@ -41,7 +41,7 @@
     --amber-border: #D9AA4E;
     --amber-text: #593B00;
     --line: rgba(39, 30, 27, 0.09);
-    --shadow: 0 2px 6px rgba(39, 30, 27, 0.04), 0 12px 28px rgba(127, 36, 50, 0.08);
+    --shadow: 0 2px 6px rgba(39, 30, 27, 0.04), 0 12px 26px rgba(108, 72, 54, 0.07);
     --font-scale: 1.04;
   }
 
@@ -327,11 +327,11 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  /* Cover Page */
+  /* Cover Page — Cream-First Editorial */
   .cover-page {
-    background: linear-gradient(155deg, var(--hero-a) 0%, #962E3C 56%, var(--hero-b) 100%);
-    color: #FFFFFF;
-    padding: 24px 18px 26px;
+    background: linear-gradient(165deg, #FFFDF9 0%, #F7EDE0 56%, #F2E1D5 100%);
+    color: var(--ink);
+    padding: 26px 18px 30px;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -346,17 +346,17 @@
     width: 340px;
     height: 340px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+    background: radial-gradient(circle, rgba(160, 70, 56, 0.1) 0%, rgba(160, 70, 56, 0) 70%);
     pointer-events: none;
   }
 
   .cover-badge {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.34);
-    color: #FFFFFF;
+    background: var(--teal-soft);
+    border: 1px solid rgba(160, 70, 56, 0.22);
+    color: var(--teal-dark);
     font-size: 0.74rem;
-    font-weight: 700;
+    font-weight: 800;
     padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 11px;
@@ -368,7 +368,7 @@
     font-size: clamp(1.5rem, 5.8vw, 2.05rem);
     font-weight: 800;
     line-height: 1.2;
-    color: #FFFFFF;
+    color: var(--ink);
     letter-spacing: -0.02em;
     position: relative;
     z-index: 1;
@@ -379,12 +379,13 @@
     width: 138px;
     height: 138px;
     border-radius: 50%;
-    background: rgba(251, 246, 240, 0.96);
+    background: #FFFFFF;
+    border: 3px solid rgba(160, 70, 56, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 10px;
-    box-shadow: 0 12px 28px rgba(48, 12, 18, 0.28);
+    box-shadow: 0 12px 26px rgba(108, 72, 54, 0.12);
     position: relative;
     z-index: 1;
   }
@@ -398,8 +399,8 @@
 
   .cover-mascot-caption {
     font-size: 0.86rem;
-    color: rgba(255, 255, 255, 0.92);
-    font-weight: 700;
+    color: var(--teal-dark);
+    font-weight: 800;
     margin-bottom: 8px;
     position: relative;
     z-index: 1;
@@ -407,7 +408,7 @@
 
   .cover-subtitle {
     font-size: 0.94rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--muted);
     max-width: 480px;
     margin: 0 auto 12px;
     line-height: 1.48;
@@ -417,10 +418,10 @@
 
   .author-box {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(160, 70, 56, 0.18);
     border-radius: 14px;
-    padding: 8px 15px;
+    padding: 9px 15px;
     margin: 6px auto 16px;
     position: relative;
     z-index: 1;
@@ -429,7 +430,7 @@
   .author-name {
     font-size: 0.9rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--ink);
   }
 
   .cover-cta-group {
@@ -444,8 +445,8 @@
 
   .start-btn {
     width: 100%;
-    background: #FFFFFF;
-    color: var(--hero-a);
+    background: var(--teal);
+    color: #FFFFFF;
     border: none;
     border-radius: 999px;
     padding: 13px 20px;
@@ -453,7 +454,7 @@
     font-size: 0.98rem;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 8px 22px rgba(48, 12, 18, 0.22);
+    box-shadow: 0 8px 20px rgba(160, 70, 56, 0.22);
   }
 
   /* Editorial Page Header */
@@ -515,11 +516,13 @@
   }
 
   .cover-page .page-prog-strip {
-    background: rgba(48, 12, 18, 0.24);
-    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(39, 30, 27, 0.08);
     max-width: 440px;
     margin: 0 auto;
     text-align: left;
+    position: relative;
+    z-index: 1;
   }
 
   .page-prog-meta {
@@ -534,7 +537,7 @@
   }
 
   .cover-page .page-prog-meta {
-    color: rgba(255, 255, 255, 0.92);
+    color: var(--muted);
   }
 
   .page-prog-track {
@@ -546,18 +549,18 @@
   }
 
   .cover-page .page-prog-track {
-    background: rgba(255, 255, 255, 0.22);
+    background: rgba(39, 30, 27, 0.09);
   }
 
   .page-prog-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--hero-a), var(--hero-b));
+    background: var(--sage);
     border-radius: 999px;
     transition: width 0.25s ease;
   }
 
   .cover-page .page-prog-fill {
-    background: #FFFFFF;
+    background: var(--sage);
   }
 
   .lead-text {
@@ -719,8 +722,8 @@
   }
 
   .clean-table thead th {
-    background: var(--hero-a);
-    color: #FFFFFF;
+    background: var(--surface-soft);
+    color: var(--ink);
     font-weight: 800;
     font-size: 0.84rem;
   }
@@ -827,31 +830,32 @@
     line-height: 1.5;
   }
 
-  /* Doctor Card */
+  /* Doctor Card — Warm Linen */
   .back-credentials-card {
-    background: linear-gradient(145deg, var(--hero-a) 0%, var(--hero-b) 100%);
-    color: #FFFFFF;
+    background: linear-gradient(150deg, #FAF1E6 0%, #F2E3D4 100%);
+    color: var(--ink);
+    border: 1px solid rgba(160, 70, 56, 0.18);
+    border-left: 4px solid var(--teal);
     border-radius: 20px;
     padding: 18px;
-    box-shadow: 0 12px 28px rgba(127, 36, 50, 0.22);
   }
 
   .doc-head {
     font-size: 1.2rem;
     font-weight: 800;
-    color: #FFFFFF;
+    color: var(--ink);
     margin-bottom: 4px;
   }
 
   .doc-sub {
     font-size: 0.88rem;
-    color: rgba(255, 255, 255, 0.92);
+    color: var(--muted);
     line-height: 1.46;
     margin-top: 2px;
   }
 
   .doc-sub.doc-affil {
-    color: rgba(255, 255, 255, 0.86);
+    color: var(--teal-dark);
     font-weight: 700;
   }
 
@@ -861,14 +865,14 @@
     gap: 8px 16px;
     margin-top: 11px;
     padding-top: 11px;
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    border-top: 1px solid rgba(39, 30, 27, 0.1);
     font-size: 0.9rem;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--ink);
   }
 
   .doc-phones a {
-    color: #FFFFFF;
+    color: var(--teal-dark);
     text-decoration: underline;
     text-underline-offset: 2px;
     font-weight: 800;
@@ -887,7 +891,7 @@
     gap: 8px;
     width: 100%;
     text-decoration: none;
-    background: linear-gradient(135deg, var(--hero-a), var(--hero-b));
+    background: var(--teal);
     color: #FFFFFF;
     border: none;
     border-radius: 999px;
@@ -895,7 +899,7 @@
     font-size: 0.92rem;
     font-weight: 800;
     min-height: 46px;
-    box-shadow: 0 8px 20px rgba(127, 36, 50, 0.2);
+    box-shadow: 0 6px 16px rgba(160, 70, 56, 0.18);
   }
 
   .phone-pill {
