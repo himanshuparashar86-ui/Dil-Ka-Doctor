@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>हृदय स्वास्थ्य जांच / Heart Health Check — Dr. Himanshu Parashar</title>
-<meta name="description" content="Simple 2-minute interactive bilingual heart health symptom and risk check by Dr. Himanshu Parashar, Cardiologist in Karnal.">
-<meta property="og:title" content="हृदय स्वास्थ्य जांच / Heart Health Check — Dr. Himanshu Parashar">
+<title>दिल जोखिम जाँच / Heart Risk Check — Dr. Himanshu Parashar</title>
+<meta name="description" content="2-minute interactive bilingual Heart Risk Check & pre-OPD screening by Dr. Himanshu Parashar, Cardiologist in Karnal.">
+<meta property="og:title" content="दिल जोखिम जाँच / Heart Risk Check — Dr. Himanshu Parashar">
 <meta property="og:description" content="Understand your symptoms, risk factors, and recommended primary heart tests in Hindi and English.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FBF6F0">
@@ -897,6 +897,368 @@
     line-height: 1.48;
   }
 
+  /* v52 Heart Risk Check Additions */
+  .last-check-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--sage-soft);
+    border: 1px solid rgba(79, 123, 108, 0.28);
+    border-left: 4px solid var(--sage);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+  .last-check-bar.show { display: flex; }
+  .last-check-meta { font-weight: 700; line-height: 1.38; }
+  .last-check-sub { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .last-check-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .mini-link-btn {
+    border: 1px solid rgba(79, 123, 108, 0.35);
+    background: #FFFFFF;
+    color: var(--sage-dark);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mini-link-btn.clear { color: var(--muted); border-color: var(--line); }
+
+  .family-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    background: rgba(251, 246, 240, 0.85);
+    border: 1px dashed rgba(158, 43, 57, 0.25);
+    border-radius: 12px;
+    padding: 8px 11px;
+    line-height: 1.4;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .seg-pill {
+    flex: 1 1 92px;
+    border: 1.5px solid rgba(39, 30, 27, 0.14);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 9px 11px;
+    border-radius: 12px;
+    cursor: pointer;
+    min-height: 42px;
+    transition: all 0.15s ease;
+  }
+  .seg-pill.active {
+    background: var(--teal-soft);
+    border-color: var(--hero-a);
+    color: var(--hero-a);
+    box-shadow: 0 2px 8px rgba(158, 43, 57, 0.12);
+  }
+
+  .s1-urgent-bar {
+    display: none;
+    background: #FDF1F2;
+    border: 1.5px solid #B42318;
+    border-left: 5px solid #8C1527;
+    border-radius: 16px;
+    padding: 12px 13px;
+  }
+  .s1-urgent-bar.show { display: block; }
+  .s1-urgent-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #8C1527;
+    margin-bottom: 4px;
+  }
+  .s1-urgent-text {
+    font-size: 0.83rem;
+    color: var(--ink);
+    line-height: 1.42;
+  }
+  .s1-urgent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .s1-urgent-safety {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #8C1527;
+    margin-top: 8px;
+  }
+
+  .timing-box {
+    display: none;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 13px;
+  }
+  .timing-box.show { display: block; }
+  .timing-box-label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--hero-a);
+    margin-bottom: 8px;
+  }
+
+  .step-inline-err {
+    display: none;
+    background: #FFF5F5;
+    border: 1px solid rgba(180, 35, 24, 0.45);
+    color: #9E2B39;
+    font-size: 0.83rem;
+    font-weight: 700;
+    border-radius: 12px;
+    padding: 9px 12px;
+    line-height: 1.4;
+  }
+  .step-inline-err.show { display: block; }
+
+  .risk-gauge-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+  }
+  .risk-gauge-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .risk-gauge-label { font-size: 0.82rem; font-weight: 800; color: var(--muted); }
+  .risk-gauge-score { font-size: 0.96rem; font-weight: 800; color: var(--ink); }
+  .risk-gauge-track {
+    position: relative;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4F7B6C 0%, #8DB59F 28%, #E4B24B 55%, #D96B43 78%, #9E1F2E 100%);
+    margin: 4px 0 8px;
+  }
+  .risk-gauge-marker {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 3.5px solid var(--ink);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    transition: left 0.35s ease;
+  }
+  .risk-gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .result-high {
+    background: #FDF2EC;
+    border-color: rgba(201, 79, 52, 0.45);
+    border-left-color: #C4474E;
+  }
+  .result-high h3 { color: #9E2B39; }
+
+  .urgent-safety-line {
+    display: none;
+    margin-top: 9px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #8C1527;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 10px;
+    padding: 7px 10px;
+    line-height: 1.4;
+  }
+  .urgent-safety-line.show { display: block; }
+
+  .why-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 13px;
+  }
+  .why-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .why-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .why-chip {
+    background: #FFFFFF;
+    border: 1px solid rgba(158, 43, 57, 0.2);
+    color: var(--hero-a);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .why-chip.low {
+    border-color: rgba(79, 123, 108, 0.35);
+    color: var(--sage-dark);
+  }
+
+  .tests-note {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .intake-card {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(158, 43, 57, 0.22);
+    border-top: 4px solid var(--hero-a);
+    border-radius: 16px;
+    padding: 13px 14px;
+  }
+  .intake-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .intake-head h4 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--hero-a);
+  }
+  .intake-date {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .intake-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+    font-size: 0.82rem;
+  }
+  .intake-item.full { grid-column: 1 / -1; }
+  .intake-k {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .intake-v {
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+
+  .tracker-attach {
+    display: none;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--sage-soft);
+    border: 1px solid rgba(79, 123, 108, 0.35);
+    border-radius: 14px;
+    padding: 11px 12px;
+    cursor: pointer;
+    font-size: 0.83rem;
+  }
+  .tracker-attach.show { display: flex; }
+  .tracker-attach input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--sage);
+    flex-shrink: 0;
+  }
+  .tracker-attach-title { font-weight: 800; color: var(--sage-dark); display: block; }
+  .tracker-attach-val { font-size: 0.78rem; color: var(--ink); font-weight: 600; margin-top: 2px; display: block; }
+
+  .smart-guides {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+  }
+  .smart-guides h4 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 9px;
+  }
+  .smart-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .smart-guide-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-left: 3.5px solid var(--hero-a);
+    border-radius: 12px;
+    padding: 10px 11px;
+    color: var(--ink);
+  }
+  .smart-guide-link.sage { border-left-color: var(--sage); }
+  .smart-guide-link strong { font-size: 0.85rem; color: var(--hero-a); }
+  .smart-guide-link.sage strong { color: var(--sage-dark); }
+  .smart-guide-link span { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+  .share-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .copy-btn {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(158, 43, 57, 0.25);
+    background: #FFFFFF;
+    color: var(--hero-a);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 10px 14px;
+  }
+  .copy-btn.copied {
+    background: var(--sage-soft);
+    border-color: var(--sage);
+    color: var(--sage-dark);
+  }
+
   @media (max-width: 380px) {
     .intro-hero {
       grid-template-columns: 76px minmax(0, 1fr);
@@ -907,10 +1269,18 @@
       width: 76px;
       height: 76px;
     }
+    .s1-urgent-actions {
+      grid-template-columns: 1fr;
+    }
+    .intake-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media print {
-    .topbar, .progress-wrap, .update-bar, .btn-row, .summary-actions, .contact-dr-btn {
+    .topbar, .progress-wrap, .update-bar, .btn-row, .summary-actions, .contact-dr-btn,
+    .share-row, .listen-btn, .tts-note, .smart-guides, .tracker-attach, .opd-checklist,
+    .urgent-call-row, .last-check-bar, .step-progress-card {
       display: none !important;
     }
     body {
@@ -924,6 +1294,15 @@
     .app-card {
       border: none;
       box-shadow: none;
+      border-radius: 0;
+    }
+    .step-body {
+      gap: 10px;
+      padding: 10px 0;
+    }
+    .intake-card, .risk-gauge-card, .result-banner, .why-box, .summary-doc-card, .disclaimer-note {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
   }
 </style>
@@ -933,7 +1312,7 @@
 <header class="topbar">
   <div class="top-left">
     <a class="home-link" id="homeLink" href="./index.html?lang=hi" aria-label="Back to Home">← <span id="homeText">होम</span></a>
-    <span class="brand-title" id="brandTitle">दिल की जाँच</span>
+    <span class="brand-title" id="brandTitle">दिल जोखिम जाँच</span>
   </div>
   <div class="top-controls">
     <button class="ctrl-btn btn-lang" id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language">English</button>
@@ -958,9 +1337,9 @@
           <img class="dil-kumar-cover" src="./dil-kumar-mascot.png" alt="Dil Kumar, heart health guide mascot" width="76" height="86">
         </div>
         <div class="hero-copy">
-          <div class="step-pill" id="s0Pill">✦ 2 मिनट • हृदय स्वास्थ्य जांच</div>
-          <h1 id="s0Title">अपने दिल की सेहत जांचें</h1>
-          <p id="s0Sub">लक्षणों और जोखिम के आधार पर जानें कि कौन-सी प्राथमिक जांच उपयोगी हो सकती है।</p>
+          <div class="step-pill" id="s0Pill">✦ 2 मिनट • दिल जोखिम जाँच</div>
+          <h1 id="s0Title">अपने दिल का जोखिम जानें</h1>
+          <p id="s0Sub">लक्षणों और स्वास्थ्य इतिहास से रिस्क स्कोर और OPD से पहले की ज़रूरी जांच जानें।</p>
           <div class="doc-strip" id="s0Byline">Dr. Himanshu Parashar की जागरूकता पहल</div>
         </div>
       </div>
@@ -976,6 +1355,18 @@
           </div>
         </div>
 
+        <div class="last-check-bar" id="lastCheckBar" aria-live="polite">
+          <div class="last-check-meta">
+            <span id="lastCheckText"></span>
+            <span class="last-check-sub" id="lastCheckSub"></span>
+          </div>
+          <div class="last-check-actions">
+            <button class="mini-link-btn clear" id="lastCheckClearBtn" type="button" onclick="clearLastCheck()">नया मरीज़</button>
+          </div>
+        </div>
+
+        <div class="family-hint" id="familyHint">👨‍👩‍👧 माता-पिता या परिवार के किसी सदस्य के लिए जाँच कर रहे हैं? उनका नाम और आयु दर्ज करें।</div>
+
         <div class="input-row">
           <div class="field-group" id="nameField">
             <label for="patientName"><span id="lblName">मरीज़ का नाम</span> <span class="req-mark" aria-hidden="true">*</span></label>
@@ -989,8 +1380,17 @@
           </div>
         </div>
 
+        <div class="field-group">
+          <label id="lblSex">लिंग (वैकल्पिक, बेहतर रिस्क स्कोर हेतु)</label>
+          <div class="pill-group" id="sexGroup" role="group" aria-labelledby="lblSex">
+            <button type="button" class="seg-pill" data-sex="male" aria-pressed="false" onclick="selectSex('male')" id="sexMaleBtn">पुरुष</button>
+            <button type="button" class="seg-pill" data-sex="female" aria-pressed="false" onclick="selectSex('female')" id="sexFemaleBtn">महिला</button>
+            <button type="button" class="seg-pill" data-sex="other" aria-pressed="false" onclick="selectSex('other')" id="sexOtherBtn">अन्य</button>
+          </div>
+        </div>
+
         <div class="btn-row btn-row-end">
-          <button class="btn-primary" id="btnStart" type="button" onclick="startCheck()">जांच शुरू करें →</button>
+          <button class="btn-primary" id="btnStart" type="button" onclick="startCheck()">जोखिम जाँच शुरू करें →</button>
         </div>
 
         <div class="dil-tip">
@@ -1065,7 +1465,7 @@
             </div>
           </div>
 
-          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-key="none" data-type="none" onclick="selectNoneSymptom(this)" onkeydown="handleOptKey(event, this, true)">
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-key="none" data-type="none" onclick="selectNoneOption(this, '#symptomOptions')" onkeydown="handleOptKey(event, this, true, '#symptomOptions')">
             <div class="check-box" aria-hidden="true">✓</div>
             <div>
               <div class="opt-title" id="symNoneTitle"></div>
@@ -1074,9 +1474,30 @@
           </div>
         </div>
 
+        <div class="s1-urgent-bar" id="s1UrgentBar" role="alert" aria-live="assertive">
+          <div class="s1-urgent-title" id="s1UrgentTitle"></div>
+          <p class="s1-urgent-text" id="s1UrgentText"></p>
+          <div class="s1-urgent-actions">
+            <a class="urgent-call-btn" id="s1Call112" href="tel:112">🚑 112 पर कॉल करें</a>
+            <a class="urgent-call-btn" id="s1Call108" href="tel:108">🚑 एम्बुलेंस 108</a>
+          </div>
+          <div class="s1-urgent-safety" id="s1UrgentSafety"></div>
+        </div>
+
+        <div class="timing-box" id="timingBox">
+          <div class="timing-box-label" id="lblTiming">ये लक्षण कब और कितने समय से हैं?</div>
+          <div class="pill-group" id="timingGroup" role="group" aria-labelledby="lblTiming">
+            <button type="button" class="seg-pill" data-timing="rest" aria-pressed="false" onclick="selectTiming('rest')" id="timeRestBtn">अभी / आराम में</button>
+            <button type="button" class="seg-pill" data-timing="exertion" aria-pressed="false" onclick="selectTiming('exertion')" id="timeExertBtn">चलने / मेहनत पर</button>
+            <button type="button" class="seg-pill" data-timing="weeks" aria-pressed="false" onclick="selectTiming('weeks')" id="timeWeeksBtn">हफ़्तों से बार-बार</button>
+          </div>
+        </div>
+
+        <div class="step-inline-err" id="s1Err" role="alert"></div>
+
         <div class="btn-row">
           <button class="btn-secondary" id="s1Prev" type="button" onclick="goStep(0)">← पिछला</button>
-          <button class="btn-primary" id="s1Next" type="button" onclick="goStep(2)">अगला चरण →</button>
+          <button class="btn-primary" id="s1Next" type="button" onclick="nextFromSymptoms()">अगला चरण →</button>
         </div>
       </div>
     </section>
@@ -1150,11 +1571,53 @@
               <div class="opt-sub" id="rPriSub"></div>
             </div>
           </div>
+
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="obesity" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
+            <div>
+              <div class="opt-title" id="rObeTitle"></div>
+              <div class="opt-sub" id="rObeSub"></div>
+            </div>
+          </div>
+
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="ckd" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
+            <div>
+              <div class="opt-title" id="rCkdTitle"></div>
+              <div class="opt-sub" id="rCkdSub"></div>
+            </div>
+          </div>
+
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="sleep" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
+            <div>
+              <div class="opt-title" id="rSlpTitle"></div>
+              <div class="opt-sub" id="rSlpSub"></div>
+            </div>
+          </div>
+
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="unsure" onclick="toggleCard(this)" onkeydown="handleOptKey(event, this, false)">
+            <div class="check-box" aria-hidden="true">✓</div>
+            <div>
+              <div class="opt-title" id="rUnsTitle"></div>
+              <div class="opt-sub" id="rUnsSub"></div>
+            </div>
+          </div>
+
+          <div class="opt-card" role="button" tabindex="0" aria-pressed="false" data-risk="none" data-type="none" onclick="selectNoneOption(this, '#riskOptions')" onkeydown="handleOptKey(event, this, true, '#riskOptions')">
+            <div class="check-box" aria-hidden="true">✓</div>
+            <div>
+              <div class="opt-title" id="rNonTitle"></div>
+              <div class="opt-sub" id="rNonSub"></div>
+            </div>
+          </div>
         </div>
+
+        <div class="step-inline-err" id="s2Err" role="alert"></div>
 
         <div class="btn-row">
           <button class="btn-secondary" id="s2Prev" type="button" onclick="goStep(1)">← पिछला</button>
-          <button class="btn-primary" id="s2Next" type="button" onclick="generateSummary(true)">रिपोर्ट और सुझाव देखें →</button>
+          <button class="btn-primary" id="s2Next" type="button" onclick="nextFromRisks()">रिपोर्ट और स्कोर देखें →</button>
         </div>
       </div>
     </section>
@@ -1164,7 +1627,7 @@
       <div class="step-header">
         <div>
           <div class="step-pill" id="s3Pill">चरण 3 / 3 • सारांश</div>
-          <h2 class="step-title" id="s3Title">आपका हृदय स्वास्थ्य सारांश</h2>
+          <h2 class="step-title" id="s3Title">आपका दिल जोखिम सारांश</h2>
         </div>
         <div class="step-badge" id="s3Badge">पूर्ण</div>
       </div>
@@ -1182,18 +1645,61 @@
         <button class="listen-btn" id="listenSummaryBtn" type="button" onclick="toggleReadSummary()">🔊 <span id="listenSummaryText">सुनें</span></button>
         <div class="tts-note" id="ttsNote" role="status" aria-live="polite"></div>
 
+        <div class="risk-gauge-card" id="riskGaugeCard">
+          <div class="risk-gauge-head">
+            <span class="risk-gauge-label" id="gaugeLabel">हृदय जोखिम स्तर</span>
+            <span class="risk-gauge-score" id="gaugeScore">कम • 0 / 10</span>
+          </div>
+          <div class="risk-gauge-track">
+            <div class="risk-gauge-marker" id="gaugeMarker" style="left:8%;"></div>
+          </div>
+          <div class="risk-gauge-labels">
+            <span id="gLblLow">कम (0–2)</span>
+            <span id="gLblMod">मध्यम (3–5)</span>
+            <span id="gLblHigh">उच्च (6–10)</span>
+          </div>
+        </div>
+
         <div id="resultBanner" class="result-banner result-routine" aria-live="polite">
           <h3 id="resultHeading"></h3>
           <p id="resultText"></p>
+          <div class="urgent-safety-line" id="urgentSafetyLine"></div>
           <div class="urgent-call-row" id="urgentCallRow" role="region" aria-label="Emergency ambulance call">
             <a class="urgent-call-btn" id="urgentBtn112" href="tel:112">🚑 112 पर कॉल करें</a>
             <a class="urgent-call-btn" id="urgentBtn108" href="tel:108">🚑 एम्बुलेंस 108 कॉल करें</a>
           </div>
         </div>
 
+        <div class="why-box">
+          <div class="why-title" id="whyTitle">यह परिणाम क्यों आया?</div>
+          <div class="why-chips" id="whyChips"></div>
+        </div>
+
         <div class="field-group">
           <strong style="color:var(--navy); display:block; margin-bottom:8px; font-size:0.92rem;" id="testsHeading"></strong>
           <div class="test-chips" id="recommendedTests"></div>
+          <div class="tests-note" id="testsNote"></div>
+        </div>
+
+        <label class="tracker-attach" id="trackerAttachBox" for="attachTrackerChk">
+          <input type="checkbox" id="attachTrackerChk" onchange="toggleTrackerAttach()">
+          <span>
+            <span class="tracker-attach-title" id="trackerAttachTitle"></span>
+            <span class="tracker-attach-val" id="trackerAttachVal"></span>
+          </span>
+        </label>
+
+        <div class="intake-card" id="intakeCard">
+          <div class="intake-head">
+            <h4 id="intakeTitle">📄 OPD प्री-विज़िट कार्ड</h4>
+            <span class="intake-date" id="intakeDate"></span>
+          </div>
+          <div class="intake-grid" id="intakeGrid"></div>
+        </div>
+
+        <div class="smart-guides" id="smartGuides">
+          <h4 id="smartGuidesTitle">आपके लिए उपयोगी गाइड</h4>
+          <div class="smart-guide-grid" id="smartGuideGrid"></div>
         </div>
 
         <div class="opd-checklist" id="opdChecklist">
@@ -1208,10 +1714,13 @@
           <div class="summary-doc-addr" id="hospLine"></div>
         </div>
 
-        <a id="whatsappConsultBtn" class="contact-dr-btn" href="https://wa.me/918901431430" target="_blank" rel="noopener noreferrer">
-          <span id="waBtnText"></span>
-          <span class="phone-pill">890-143-1430</span>
-        </a>
+        <div class="share-row">
+          <a id="whatsappConsultBtn" class="contact-dr-btn" href="https://wa.me/918901431430" target="_blank" rel="noopener noreferrer">
+            <span id="waBtnText"></span>
+            <span class="phone-pill">890-143-1430</span>
+          </a>
+          <button class="copy-btn" id="copySummaryBtn" type="button" onclick="copySummaryText()">📋 सारांश कॉपी करें</button>
+        </div>
 
         <div class="summary-actions">
           <button class="btn-secondary" id="s3Edit" type="button" onclick="goStep(2)">← बदलाव करें</button>
@@ -1228,33 +1737,45 @@
 
 <script>
   const PREFS_KEY = 'dk_light_prefs';
+  const TRACKER_LOGS_KEY = 'dk_tracker_logs_v1';
+  const LAST_CHECK_KEY = 'dk_risk_check_last_v1';
+
   let currentStep = 0;
   let currentLang = 'hi';
   let aPlusOn = false;
+  let selectedSex = '';
+  let selectedTiming = '';
+  let attachTracker = false;
+  let lastWaMsg = '';
   let swReg = null;
   let waitingWorker = null;
 
   const i18n = {
     hi: {
       homeText: "होम",
-      brandTitle: "दिल की जाँच",
+      brandTitle: "दिल जोखिम जाँच",
       langBtn: "English",
       resetAria: "पुनः शुरू करें",
       updateText: "नया अपडेट उपलब्ध है",
       updateBtn: "Update Now",
-      s0Pill: "✦ 2 मिनट • हृदय स्वास्थ्य जांच",
-      s0Title: "अपने दिल की सेहत जांचें",
-      s0Sub: "लक्षणों और जोखिम के आधार पर जानें कि कौन-सी प्राथमिक जांच (ECG, 2D ECHO, TMT) उपयोगी हो सकती है।",
+      s0Pill: "✦ 2 मिनट • दिल जोखिम जाँच",
+      s0Title: "अपने दिल का जोखिम जानें",
+      s0Sub: "लक्षणों और स्वास्थ्य इतिहास से रिस्क स्कोर और OPD से पहले की ज़रूरी जांच जानें।",
       s0Byline: "Dr. Himanshu Parashar की जागरूकता पहल",
+      familyHint: "👨‍👩‍👧 माता-पिता या परिवार के किसी सदस्य के लिए जाँच कर रहे हैं? उनका नाम और आयु दर्ज करें।",
       lblName: "मरीज़ का नाम",
       namePlaceholder: "जैसे: रमेश कुमार",
       lblAge: "आयु (वर्षों में)",
       agePlaceholder: "जैसे: 45",
+      lblSex: "लिंग (वैकल्पिक, बेहतर रिस्क स्कोर हेतु)",
+      sex: { male: "पुरुष", female: "महिला", other: "अन्य" },
       errNameRequired: "कृपया मरीज़ का नाम लिखें।",
       errAgeRequired: "कृपया 1 से 120 के बीच सही आयु (वर्षों में) लिखें।",
+      lastCheckClear: "नया मरीज़",
+      lastCheckPrefix: "पिछली जाँच:",
       s0TipTitle: "दिल कुमार का संदेश:",
       s0TipText: "यह टूल केवल शैक्षणिक जागरूकता के लिए है। किसी भी आपातकालीन लक्षण में तुरंत अस्पताल पहुँचें।",
-      btnStart: "जांच शुरू करें →",
+      btnStart: "जोखिम जाँच शुरू करें →",
       s1Pill: "चरण 1 / 3 • लक्षण",
       s1Title: "क्या आपको इनमें से कोई लक्षण महसूस हो रहा है?",
       s1Hint: "जो भी लागू हो उस पर टैप करें (एक से अधिक चुन सकते हैं):",
@@ -1264,35 +1785,69 @@
         breath: ["असामान्य सांस फूलना या ठंडा पसीना", "सीढ़ियां चढ़ने या थोड़ा चलने पर ही सांस फूलना या घबराहट", "बिना मेहनत सांस फूलना / ठंडा पसीना"],
         palp: ["दिल की धड़कन तेज़/अनियमित होना", "घबराहट, धड़कन महसूस होना (Palpitations) या हल्का चक्कर", "धड़कन तेज़ होना या चक्कर आना"],
         swelling: ["पैरों में सूजन या जल्दी थकान", "शाम तक टखनों में सूजन या रोज़मर्रा के कामों में थकावट", "पैरों में सूजन या अत्यधिक थकान"],
-        none: ["कोई लक्षण नहीं है", "मैं केवल नियमित हृदय स्वास्थ्य जांच (Preventive Check) चाहता/चाहती हूँ", "कोई लक्षण नहीं (Routine Checkup)"]
+        none: ["कोई लक्षण नहीं है", "मैं केवल नियमित हृदय स्वास्थ्य जांच (Preventive Check) चाहता/चाहती हूँ", "कोई लक्षण नहीं"]
       },
+      s1UrgentTitle: "🚨 चेतावनी: तुरंत चिकित्सकीय मदद लें!",
+      s1UrgentText: "आपने गंभीर हृदय चेतावनी लक्षण चुना है। कृपया आगे की जाँच पूरी करने के लिए देरी न करें — तुरंत आपातकालीन सेवा को कॉल करें।",
+      s1Call112: "🚑 112 पर कॉल करें",
+      s1Call108: "🚑 एम्बुलेंस 108",
+      s1UrgentSafety: "⚠️ खुद गाड़ी न चलाएँ। किसी के साथ तुरंत अस्पताल पहुँचें।",
+      lblTiming: "ये लक्षण कब और कितने समय से हैं?",
+      timing: {
+        rest: "अभी / आराम में",
+        exertion: "चलने / मेहनत पर",
+        weeks: "हफ़्तों से बार-बार"
+      },
+      s1ErrEmpty: "कृपया कम से कम एक लक्षण चुनें या 'कोई लक्षण नहीं है' पर टैप करें।",
       s1Prev: "← पिछला",
       s1Next: "अगला चरण →",
       s2Pill: "चरण 2 / 3 • रिस्क फैक्टर्स",
       s2Title: "आपकी स्वास्थ्य पृष्ठभूमि और रिस्क फैक्टर्स",
-      s2Hint: "लागू होने वाले विकल्प चुनें:",
+      s2Hint: "लागू होने वाले सभी विकल्प चुनें:",
       risks: {
-        bp: ["हाई ब्लड प्रेशर (High BP)", "BP 130/80 mmHg से अधिक (या ≥ 140/90 mmHg) रहता है या दवा चल रही है", "हाई ब्लड प्रेशर (> 130/80 mmHg)"],
-        diabetes: ["डायबिटीज़ (मधुमेह / शुगर)", "फास्टिंग शुगर > 126 mg/dL, पोस्ट-मील > 200 mg/dL या HbA1c ≥ 6.5% है", "डायबिटीज़ (HbA1c ≥ 6.5% / Fasting > 126)"],
-        lipid: ["हाई कोलेस्ट्रॉल / ट्राइग्लिसराइड्स", "LDL > 100 mg/dL (हार्ट मरीज़ में > 55 mg/dL) या Triglycerides > 150 mg/dL है", "हाई कोलेस्ट्रॉल (LDL > 100 / TG > 150 mg/dL)"],
-        tobacco: ["धूम्रपान / बीड़ी / तम्बाकू", "वर्तमान में या पूर्व में तम्बाकू का सेवन", "धूम्रपान / तम्बाकू सेवन"],
-        family: ["पारिवारिक इतिहास (Family History)", "माता-पिता या भाई-बहन को कम उम्र में हृदय रोग", "परिवार में हृदय रोग का इतिहास"],
-        prior: ["पहले स्टेंट या हार्ट प्रॉब्लम रही है", "फॉलो-अप या नियमित जांच के लिए", "पूर्व स्टेंट / एंजियोप्लास्टी / बाईपास"]
+        bp: ["हाई ब्लड प्रेशर (High BP)", "BP 130/80 mmHg से अधिक (या ≥ 140/90) या दवा चल रही है", "हाई ब्लड प्रेशर"],
+        diabetes: ["डायबिटीज़ (मधुमेह / शुगर)", "फास्टिंग > 126 mg/dL, PP > 200 mg/dL या HbA1c ≥ 6.5%", "डायबिटीज़ (शुगर)"],
+        lipid: ["हाई कोलेस्ट्रॉल / ट्राइग्लिसराइड्स", "LDL > 100 mg/dL (हार्ट मरीज़ में > 55) या TG > 150 mg/dL", "हाई कोलेस्ट्रॉल"],
+        tobacco: ["धूम्रपान / बीड़ी / तम्बाकू", "वर्तमान में या पूर्व में तम्बाकू का सेवन", "धूम्रपान / तम्बाकू"],
+        family: ["पारिवारिक इतिहास (Family History)", "माता-पिता या भाई-बहन को कम उम्र में हृदय रोग", "पारिवारिक इतिहास"],
+        prior: ["पहले स्टेंट या हार्ट प्रॉब्लम रही है", "फॉलो-अप या नियमित जांच के लिए", "पूर्व स्टेंट / हार्ट इतिहास"],
+        obesity: ["वज़न अधिक / पेट की चर्बी / कम चलना", "बैठे रहने की दिनचर्या या बढ़ी हुई कमर", "मोटापा / कम सक्रियता"],
+        ckd: ["किडनी की बीमारी (CKD)", "क्रिएटिनिन अधिक या किडनी रोग का इलाज", "किडनी रोग (CKD)"],
+        sleep: ["तेज़ खर्राटे / नींद में सांस रुकना", "दिन में बहुत थकान या स्लीप एपनिया", "तेज़ खर्राटे / स्लीप एपनिया"],
+        unsure: ["पता नहीं (जांच नहीं कराई)", "शुगर / कोलेस्ट्रॉल की हाल की जांच नहीं हुई", "पता नहीं (बेसलाइन जांच ज़रूरी)"],
+        none: ["कोई ज्ञात रिस्क फैक्टर नहीं", "इनमें से कोई भी स्थिति नहीं है", "कोई ज्ञात रिस्क फैक्टर नहीं"]
       },
+      s2ErrEmpty: "कृपया लागू होने वाले रिस्क फैक्टर चुनें, या 'कोई ज्ञात रिस्क फैक्टर नहीं' / 'पता नहीं' पर टैप करें।",
       s2Prev: "← पिछला",
-      s2Next: "रिपोर्ट और सुझाव देखें →",
+      s2Next: "रिपोर्ट और स्कोर देखें →",
       s3Pill: "चरण 3 / 3 • सारांश",
-      s3Title: "आपका हृदय स्वास्थ्य सारांश",
+      s3Title: "आपका दिल जोखिम सारांश",
       s3Badge: "पूर्ण",
-      testsHeading: "🩺 कार्डियोलॉजी ओपीडी में आमतौर पर की जाने वाली प्राथमिक जांचें:",
-      hospLine: "<strong>Gajraj Hospital</strong>, Plot No. 75–76, Jarnailly Colony, Karnal 132001<br>सोमवार – शनिवार • 24×7 Cardiac Emergency (Call 112 / 108)",
-      waBtnText: "💬 अपनी रिपोर्ट WhatsApp पर भेजें",
-      s3Edit: "← बदलाव करें",
-      s3Print: "🖨️ प्रिंट / सेव करें",
-      s3Home: "← मुख्य पृष्ठ",
-      disclaimerHTML: "<strong>अस्वीकरण (Medical Disclaimer):</strong> यह डिजिटल टूल केवल प्रारंभिक स्वास्थ्य जागरूकता के लिए है और चिकित्सकीय निदान (Medical Diagnosis) का विकल्प नहीं है। सटीक जांच और उपचार के लिए Dr. Himanshu Parashar से परामर्श लें।",
-      urgent112: "🚑 112 पर कॉल करें",
-      urgent108: "🚑 एम्बुलेंस 108 कॉल करें",
+      gaugeLabel: "हृदय जोखिम स्तर",
+      gLblLow: "कम (0–2)",
+      gLblMod: "मध्यम (3–5)",
+      gLblHigh: "उच्च (6–10)",
+      tierLabels: {
+        urgent: "तत्काल आपात स्थिति",
+        high: "उच्च जोखिम",
+        moderate: "मध्यम जोखिम",
+        routine: "कम जोखिम"
+      },
+      whyTitle: "यह परिणाम क्यों आया?",
+      testsHeading: "🩺 कार्डियोलॉजी ओपीडी में आमतौर पर सुझाई जाने वाली जांचें:",
+      routineTestsNote: "कम जोखिम में ECG / 2D ECHO केवल डॉक्टर की सलाह पर कराएँ।",
+      trackerAttachTitle: "📋 दैनिक ट्रैकर की ताज़ा रीडिंग जोड़ें",
+      intakeTitle: "📄 OPD प्री-विज़िट कार्ड",
+      intakeKeys: {
+        patient: "मरीज़",
+        sex: "लिंग",
+        risk: "जोखिम स्तर",
+        symptoms: "लक्षण",
+        timing: "समय",
+        risks: "रिस्क फैक्टर्स",
+        vitals: "ताज़ा रीडिंग"
+      },
+      smartGuidesTitle: "📚 आपके लिए उपयोगी गाइड",
       opdTitle: "📋 OPD में ये साथ लाएँ",
       opdItems: [
         "पुरानी ECG, 2D ECHO या TMT रिपोर्ट (यदि हो)",
@@ -1301,30 +1856,46 @@
         "ताज़ा शुगर, HbA1c और लिपिड प्रोफाइल (कोलेस्ट्रॉल) रिपोर्ट",
         "पहचान पत्र / स्वास्थ्य बीमा कार्ड (यदि लागू हो)"
       ],
+      hospLine: "<strong>Gajraj Hospital</strong>, Plot No. 75–76, Jarnailly Colony, Karnal 132001<br>सोमवार – शनिवार • 24×7 Cardiac Emergency (Call 112 / 108)",
+      waBtnText: "💬 अपनी रिपोर्ट WhatsApp पर भेजें",
+      copyBtnText: "📋 सारांश कॉपी करें",
+      copyDoneText: "✓ सारांश कॉपी हो गया!",
+      s3Edit: "← बदलाव करें",
+      s3Print: "🖨️ प्रिंट / सेव करें",
+      s3Home: "← मुख्य पृष्ठ",
+      disclaimerHTML: "<strong>अस्वीकरण (Medical Disclaimer):</strong> यह डिजिटल टूल केवल प्रारंभिक स्वास्थ्य जागरूकता के लिए है और चिकित्सकीय निदान (Medical Diagnosis) का विकल्प नहीं है। सटीक जांच और उपचार के लिए Dr. Himanshu Parashar से परामर्श लें।",
+      urgent112: "🚑 112 पर कॉल करें",
+      urgent108: "🚑 एम्बुलेंस 108 कॉल करें",
       listenStart: "सुनें",
       listenStop: "रोकें",
-      ttsUnavailable: "इस फ़ोन / ब्राउज़र में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है।"
+      ttsUnavailable: "इस फ़ोन / ब्राउज़र में पढ़कर सुनाने की सुविधा उपलब्ध नहीं है।",
+      notProvided: "नहीं बताया"
     },
     en: {
       homeText: "Home",
-      brandTitle: "Heart Check",
+      brandTitle: "Heart Risk Check",
       langBtn: "हिंदी",
       resetAria: "Restart check",
       updateText: "New app version available",
       updateBtn: "Update Now",
-      s0Pill: "✦ 2 Mins • Heart Health Check",
-      s0Title: "Check Your Heart Health",
-      s0Sub: "See which primary cardiac evaluations (ECG, 2D ECHO, TMT, or blood tests) suit your profile.",
+      s0Pill: "✦ 2 Mins • Heart Risk Check",
+      s0Title: "Know Your Heart Risk",
+      s0Sub: "Get a clear risk score, pre-OPD summary card, and tailored heart test guidance.",
       s0Byline: "Awareness program by Dr. Himanshu Parashar",
+      familyHint: "👨‍👩‍👧 Checking for a parent or family member? Enter their name and age below.",
       lblName: "Patient Name",
       namePlaceholder: "e.g., Ramesh Kumar",
       lblAge: "Age (in Years)",
       agePlaceholder: "e.g., 45",
+      lblSex: "Sex (optional, improves risk score)",
+      sex: { male: "Male", female: "Female", other: "Other" },
       errNameRequired: "Please enter the patient's name.",
       errAgeRequired: "Please enter a valid age in years (1–120).",
+      lastCheckClear: "New Patient",
+      lastCheckPrefix: "Last check:",
       s0TipTitle: "Message from Dil Kumar:",
       s0TipText: "This tool is strictly for educational awareness. In case of any acute emergency symptoms, please reach the hospital immediately.",
-      btnStart: "Start Heart Check →",
+      btnStart: "Start Risk Check →",
       s1Pill: "Step 1 / 3 • Symptoms",
       s1Title: "Are you experiencing any of these symptoms?",
       s1Hint: "Tap all that apply (you may select multiple options):",
@@ -1334,35 +1905,69 @@
         breath: ["Unusual shortness of breath or cold sweats", "Breathlessness on climbing stairs or mild walking, accompanied by restlessness", "Unusual breathlessness / cold sweats"],
         palp: ["Fast or irregular heartbeat", "Racing heart (palpitations), fluttering, or mild dizziness", "Fast / irregular heartbeat or dizziness"],
         swelling: ["Swelling in feet/ankles or unusual fatigue", "Ankle swelling by evening or tiredness during routine daily activities", "Ankle swelling or excessive fatigue"],
-        none: ["No symptoms at present", "I am looking for a routine preventive heart checkup", "No symptoms (Routine Preventive Check)"]
+        none: ["No symptoms at present", "I am looking for a routine preventive heart checkup", "No symptoms"]
       },
+      s1UrgentTitle: "🚨 Warning: Seek Immediate Medical Help!",
+      s1UrgentText: "You selected a serious heart warning symptom. Do not delay completing this form — call emergency services right away.",
+      s1Call112: "🚑 Call 112",
+      s1Call108: "🚑 Ambulance 108",
+      s1UrgentSafety: "⚠️ Do NOT drive yourself. Have someone take you to the nearest emergency hospital immediately.",
+      lblTiming: "When do these symptoms occur?",
+      timing: {
+        rest: "Right now / At rest",
+        exertion: "On walking / exertion",
+        weeks: "Ongoing for weeks"
+      },
+      s1ErrEmpty: "Please select at least one symptom or tap 'No symptoms at present'.",
       s1Prev: "← Back",
       s1Next: "Next Step →",
       s2Pill: "Step 2 / 3 • Risk Factors",
       s2Title: "Your Health Background & Risk Factors",
-      s2Hint: "Select any conditions that apply to you:",
+      s2Hint: "Select all conditions that apply to you:",
       risks: {
-        bp: ["High Blood Pressure (Hypertension)", "BP above 130/80 mmHg (or ≥ 140/90 mmHg) or on BP medication", "High Blood Pressure (> 130/80 mmHg)"],
-        diabetes: ["Diabetes (High Blood Sugar / HbA1c)", "Fasting blood sugar > 126 mg/dL, post-meal > 200 mg/dL, or HbA1c ≥ 6.5%", "Diabetes (HbA1c ≥ 6.5% / Fasting > 126 mg/dL)"],
-        lipid: ["High Cholesterol / Triglycerides", "LDL > 100 mg/dL (> 55 mg/dL if heart disease) or Triglycerides > 150 mg/dL", "High Cholesterol (LDL > 100 / TG > 150 mg/dL)"],
+        bp: ["High Blood Pressure (Hypertension)", "BP above 130/80 mmHg (or ≥ 140/90) or on BP medication", "High Blood Pressure"],
+        diabetes: ["Diabetes (High Blood Sugar / HbA1c)", "Fasting > 126 mg/dL, post-meal > 200 mg/dL, or HbA1c ≥ 6.5%", "Diabetes"],
+        lipid: ["High Cholesterol / Triglycerides", "LDL > 100 mg/dL (> 55 if heart disease) or TG > 150 mg/dL", "High Cholesterol"],
         tobacco: ["Smoking / Bidi / Tobacco Use", "Current or past history of smoking or smokeless tobacco", "Smoking / Tobacco Use"],
-        family: ["Family History of Heart Disease", "Parents or siblings diagnosed with heart disease at an early age", "Family History of Heart Disease"],
-        prior: ["Prior Stent / Angioplasty / Heart Condition", "For regular follow-up and cardiac evaluation", "Prior Stent / Angioplasty / Heart History"]
+        family: ["Family History of Heart Disease", "Parents or siblings diagnosed with heart disease early", "Family History"],
+        prior: ["Prior Stent / Angioplasty / Heart Condition", "For regular follow-up and cardiac evaluation", "Prior Stent / Heart History"],
+        obesity: ["Overweight / Belly Fat / Low Activity", "Sedentary routine or elevated waist size", "Overweight / Sedentary"],
+        ckd: ["Kidney Disease (CKD)", "Elevated creatinine or under kidney care", "Kidney Disease (CKD)"],
+        sleep: ["Heavy Snoring / Sleep Apnea", "Daytime fatigue or breathing pauses in sleep", "Heavy Snoring / Sleep Apnea"],
+        unsure: ["Not Sure / Never Tested", "No recent sugar or cholesterol tests done", "Not Sure / Never Tested"],
+        none: ["No known risk factors", "None of the above apply to me", "No known risk factors"]
       },
+      s2ErrEmpty: "Please select applicable risk factors, or tap 'No known risk factors' / 'Not Sure'.",
       s2Prev: "← Back",
-      s2Next: "View Summary & Guidance →",
+      s2Next: "View Score & Summary →",
       s3Pill: "Step 3 / 3 • Summary",
-      s3Title: "Your Heart Health Summary",
+      s3Title: "Your Heart Risk Summary",
       s3Badge: "Completed",
-      testsHeading: "🩺 Primary Cardiac Evaluations Typically Assessed in OPD:",
-      hospLine: "<strong>Gajraj Hospital</strong>, Plot No. 75–76, Jarnailly Colony, Karnal 132001<br>Monday – Saturday • 24×7 Cardiac Emergency (Call 112 / 108)",
-      waBtnText: "💬 Share Summary on WhatsApp",
-      s3Edit: "← Edit Answers",
-      s3Print: "🖨️ Print / Save",
-      s3Home: "← Back to Home",
-      disclaimerHTML: "<strong>Medical Disclaimer:</strong> This digital tool is intended solely for patient awareness and does not replace a clinical medical diagnosis. Please consult Dr. Himanshu Parashar for an accurate evaluation.",
-      urgent112: "🚑 Call 112",
-      urgent108: "🚑 Ambulance 108",
+      gaugeLabel: "Heart Risk Level",
+      gLblLow: "Low (0–2)",
+      gLblMod: "Moderate (3–5)",
+      gLblHigh: "High (6–10)",
+      tierLabels: {
+        urgent: "Urgent Emergency",
+        high: "High Risk",
+        moderate: "Moderate Risk",
+        routine: "Low Risk"
+      },
+      whyTitle: "Why this result?",
+      testsHeading: "🩺 Evaluations Commonly Discussed in Cardiology OPD:",
+      routineTestsNote: "For low-risk profiles, ECG / 2D ECHO are done only if advised by your doctor.",
+      trackerAttachTitle: "📋 Attach latest Daily Tracker reading",
+      intakeTitle: "📄 OPD Pre-Visit Card",
+      intakeKeys: {
+        patient: "Patient",
+        sex: "Sex",
+        risk: "Risk Level",
+        symptoms: "Symptoms",
+        timing: "Timing",
+        risks: "Risk Factors",
+        vitals: "Latest Vitals"
+      },
+      smartGuidesTitle: "📚 Recommended Guides For You",
       opdTitle: "📋 Bring to Your OPD Visit",
       opdItems: [
         "Previous ECG, 2D ECHO, or TMT reports (if any)",
@@ -1371,9 +1976,20 @@
         "Recent blood sugar, HbA1c & lipid profile reports",
         "Valid ID / health insurance card (if applicable)"
       ],
+      hospLine: "<strong>Gajraj Hospital</strong>, Plot No. 75–76, Jarnailly Colony, Karnal 132001<br>Monday – Saturday • 24×7 Cardiac Emergency (Call 112 / 108)",
+      waBtnText: "💬 Share Summary on WhatsApp",
+      copyBtnText: "📋 Copy Summary",
+      copyDoneText: "✓ Summary Copied!",
+      s3Edit: "← Edit Answers",
+      s3Print: "🖨️ Print / Save",
+      s3Home: "← Back to Home",
+      disclaimerHTML: "<strong>Medical Disclaimer:</strong> This digital tool is intended solely for patient awareness and does not replace a clinical medical diagnosis. Please consult Dr. Himanshu Parashar for an accurate evaluation.",
+      urgent112: "🚑 Call 112",
+      urgent108: "🚑 Ambulance 108",
       listenStart: "Listen",
       listenStop: "Stop",
-      ttsUnavailable: "Read-aloud is not available in this browser."
+      ttsUnavailable: "Read-aloud is not available in this browser.",
+      notProvided: "Not specified"
     }
   };
 
@@ -1392,10 +2008,135 @@
     ]
   };
 
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, ch => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+    ));
+  }
+
   function savePrefs() {
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify({ lang: currentLang, aPlusOn }));
     } catch (e) {}
+  }
+
+  function loadLatestTrackerReading() {
+    try {
+      const logs = JSON.parse(localStorage.getItem(TRACKER_LOGS_KEY) || '[]');
+      if (!Array.isArray(logs) || !logs.length) return null;
+      return logs[0];
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function formatTrackerReading(entry) {
+    if (!entry) return '';
+    const parts = [];
+    if (entry.sys && entry.dia) parts.push(`BP ${entry.sys}/${entry.dia} mmHg`);
+    if (entry.pulse) parts.push(`Pulse ${entry.pulse} bpm`);
+    if (entry.sugar) {
+      const st = entry.sugarType === 'fasting' ? (currentLang === 'hi' ? 'खाली पेट' : 'Fasting')
+        : entry.sugarType === 'pp' ? (currentLang === 'hi' ? 'खाने के बाद' : 'PP')
+        : (currentLang === 'hi' ? 'रैंडम' : 'Random');
+      parts.push(`Sugar ${entry.sugar} mg/dL (${st})`);
+    }
+    if (!parts.length) return '';
+    let dateStr = '';
+    try {
+      if (entry.ts) {
+        const d = new Date(entry.ts);
+        if (!isNaN(d)) {
+          dateStr = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short' });
+        }
+      }
+    } catch (e) {}
+    return parts.join(' • ') + (dateStr ? ` (${dateStr})` : '');
+  }
+
+  function renderLastCheckBar() {
+    const bar = document.getElementById('lastCheckBar');
+    if (!bar) return;
+    let last = null;
+    try { last = JSON.parse(localStorage.getItem(LAST_CHECK_KEY) || 'null'); } catch (e) {}
+    if (!last || !last.name || !last.tier) {
+      bar.classList.remove('show');
+      return;
+    }
+    const t = i18n[currentLang];
+    const tierText = t.tierLabels[last.tier] || last.tier;
+    let dateText = '';
+    try {
+      const d = new Date(last.ts);
+      if (!isNaN(d)) {
+        dateText = d.toLocaleDateString(currentLang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+    } catch (e) {}
+    document.getElementById('lastCheckText').textContent =
+      `${t.lastCheckPrefix} ${last.name} (${last.age})`;
+    document.getElementById('lastCheckSub').textContent =
+      `${tierText}${last.tier === 'urgent' ? '' : ` • ${last.score}/10`}${dateText ? ` • ${dateText}` : ''}`;
+    bar.classList.add('show');
+  }
+
+  function clearLastCheck() {
+    try { localStorage.removeItem(LAST_CHECK_KEY); } catch (e) {}
+    renderLastCheckBar();
+    document.getElementById('patientName').value = '';
+    document.getElementById('patientAge').value = '';
+    selectedSex = '';
+    syncSexPills();
+    document.getElementById('patientName').focus();
+  }
+
+  function saveLastCheck(name, ageNum, sex, tier, score) {
+    try {
+      localStorage.setItem(LAST_CHECK_KEY, JSON.stringify({
+        name, age: ageNum, sex, tier, score, ts: new Date().toISOString()
+      }));
+    } catch (e) {}
+    renderLastCheckBar();
+  }
+
+  function selectSex(sex) {
+    selectedSex = selectedSex === sex ? '' : sex;
+    syncSexPills();
+  }
+
+  function syncSexPills() {
+    document.querySelectorAll('#sexGroup .seg-pill').forEach(btn => {
+      const active = btn.getAttribute('data-sex') === selectedSex;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function selectTiming(timing) {
+    selectedTiming = selectedTiming === timing ? '' : timing;
+    syncTimingPills();
+  }
+
+  function syncTimingPills() {
+    document.querySelectorAll('#timingGroup .seg-pill').forEach(btn => {
+      const active = btn.getAttribute('data-timing') === selectedTiming;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function updateStep1Helpers() {
+    const selected = Array.from(document.querySelectorAll('#symptomOptions .opt-card.selected'));
+    const hasUrgent = selected.some(c => c.getAttribute('data-type') === 'urgent');
+    const hasAnyRealSymptom = selected.some(c => c.getAttribute('data-type') !== 'none');
+    document.getElementById('s1UrgentBar').classList.toggle('show', hasUrgent);
+    document.getElementById('timingBox').classList.toggle('show', hasAnyRealSymptom);
+    if (!hasAnyRealSymptom && selectedTiming) {
+      selectedTiming = '';
+      syncTimingPills();
+    }
+    if (selected.length) {
+      document.getElementById('s1Err').classList.remove('show');
+    }
   }
 
   function updateStepProgressUI() {
@@ -1430,10 +2171,16 @@
     document.getElementById('s0Title').textContent = t.s0Title;
     document.getElementById('s0Sub').textContent = t.s0Sub;
     document.getElementById('s0Byline').textContent = t.s0Byline;
+    document.getElementById('familyHint').textContent = t.familyHint;
     document.getElementById('lblName').textContent = t.lblName;
     document.getElementById('patientName').placeholder = t.namePlaceholder;
     document.getElementById('lblAge').textContent = t.lblAge;
     document.getElementById('patientAge').placeholder = t.agePlaceholder;
+    document.getElementById('lblSex').textContent = t.lblSex;
+    document.getElementById('sexMaleBtn').textContent = t.sex.male;
+    document.getElementById('sexFemaleBtn').textContent = t.sex.female;
+    document.getElementById('sexOtherBtn').textContent = t.sex.other;
+    document.getElementById('lastCheckClearBtn').textContent = t.lastCheckClear;
     if (document.getElementById('errName').classList.contains('show')) {
       document.getElementById('errName').textContent = t.errNameRequired;
     }
@@ -1459,6 +2206,18 @@
       document.getElementById(symMap[k][0]).textContent = t.symptoms[k][0];
       document.getElementById(symMap[k][1]).textContent = t.symptoms[k][1];
     }
+    document.getElementById('s1UrgentTitle').textContent = t.s1UrgentTitle;
+    document.getElementById('s1UrgentText').textContent = t.s1UrgentText;
+    document.getElementById('s1Call112').textContent = t.s1Call112;
+    document.getElementById('s1Call108').textContent = t.s1Call108;
+    document.getElementById('s1UrgentSafety').textContent = t.s1UrgentSafety;
+    document.getElementById('lblTiming').textContent = t.lblTiming;
+    document.getElementById('timeRestBtn').textContent = t.timing.rest;
+    document.getElementById('timeExertBtn').textContent = t.timing.exertion;
+    document.getElementById('timeWeeksBtn').textContent = t.timing.weeks;
+    if (document.getElementById('s1Err').classList.contains('show')) {
+      document.getElementById('s1Err').textContent = t.s1ErrEmpty;
+    }
     document.getElementById('s1Prev').textContent = t.s1Prev;
     document.getElementById('s1Next').textContent = t.s1Next;
 
@@ -1471,11 +2230,19 @@
       lipid: ['rLipTitle', 'rLipSub'],
       tobacco: ['rTobTitle', 'rTobSub'],
       family: ['rFamTitle', 'rFamSub'],
-      prior: ['rPriTitle', 'rPriSub']
+      prior: ['rPriTitle', 'rPriSub'],
+      obesity: ['rObeTitle', 'rObeSub'],
+      ckd: ['rCkdTitle', 'rCkdSub'],
+      sleep: ['rSlpTitle', 'rSlpSub'],
+      unsure: ['rUnsTitle', 'rUnsSub'],
+      none: ['rNonTitle', 'rNonSub']
     };
     for (const k in riskMap) {
       document.getElementById(riskMap[k][0]).textContent = t.risks[k][0];
       document.getElementById(riskMap[k][1]).textContent = t.risks[k][1];
+    }
+    if (document.getElementById('s2Err').classList.contains('show')) {
+      document.getElementById('s2Err').textContent = t.s2ErrEmpty;
     }
     document.getElementById('s2Prev').textContent = t.s2Prev;
     document.getElementById('s2Next').textContent = t.s2Next;
@@ -1483,22 +2250,34 @@
     document.getElementById('s3Pill').textContent = t.s3Pill;
     document.getElementById('s3Title').textContent = t.s3Title;
     document.getElementById('s3Badge').textContent = t.s3Badge;
+    document.getElementById('gaugeLabel').textContent = t.gaugeLabel;
+    document.getElementById('gLblLow').textContent = t.gLblLow;
+    document.getElementById('gLblMod').textContent = t.gLblMod;
+    document.getElementById('gLblHigh').textContent = t.gLblHigh;
+    document.getElementById('whyTitle').textContent = t.whyTitle;
     document.getElementById('testsHeading').textContent = t.testsHeading;
+    document.getElementById('trackerAttachTitle').textContent = t.trackerAttachTitle;
+    document.getElementById('intakeTitle').textContent = t.intakeTitle;
+    document.getElementById('smartGuidesTitle').textContent = t.smartGuidesTitle;
     document.getElementById('hospLine').innerHTML = t.hospLine;
     document.getElementById('waBtnText').textContent = t.waBtnText;
+    document.getElementById('copySummaryBtn').textContent = t.copyBtnText;
+    document.getElementById('copySummaryBtn').classList.remove('copied');
     document.getElementById('s3Edit').textContent = t.s3Edit;
     document.getElementById('s3Print').textContent = t.s3Print;
     document.getElementById('disclaimerText').innerHTML = t.disclaimerHTML;
     document.getElementById('urgentBtn112').textContent = t.urgent112;
     document.getElementById('urgentBtn108').textContent = t.urgent108;
+    document.getElementById('urgentSafetyLine').textContent = t.s1UrgentSafety;
     document.getElementById('opdTitle').textContent = t.opdTitle;
     renderOpdChecklist();
+    renderLastCheckBar();
     stopSpeech();
     document.getElementById('listenSummaryText').textContent = t.listenStart;
     document.getElementById('ttsNote').classList.remove('show');
 
     if (currentStep === 3) {
-      generateSummary(false);
+      generateSummary(false, false);
     }
     updateStepProgressUI();
     savePrefs();
@@ -1530,7 +2309,7 @@
       item.onkeydown = (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
       };
-      item.innerHTML = `<div class="opd-box" aria-hidden="true">✓</div><span>${label}</span>`;
+      item.innerHTML = `<div class="opd-box" aria-hidden="true">✓</div><span>${escapeHtml(label)}</span>`;
       list.appendChild(item);
     });
   }
@@ -1548,7 +2327,7 @@
   }
 
   function cleanForSpeech(str) {
-    return (str || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF✦✓→←•]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return (str || '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF✦✓→←•⚠️]/gu, ' ').replace(/\s+/g, ' ').trim();
   }
 
   function toggleReadSummary() {
@@ -1565,14 +2344,14 @@
     }
     note.classList.remove('show');
     const parts = [
+      document.getElementById('gaugeScore').textContent,
       document.getElementById('resultHeading').textContent,
       document.getElementById('resultText').textContent,
       document.getElementById('testsHeading').textContent,
       Array.from(document.querySelectorAll('#recommendedTests .test-chip')).map(el => el.textContent).join(', ')
     ];
     const utter = new SpeechSynthesisUtterance(cleanForSpeech(parts.join('. ')));
-    const targetLang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
-    utter.lang = targetLang;
+    utter.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
     utter.rate = 0.92;
     const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
     const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(currentLang === 'hi' ? 'hi' : 'en-in'))
@@ -1671,7 +2450,7 @@
     currentStep = stepIndex;
     document.getElementById('progressBar').style.width = (((stepIndex + 1) / 4) * 100) + '%';
     updateStepProgressUI();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }
 
   function syncCardAria(el) {
@@ -1679,8 +2458,10 @@
   }
 
   function toggleCard(el) {
-    if (el.parentElement.id === 'symptomOptions' && el.getAttribute('data-type') !== 'none') {
-      const noneCard = document.querySelector('#symptomOptions [data-type="none"]');
+    const parentId = el.parentElement.id;
+    const selector = '#' + parentId;
+    if (el.getAttribute('data-type') !== 'none') {
+      const noneCard = document.querySelector(selector + ' [data-type="none"]');
       if (noneCard) {
         noneCard.classList.remove('selected');
         syncCardAria(noneCard);
@@ -1688,10 +2469,16 @@
     }
     el.classList.toggle('selected');
     syncCardAria(el);
+    if (parentId === 'symptomOptions') updateStep1Helpers();
+    if (parentId === 'riskOptions') {
+      if (document.querySelectorAll('#riskOptions .opt-card.selected').length) {
+        document.getElementById('s2Err').classList.remove('show');
+      }
+    }
   }
 
-  function selectNoneSymptom(el) {
-    document.querySelectorAll('#symptomOptions .opt-card').forEach(c => {
+  function selectNoneOption(el, containerSelector) {
+    document.querySelectorAll(containerSelector + ' .opt-card').forEach(c => {
       if (c !== el) {
         c.classList.remove('selected');
         syncCardAria(c);
@@ -1699,23 +2486,110 @@
     });
     el.classList.toggle('selected');
     syncCardAria(el);
+    if (containerSelector === '#symptomOptions') updateStep1Helpers();
+    if (containerSelector === '#riskOptions') {
+      if (document.querySelectorAll('#riskOptions .opt-card.selected').length) {
+        document.getElementById('s2Err').classList.remove('show');
+      }
+    }
   }
 
-  function handleOptKey(e, el, isNone) {
+  function handleOptKey(e, el, isNone, containerSelector) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      if (isNone) selectNoneSymptom(el);
+      if (isNone) selectNoneOption(el, containerSelector || '#symptomOptions');
       else toggleCard(el);
     }
   }
 
-  function generateSummary(shouldNavigate = true) {
+  function nextFromSymptoms() {
+    const selected = document.querySelectorAll('#symptomOptions .opt-card.selected');
+    const errEl = document.getElementById('s1Err');
+    if (!selected.length) {
+      errEl.textContent = i18n[currentLang].s1ErrEmpty;
+      errEl.classList.add('show');
+      return;
+    }
+    errEl.classList.remove('show');
+    goStep(2);
+  }
+
+  function nextFromRisks() {
+    const selected = document.querySelectorAll('#riskOptions .opt-card.selected');
+    const errEl = document.getElementById('s2Err');
+    if (!selected.length) {
+      errEl.textContent = i18n[currentLang].s2ErrEmpty;
+      errEl.classList.add('show');
+      return;
+    }
+    errEl.classList.remove('show');
+    generateSummary(true, true);
+  }
+
+  function toggleTrackerAttach() {
+    attachTracker = Boolean(document.getElementById('attachTrackerChk').checked);
+    generateSummary(false, false);
+  }
+
+  function renderSmartGuides(symptomKeys, riskKeys) {
+    const grid = document.getElementById('smartGuideGrid');
+    const guides = [];
+    const hi = currentLang === 'hi';
+    if (riskKeys.includes('bp')) {
+      guides.push({ href: `./bp.html?lang=${currentLang}`, title: hi ? '🩺 BP देखभाल गाइड' : '🩺 Blood Pressure Care', sub: hi ? 'सही माप, DASH व दवा नियम' : 'Measurement, DASH & meds', cls: '' });
+    }
+    if (symptomKeys.includes('swelling') || symptomKeys.includes('breath')) {
+      guides.push({ href: `./hf.html?lang=${currentLang}`, title: hi ? '💧 हार्ट फेल्योर गाइड' : '💧 Heart Failure Care', sub: hi ? 'वज़न ज़ोन, नमक व 4 दवाएँ' : 'Weight zones, salt & 4 meds', cls: '' });
+    }
+    if (riskKeys.includes('prior')) {
+      guides.push({ href: `./care.html?lang=${currentLang}`, title: hi ? '🛡️ स्टेंट देखभाल गाइड' : '🛡️ Stent / Post-PTCA Care', sub: hi ? 'दवाएँ, वॉक व फॉलो-अप तारीखें' : 'Medicines & recovery dates', cls: '' });
+    }
+    guides.push({ href: `./book.html?lang=${currentLang}`, title: hi ? '📖 दिल की बातें पुस्तिका' : '📖 Dil Ki Baatein Booklet', sub: hi ? 'बचाव, भ्रम, थाली व CPR' : 'Prevention, myths, diet & CPR', cls: 'sage' });
+    guides.push({ href: `./tracker.html?lang=${currentLang}`, title: hi ? '📊 दैनिक BP व शुगर ट्रैकर' : '📊 Daily BP & Sugar Tracker', sub: hi ? 'रोज़ की रीडिंग सेव करें' : 'Log vitals privately on device', cls: 'sage' });
+
+    grid.innerHTML = guides.slice(0, 4).map(g =>
+      `<a class="smart-guide-link ${g.cls}" href="${g.href}"><strong>${escapeHtml(g.title)}</strong><span>${escapeHtml(g.sub)}</span></a>`
+    ).join('');
+  }
+
+  function copySummaryText() {
+    const btn = document.getElementById('copySummaryBtn');
+    const t = i18n[currentLang];
+    const done = () => {
+      btn.textContent = t.copyDoneText;
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = i18n[currentLang].copyBtnText;
+        btn.classList.remove('copied');
+      }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastWaMsg).then(done).catch(() => fallbackCopy(lastWaMsg, done));
+    } else {
+      fallbackCopy(lastWaMsg, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  function generateSummary(shouldNavigate = true, persistLast = true) {
     if (shouldNavigate && !validatePatientDetails(false)) {
       goStep(0);
       validatePatientDetails(true);
       return;
     }
     const t = i18n[currentLang];
+    const hi = currentLang === 'hi';
     const name = document.getElementById('patientName').value.trim();
     const rawAge = document.getElementById('patientAge').value.trim();
     const ageNum = /^\d+$/.test(rawAge) ? parseInt(rawAge, 10) : NaN;
@@ -1723,90 +2597,224 @@
 
     const selectedSymptoms = Array.from(document.querySelectorAll('#symptomOptions .opt-card.selected'));
     const selectedRisks = Array.from(document.querySelectorAll('#riskOptions .opt-card.selected'));
-    const hasUrgent = selectedSymptoms.some(c => c.getAttribute('data-type') === 'urgent');
-    const hasOtherSymptom = selectedSymptoms.some(c => c.getAttribute('data-type') === 'symptom');
+    const symptomKeys = selectedSymptoms.map(c => c.getAttribute('data-key'));
     const riskKeys = selectedRisks.map(c => c.getAttribute('data-risk'));
 
+    const hasUrgent = selectedSymptoms.some(c => c.getAttribute('data-type') === 'urgent');
+    const hasOtherSymptom = selectedSymptoms.some(c => c.getAttribute('data-type') === 'symptom');
+    const activeRisks = riskKeys.filter(k => k !== 'none');
+
+    // Compute Risk Score (0-10) + human-readable explanation chips
+    let score = 0;
+    const reasons = [];
+
+    if (hasValidAge) {
+      if (ageNum > 65) {
+        score += 2;
+        reasons.push({ text: hi ? `आयु ${ageNum} (> 65)` : `Age ${ageNum} (> 65)`, low: false });
+      } else if ((selectedSex === 'male' && ageNum >= 45) || (selectedSex === 'female' && ageNum >= 55) || (!selectedSex && ageNum >= 50) || (selectedSex === 'other' && ageNum >= 50)) {
+        score += 1;
+        reasons.push({ text: hi ? `आयु ${ageNum} वर्ष` : `Age ${ageNum} yrs`, low: false });
+      }
+    }
+
+    const timingLabel = selectedTiming ? t.timing[selectedTiming] : '';
+    if (hasUrgent) {
+      selectedSymptoms.filter(c => c.getAttribute('data-type') === 'urgent').forEach(c => {
+        const label = t.symptoms[c.getAttribute('data-key')][2];
+        reasons.push({ text: label + (selectedTiming === 'rest' ? (hi ? ' (आराम में)' : ' (at rest)') : ''), low: false });
+      });
+    }
+    if (symptomKeys.includes('palp')) {
+      score += 2;
+      reasons.push({ text: t.symptoms.palp[2], low: false });
+    }
+    if (symptomKeys.includes('swelling')) {
+      score += 2;
+      reasons.push({ text: t.symptoms.swelling[2], low: false });
+    }
+
+    const riskWeights = {
+      prior: 3, diabetes: 2, bp: 2, tobacco: 2, ckd: 2,
+      lipid: 1, family: 1, obesity: 1, sleep: 1, unsure: 1
+    };
+    activeRisks.forEach(k => {
+      score += (riskWeights[k] || 0);
+      reasons.push({ text: t.risks[k][2], low: false });
+    });
+
+    if (selectedTiming === 'rest' && (hasUrgent || hasOtherSymptom)) {
+      score += 2;
+    }
+
+    score = Math.min(10, score);
+
+    let tier = 'routine';
+    if (hasUrgent) tier = 'urgent';
+    else if (score >= 6 || activeRisks.includes('prior')) tier = 'high';
+    else if (score >= 3 || hasOtherSymptom || (hasValidAge && ageNum > 65)) tier = 'moderate';
+
+    if (!reasons.length) {
+      reasons.push({ text: hi ? 'कोई लक्षण या ज्ञात रिस्क फैक्टर नहीं' : 'No symptoms or known risk factors', low: true });
+    }
+
+    // Visual Risk Gauge
+    const markerPct = tier === 'urgent' ? 94 : Math.max(6, Math.min(92, (score / 10) * 90 + 5));
+    document.getElementById('gaugeMarker').style.left = markerPct + '%';
+    const tierText = t.tierLabels[tier];
+    document.getElementById('gaugeScore').textContent = tier === 'urgent'
+      ? `${tierText}`
+      : `${tierText} • ${score} / 10`;
+
+    // Banner & Tailored Tests
     const banner = document.getElementById('resultBanner');
     const heading = document.getElementById('resultHeading');
     const text = document.getElementById('resultText');
     const testsContainer = document.getElementById('recommendedTests');
+    const testsNote = document.getElementById('testsNote');
     const urgentRow = document.getElementById('urgentCallRow');
+    const safetyLine = document.getElementById('urgentSafetyLine');
 
     banner.className = 'result-banner';
-    urgentRow.classList.toggle('show', hasUrgent);
-    const tests = currentLang === 'hi'
-      ? ['ECG (ईसीजी)', 'Blood Pressure & Pulse Check']
-      : ['ECG (Electrocardiogram)', 'Blood Pressure & Pulse Check'];
+    urgentRow.classList.toggle('show', tier === 'urgent');
+    safetyLine.classList.toggle('show', tier === 'urgent');
+    testsNote.textContent = '';
 
-    if (hasUrgent) {
+    let tests = [];
+    const needsRenal = activeRisks.includes('ckd') || (activeRisks.includes('bp') && activeRisks.includes('diabetes'));
+    const greetHi = name ? `${name} जी, ` : '';
+    const greetEn = name ? `${name}, ` : '';
+
+    if (tier === 'urgent') {
       banner.classList.add('result-urgent');
-      if (currentLang === 'hi') {
-        const g = name ? `${name} जी, ` : '';
+      if (hi) {
         heading.textContent = '🚨 तत्काल हृदय रोग विशेषज्ञ से जांच आवश्यक है';
-        text.textContent = `${g}आपके द्वारा चुने गए लक्षणों (जैसे सीने में भारीपन, दर्द फैलना या सांस फूलना) की तुरंत जांच ज़रूरी है। तुरंत 112 (या एम्बुलेंस 108) पर कॉल करें और देरी किए बिना Gajraj Hospital, Karnal में तत्काल ECG व कार्डियोलॉजी परामर्श लें।`;
-        tests.push('2D ECHO (इकोकार्डियोग्राफी)', 'Cardiac Biomarkers (Troponin)', 'Lipid Profile & HbA1c');
+        text.textContent = `${greetHi}आपके द्वारा चुने गए लक्षण${selectedTiming === 'rest' ? ' (आराम में / अभी)' : ''} की तुरंत आपातकालीन जांच ज़रूरी है। देरी किए बिना 112 (या 108) कॉल करें और Gajraj Hospital, Karnal में तत्काल ECG व परामर्श लें।`;
+        tests = ['ECG (तुरंत)', 'BP / Pulse / Oxygen (SpO₂)', 'Cardiac Biomarkers (Troponin)', '2D ECHO (इकोकार्डियोग्राफी)', 'Lipid Profile & HbA1c'];
       } else {
-        const lead = name ? `${name}, the` : 'The';
         heading.textContent = '🚨 Immediate Cardiology Evaluation Recommended';
-        text.textContent = `${lead} symptoms you selected (such as chest heaviness, radiating discomfort, or breathlessness) require prompt evaluation. Please call 112 (or ambulance 108) immediately and visit Gajraj Hospital, Karnal without delay for an ECG and cardiology consultation.`;
-        tests.push('2D ECHO (Echocardiography)', 'Cardiac Biomarkers (Troponin)', 'Lipid Profile & HbA1c');
+        text.textContent = `${greetEn}the warning symptoms you selected${selectedTiming === 'rest' ? ' (at rest / right now)' : ''} require emergency evaluation. Please call 112 (or 108) without delay and visit Gajraj Hospital, Karnal for an immediate ECG and cardiology consult.`;
+        tests = ['ECG (Immediate)', 'BP / Pulse / Oxygen (SpO₂)', 'Cardiac Biomarkers (Troponin)', '2D ECHO (Echocardiography)', 'Lipid Profile & HbA1c'];
       }
-    } else if (hasOtherSymptom || riskKeys.includes('prior') || riskKeys.length >= 2 || (hasValidAge && ageNum > 65)) {
-      banner.classList.add('result-moderate');
-      if (currentLang === 'hi') {
-        const g = name ? `${name} जी, ` : '';
-        heading.textContent = '⚠️ प्राथमिकता के आधार पर कार्डियोलॉजी परामर्श लें';
-        text.textContent = `${g}आपकी स्वास्थ्य पृष्ठभूमि और जोखिम कारकों (Risk Factors) को देखते हुए हृदय की कार्यक्षमता और रक्त प्रवाह का विस्तृत मूल्यांकन करवाना लाभकारी रहेगा।`;
-        tests.push('2D ECHO (इकोकार्डियोग्राफी)', 'TMT (ट्रेडमिल टेस्ट)', 'Lipid Profile & HbA1c');
+    } else if (tier === 'high') {
+      banner.classList.add('result-high');
+      if (hi) {
+        heading.textContent = '🔶 उच्च जोखिम — शीघ्र कार्डियोलॉजी परामर्श लें';
+        text.textContent = `${greetHi}आपके रिस्क स्कोर (${score}/10) और स्वास्थ्य इतिहास को देखते हुए जल्द ही हृदय रोग विशेषज्ञ से मिलकर विस्तृत जाँच करवाना आवश्यक है।`;
+        tests = ['ECG (ईसीजी)', '2D ECHO (इकोकार्डियोग्राफी)', 'TMT (यदि डॉक्टर सलाह दें)', 'Lipid Profile & HbA1c', 'BP & Pulse Check'];
+        if (needsRenal) tests.push('किडनी जांच (Creatinine / eGFR)');
       } else {
-        const g = name ? `${name}, ` : '';
-        heading.textContent = '⚠️ Priority Cardiology Consultation Advised';
-        text.textContent = `${g}based on your health background and risk factors, a comprehensive evaluation of your heart function and coronary blood flow is advisable.`;
-        tests.push('2D ECHO (Echocardiography)', 'TMT (Treadmill Stress Test)', 'Lipid Profile & HbA1c');
+        heading.textContent = '🔶 High Risk — Prompt Cardiology Consultation Advised';
+        text.textContent = `${greetEn}based on your risk score (${score}/10) and health background, please schedule a prompt cardiology visit for a comprehensive evaluation.`;
+        tests = ['ECG (Electrocardiogram)', '2D ECHO (Echocardiography)', 'TMT / Stress Test (if advised)', 'Lipid Profile & HbA1c', 'BP & Pulse Check'];
+        if (needsRenal) tests.push('Renal Profile (Creatinine / eGFR)');
+      }
+    } else if (tier === 'moderate') {
+      banner.classList.add('result-moderate');
+      if (hi) {
+        heading.textContent = '⚠️ मध्यम जोखिम — प्राथमिकता पर OPD परामर्श लें';
+        text.textContent = `${greetHi}आपकी उम्र, लक्षणों या रिस्क फैक्टर्स को देखते हुए नियमित कार्डियोलॉजी मूल्यांकन व बचाव योजना बनाना लाभकारी रहेगा।`;
+        tests = ['ECG (ईसीजी)', 'BP & Pulse Check', 'Lipid Profile & HbA1c', '2D ECHO / TMT (डॉक्टर की सलाह पर)'];
+        if (needsRenal) tests.push('किडनी जांच (Creatinine / eGFR)');
+      } else {
+        heading.textContent = '⚠️ Moderate Risk — Priority OPD Evaluation Advised';
+        text.textContent = `${greetEn}given your age, symptoms, or risk factors, a scheduled cardiology review and prevention plan are recommended.`;
+        tests = ['ECG (Electrocardiogram)', 'BP & Pulse Check', 'Lipid Profile & HbA1c', '2D ECHO / TMT (if advised)'];
+        if (needsRenal) tests.push('Renal Profile (Creatinine / eGFR)');
       }
     } else {
       banner.classList.add('result-routine');
-      if (currentLang === 'hi') {
-        const g = name ? `${name} जी, ` : '';
-        heading.textContent = '✅ नियमित निवारक जांच (Preventive Heart Check)';
-        text.textContent = `${g}वर्तमान में कोई गंभीर चेतावनी लक्षण नहीं हैं, लेकिन स्वस्थ हृदय बनाए रखने के लिए वार्षिक निवारक जांच (Annual Cardiac Screening) करवाना एक समझदार कदम है।`;
-        tests.push('2D ECHO (इकोकार्डियोग्राफी)', 'Lipid Profile & Fasting Sugar / HbA1c');
+      if (hi) {
+        heading.textContent = '✅ कम जोखिम — नियमित निवारक देखभाल';
+        text.textContent = `${greetHi}वर्तमान में कोई चेतावनी लक्षण या उच्च जोखिम नहीं है। स्वस्थ हृदय के लिए नियमित व्यायाम, कम नमक व वार्षिक बेसिक जांच जारी रखें।`;
+        tests = ['BP & Pulse Check', 'Fasting Sugar / HbA1c', 'Lipid Profile (कोलेस्ट्रॉल)'];
       } else {
-        const g = name ? `${name}, ` : '';
-        heading.textContent = '✅ Routine Preventive Heart Check';
-        text.textContent = `${g}you currently have no urgent warning symptoms, though an annual preventive cardiac screening is a proactive step to keep your heart healthy.`;
-        tests.push('2D ECHO (Echocardiography)', 'Lipid Profile & Fasting Sugar / HbA1c');
+        heading.textContent = '✅ Low Risk — Routine Preventive Heart Care';
+        text.textContent = `${greetEn}you currently have no warning symptoms or high risk factors. Maintain regular exercise, balanced diet, and annual basic screening.`;
+        tests = ['BP & Pulse Check', 'Fasting Sugar / HbA1c', 'Lipid Profile'];
       }
+      testsNote.textContent = t.routineTestsNote;
     }
 
-    testsContainer.innerHTML = tests.map(item => `<span class="test-chip">✓ ${item}</span>`).join('');
+    document.getElementById('whyChips').innerHTML = reasons
+      .map(r => `<span class="why-chip${r.low ? ' low' : ''}">${escapeHtml(r.text)}</span>`).join('');
+    testsContainer.innerHTML = tests.map(item => `<span class="test-chip">✓ ${escapeHtml(item)}</span>`).join('');
 
+    // Latest Tracker Reading (opt-in attach)
+    const latestEntry = loadLatestTrackerReading();
+    const formattedVitals = formatTrackerReading(latestEntry);
+    const trackerBox = document.getElementById('trackerAttachBox');
+    if (formattedVitals) {
+      document.getElementById('trackerAttachVal').textContent = formattedVitals;
+      trackerBox.classList.add('show');
+    } else {
+      trackerBox.classList.remove('show');
+      attachTracker = false;
+      document.getElementById('attachTrackerChk').checked = false;
+    }
+    const attachedVitals = (attachTracker && formattedVitals) ? formattedVitals : '';
+
+    // Printable OPD Pre-Visit Intake Card
     const sympList = selectedSymptoms.length
       ? selectedSymptoms.map(c => t.symptoms[c.getAttribute('data-key')][2]).join(', ')
-      : (currentLang === 'hi' ? 'कोई विशेष लक्षण नहीं' : 'No specific symptoms');
+      : t.notProvided;
     const riskList = selectedRisks.length
       ? selectedRisks.map(c => t.risks[c.getAttribute('data-risk')][2]).join(', ')
-      : (currentLang === 'hi' ? 'कोई ज्ञात रिस्क फैक्टर नहीं' : 'No known risk factors');
+      : t.notProvided;
+    const sexDisplay = selectedSex ? t.sex[selectedSex] : t.notProvided;
 
-    const waMsg = currentLang === 'hi'
+    let nowStr = '';
+    try {
+      nowStr = new Date().toLocaleString(hi ? 'hi-IN' : 'en-IN', {
+        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+    } catch (e) {}
+    document.getElementById('intakeDate').textContent = nowStr;
+
+    const intakeItems = [
+      { k: t.intakeKeys.patient, v: `${name || t.notProvided}${hasValidAge ? ` (${ageNum} ${hi ? 'वर्ष' : 'yrs'})` : ''}` },
+      { k: t.intakeKeys.sex, v: sexDisplay },
+      { k: t.intakeKeys.risk, v: tier === 'urgent' ? tierText : `${tierText} (${score}/10)`, full: true },
+      { k: t.intakeKeys.symptoms, v: sympList + (timingLabel ? ` • ${timingLabel}` : ''), full: true },
+      { k: t.intakeKeys.risks, v: riskList, full: true }
+    ];
+    if (attachedVitals) {
+      intakeItems.push({ k: t.intakeKeys.vitals, v: attachedVitals, full: true });
+    }
+    document.getElementById('intakeGrid').innerHTML = intakeItems.map(it =>
+      `<div class="intake-item${it.full ? ' full' : ''}"><span class="intake-k">${escapeHtml(it.k)}</span><span class="intake-v">${escapeHtml(it.v)}</span></div>`
+    ).join('');
+
+    // Smart Guide Cross-Links
+    renderSmartGuides(symptomKeys, activeRisks);
+
+    // WhatsApp + Copy message
+    lastWaMsg = hi
       ? `नमस्ते Dr. Himanshu Parashar,\n` +
-        `मैंने Dil Ka Doctor पर Heart Health Check पूरा किया है:\n` +
-        (name ? `• नाम: ${name}\n` : '') +
-        (hasValidAge ? `• आयु: ${ageNum} वर्ष\n` : '') +
-        `• लक्षण: ${sympList}\n` +
-        `• रिस्क फैक्टर्स: ${riskList}\n\n` +
-        `कृपया Gajraj Hospital, Karnal में OPD परामर्श का समय बताएं।`
+        `मैंने Dil Ka Doctor पर दिल जोखिम जाँच (Heart Risk Check) पूरी की है:\n` +
+        `• नाम: ${name}\n` +
+        `• आयु: ${ageNum} वर्ष${selectedSex ? ` (${sexDisplay})` : ''}\n` +
+        `• जोखिम स्तर: ${tier === 'urgent' ? tierText : `${tierText} (${score}/10)`}\n` +
+        `• लक्षण: ${sympList}${timingLabel ? ` [${timingLabel}]` : ''}\n` +
+        `• रिस्क फैक्टर्स: ${riskList}\n` +
+        (attachedVitals ? `• ताज़ा ट्रैकर रीडिंग: ${attachedVitals}\n` : '') +
+        `\nकृपया Gajraj Hospital, Karnal में OPD परामर्श का समय बताएं।`
       : `Hello Dr. Himanshu Parashar,\n` +
-        `I have completed the Heart Health Check on Dil Ka Doctor:\n` +
-        (name ? `• Name: ${name}\n` : '') +
-        (hasValidAge ? `• Age: ${ageNum} years\n` : '') +
-        `• Symptoms: ${sympList}\n` +
-        `• Risk Factors: ${riskList}\n\n` +
-        `Please let me know OPD consultation availability at Gajraj Hospital, Karnal.`;
+        `I have completed the Heart Risk Check on Dil Ka Doctor:\n` +
+        `• Name: ${name}\n` +
+        `• Age: ${ageNum} years${selectedSex ? ` (${sexDisplay})` : ''}\n` +
+        `• Risk Level: ${tier === 'urgent' ? tierText : `${tierText} (${score}/10)`}\n` +
+        `• Symptoms: ${sympList}${timingLabel ? ` [${timingLabel}]` : ''}\n` +
+        `• Risk Factors: ${riskList}\n` +
+        (attachedVitals ? `• Latest Tracker Reading: ${attachedVitals}\n` : '') +
+        `\nPlease let me know OPD consultation availability at Gajraj Hospital, Karnal.`;
 
     document.getElementById('whatsappConsultBtn').href =
-      'https://wa.me/918901431430?text=' + encodeURIComponent(waMsg);
+      'https://wa.me/918901431430?text=' + encodeURIComponent(lastWaMsg);
+
+    if (persistLast && name && hasValidAge) {
+      saveLastCheck(name, ageNum, selectedSex, tier, score);
+    }
 
     if (shouldNavigate) {
       goStep(3);
@@ -1820,6 +2828,16 @@
     });
     document.getElementById('patientName').value = '';
     document.getElementById('patientAge').value = '';
+    selectedSex = '';
+    selectedTiming = '';
+    attachTracker = false;
+    document.getElementById('attachTrackerChk').checked = false;
+    syncSexPills();
+    syncTimingPills();
+    document.getElementById('s1UrgentBar').classList.remove('show');
+    document.getElementById('timingBox').classList.remove('show');
+    document.getElementById('s1Err').classList.remove('show');
+    document.getElementById('s2Err').classList.remove('show');
     clearPatientErrors();
     goStep(0);
   }
