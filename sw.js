@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v52-heart-risk-check';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v53-install-guide';
 const APP_SHELL = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const APP_SHELL = [
   './bp.html',
   './tracker.html',
   './qr.html',
+  './install.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

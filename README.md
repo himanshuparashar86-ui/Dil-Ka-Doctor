@@ -11,9 +11,10 @@ A lightweight, elder-friendly, offline-capable Progressive Web App (PWA) for car
 - `hf.html` — **Heart Failure Care** bilingual 6-chapter guide covering HFrEF vs. HFpEF visuals, interactive **Daily Morning Weight & Green-Yellow-Red Zone Checker** (`localStorage` + WhatsApp log sharing), salt/fluid Indian kitchen swaps, **4 pillar life-saving medicines (GDMT)** + NSAID warning, vaccines/activity pacing, read-aloud, and emergency (`112 / 108`) checklist
 - `bp.html` — **Blood Pressure Care** bilingual 6-chapter guide covering Systolic/Diastolic & silent organ damage, **interactive BP Zone Checker** + 6-step accurate home measurement checklist, Indian DASH low-salt swaps, medicine classes & 4 myth-vs-fact cards, lifestyle targets, read-aloud, and `180/120` / BE-FAST stroke emergency guidance (`112 / 108`)
 - `tracker.html` — private, offline daily **BP / Pulse / Sugar & Medicine Tracker** stored on-device (`localStorage`) with a 7-day completion strip, WhatsApp log sharing, print/PDF, CSV export, and floating translucent bottom nav pill
-- `qr.html` — printable Warm Terracotta clinic QR poster sheet (`qr-home.png`, `qr-care.png`, `qr-check.png`) for the waiting room, OPD desk, and discharge summaries
+- `qr.html` — printable Warm Terracotta clinic QR poster sheet (`qr-home.png`, `qr-care.png`, `qr-check.png`) plus a 3-step waiting-room phone install poster
+- `install.html` — bilingual, device-smart **Install Guide** (detects Android Chrome, iPhone Safari, WhatsApp/in-app browsers, and standalone mode) with native install prompt, visual step cards, copy/WhatsApp share, and printable poster link
 - `manifest.webmanifest` — PWA metadata, standalone display config, Warm Terracotta theme colors, and `any` + `maskable` icons
-- `sw.js` — service worker (`dil-ka-doctor-pwa-v52-heart-risk-check`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
+- `sw.js` — service worker (`dil-ka-doctor-pwa-v53-install-guide`) with network-first HTML caching (`ignoreSearch` for `?lang=` offline navigation) and cache-first static assets
 - `dil-kumar-mascot.png` — optimized 3D Dil Kumar mascot artwork (transparency holes repaired)
 - `icon-master.png`, `icon-512.png`, `icon-maskable-512.png`, `icon-192.png`, `apple-touch-icon.png`, `favicon-64.png` — cohesive Warm Terracotta PWA, iOS, and browser icons matching the mascot and brand palette
 

@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ऐप इंस्टॉल गाइड / Install Guide — Dil Ka Doctor</title>
+<meta name="description" content="Step-by-step Hindi and English guide to install Dil Ka Doctor on Android and iPhone Home Screen — free, fast, and works offline.">
+<meta property="og:title" content="ऐप इंस्टॉल गाइड / Install Guide — Dil Ka Doctor">
+<meta property="og:description" content="Add Dil Ka Doctor to your phone in 3 simple taps without the Play Store.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF6F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+window.__dkdDeferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  window.__dkdDeferredInstallPrompt = e;
+});
+</script>
+<style>
+  :root {
+    --bg: #FBF6F0;
+    --card: #FFFFFF;
+    --surface-soft: #F5ECE1;
+    --hero-a: #9E2B39;
+    --hero-b: #C4474E;
+    --ink: #271E1B;
+    --muted: #6C5B54;
+    --accent: #9E2B39;
+    --accent-dark: #7E202C;
+    --accent-soft: #FCECEB;
+    --sage: #4F7B6C;
+    --sage-dark: #3B5F53;
+    --sage-soft: #E8F2EE;
+    --amber-soft: #FFF6E3;
+    --amber-border: rgba(196, 142, 36, 0.55);
+    --amber-text: #7A4F08;
+    --line: rgba(39, 30, 27, 0.09);
+    --shadow: 0 2px 6px rgba(39, 30, 27, 0.04), 0 12px 28px rgba(158, 43, 57, 0.08);
+    --font-scale: 1.04;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: calc(16px * var(--font-scale)); }
+  body {
+    font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 36px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(251, 246, 240, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .ctrl-btn {
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    color: var(--ink);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.78rem;
+    border-radius: 999px;
+    min-height: 36px;
+    padding: 0 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ctrl-btn.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+
+  .update-bar {
+    display: none;
+    max-width: 680px;
+    width: calc(100% - 28px);
+    margin: 10px auto 0;
+    padding: 9px 14px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(158, 43, 57, 0.25);
+    border-radius: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .update-bar.show { display: flex; }
+  .update-btn {
+    background: var(--accent);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .stage {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Compact Warm Terracotta Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 100%);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 18px 18px;
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+  .hero-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    padding: 4px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    display: block;
+  }
+  .hero-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    margin-bottom: 6px;
+  }
+  .hero h1 { font-size: 1.2rem; font-weight: 800; line-height: 1.25; }
+  .hero p { font-size: 0.84rem; opacity: 0.94; margin-top: 4px; line-height: 1.4; }
+
+  /* Status Banners */
+  .status-card {
+    display: none;
+    border-radius: 18px;
+    padding: 14px 15px;
+    border: 1px solid var(--line);
+    gap: 8px;
+    flex-direction: column;
+  }
+  .status-card.show { display: flex; }
+  .status-installed {
+    background: var(--sage-soft);
+    border-color: rgba(79, 123, 108, 0.35);
+    border-left: 4px solid var(--sage);
+  }
+  .status-installed h2 { font-size: 0.98rem; color: var(--sage-dark); font-weight: 800; }
+  .status-inapp {
+    background: var(--amber-soft);
+    border-color: var(--amber-border);
+    border-left: 4px solid #C48E24;
+  }
+  .status-inapp h2 { font-size: 0.96rem; color: var(--amber-text); font-weight: 800; }
+  .status-card p { font-size: 0.85rem; line-height: 1.45; color: var(--ink); }
+
+  /* Main White Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .native-cta {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .native-cta.show { display: flex; }
+  .install-primary-btn {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 800;
+    padding: 13px 18px;
+    min-height: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(158, 43, 57, 0.24);
+  }
+  .install-primary-btn:active { transform: scale(0.98); }
+  .cta-sub { font-size: 0.78rem; color: var(--muted); text-align: center; font-weight: 600; }
+
+  /* Device Switcher Tabs */
+  .tab-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .device-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .dev-tab {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    border-radius: 12px;
+    padding: 9px 8px;
+    cursor: pointer;
+    min-height: 42px;
+  }
+  .dev-tab.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .dev-panel { display: none; flex-direction: column; gap: 10px; }
+  .dev-panel.active { display: flex; }
+
+  .step-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 12px;
+  }
+  .step-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #FFFFFF;
+    border: 1.5px solid rgba(158, 43, 57, 0.2);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(39, 30, 27, 0.05);
+  }
+  .step-icon.sage {
+    border-color: rgba(79, 123, 108, 0.35);
+    color: var(--sage-dark);
+    background: var(--sage-soft);
+  }
+  .step-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .step-title { font-size: 0.94rem; font-weight: 800; color: var(--ink); line-height: 1.3; margin-top: 1px; }
+  .step-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+
+  .helper-note {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    color: var(--ink);
+    line-height: 1.42;
+    font-weight: 600;
+  }
+
+  /* 3 Calm Benefit Chips */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .benefit-chip {
+    background: var(--sage-soft);
+    border: 1px solid rgba(79, 123, 108, 0.25);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .benefit-chip .b-ico { font-size: 1.15rem; display: block; margin-bottom: 3px; }
+  .benefit-chip strong { font-size: 0.78rem; color: var(--sage-dark); display: block; line-height: 1.25; }
+  .benefit-chip span { font-size: 0.7rem; color: var(--muted); font-weight: 600; display: block; margin-top: 2px; line-height: 1.25; }
+
+  /* Action Row */
+  .action-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: var(--shadow);
+  }
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 800;
+    padding: 11px 14px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .action-btn.sage { background: var(--sage); color: #FFFFFF; border-color: var(--sage); }
+  .action-btn.accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(158, 43, 57, 0.25); }
+  .action-btn.copied { background: var(--sage-soft); color: var(--sage-dark); border-color: var(--sage); }
+
+  .foot-note {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.45;
+    padding: 4px 8px 0;
+  }
+  .foot-note strong { color: var(--accent); }
+
+  @media (max-width: 390px) {
+    .hero { grid-template-columns: 58px minmax(0, 1fr); gap: 11px; padding: 15px 14px; }
+    .hero-icon { width: 58px; height: 58px; border-radius: 14px; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .benefit-chip { display: flex; align-items: center; gap: 10px; text-align: left; padding: 9px 12px; }
+    .benefit-chip .b-ico { margin-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-left">
+    <a class="home-link" id="homeLink" href="./index.html?lang=hi">← <span id="homeText">होम</span></a>
+    <span class="brand-title" id="brandTitle">ऐप इंस्टॉल गाइड</span>
+  </div>
+  <div class="top-controls">
+    <button class="ctrl-btn" id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language">English</button>
+    <button class="ctrl-btn" id="aplusBtn" type="button" onclick="toggleAPlus()" aria-pressed="false" aria-label="Toggle larger text">A+</button>
+  </div>
+</header>
+
+<div class="update-bar" id="updateBar" role="status" aria-live="polite">
+  <span id="updateText">नया अपडेट उपलब्ध है</span>
+  <button class="update-btn" id="updateBtn" type="button" onclick="applyUpdate()">Update Now</button>
+</div>
+
+<main class="stage">
+  <section class="hero">
+    <img class="hero-icon" src="./icon-192.png" alt="Dil Ka Doctor app icon" width="68" height="68">
+    <div>
+      <span class="hero-pill" id="heroPill">मुफ़्त • ऑफ़लाइन • बिना Play Store</span>
+      <h1 id="heroTitle">फ़ोन में ऐप की तरह जोड़ें</h1>
+      <p id="heroSub">केवल 3 आसान टैप में Home Screen पर दिल का डॉक्टर आइकन पाएँ।</p>
+    </div>
+  </section>
+
+  <!-- Already Installed Card -->
+  <section class="status-card status-installed" id="installedCard" role="status" aria-live="polite">
+    <h2 id="instTitle">✅ ऐप पहले से इंस्टॉल है</h2>
+    <p id="instText">दिल का डॉक्टर आपके फ़ोन में ऐप की तरह चल रहा है। सभी गाइड और ट्रैकर अब एक टैप में उपलब्ध हैं।</p>
+    <a class="action-btn sage" id="instOpenBtn" href="./index.html?lang=hi">ऐप खोलें →</a>
+  </section>
+
+  <!-- WhatsApp / Instagram In-App Browser Warning -->
+  <section class="status-card status-inapp" id="inAppCard" role="alert" aria-live="polite">
+    <h2 id="inAppTitle">⚠️ पहले Chrome या Safari में खोलें</h2>
+    <p id="inAppText">WhatsApp / Instagram के अंदर से ऐप इंस्टॉल नहीं होता। ऊपर दाईं ओर <strong>⋮</strong> दबाएँ और <strong>“Open in Chrome”</strong> (या iPhone पर <strong>Safari</strong>) चुनें।</p>
+    <button class="action-btn accent" id="inAppCopyBtn" type="button" onclick="copyAppLink(this)">🔗 लिंक कॉपी करें (Chrome में पेस्ट करने के लिए)</button>
+  </section>
+
+  <!-- Main Device-Aware Steps Card -->
+  <section class="card" id="stepsCard">
+    <!-- Native Android One-Tap Install CTA -->
+    <div class="native-cta" id="nativeCta">
+      <button class="install-primary-btn" id="nativeInstallBtn" type="button" onclick="triggerNativeInstall()">⬇ अभी इंस्टॉल करें</button>
+      <span class="cta-sub" id="nativeCtaSub">Chrome का आधिकारिक इंस्टॉल पॉपअप खुलेगा — कोई APK फ़ाइल नहीं।</span>
+    </div>
+
+    <div class="tab-label" id="tabLabel">अपना फ़ोन चुनें</div>
+    <div class="device-tabs" role="tablist" aria-label="Phone type">
+      <button class="dev-tab active" id="tabAndroid" role="tab" aria-selected="true" type="button" onclick="showTab('android')">Android</button>
+      <button class="dev-tab" id="tabIos" role="tab" aria-selected="false" type="button" onclick="showTab('ios')">iPhone</button>
+      <button class="dev-tab" id="tabDesktop" role="tab" aria-selected="false" type="button" onclick="showTab('desktop')">Desktop</button>
+    </div>
+
+    <!-- Android Panel -->
+    <div class="dev-panel active" id="panelAndroid" role="tabpanel" aria-labelledby="tabAndroid">
+      <div class="step-card">
+        <div class="step-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg>
+        </div>
+        <div>
+          <div class="step-num" id="aS1Num">चरण 1</div>
+          <div class="step-title" id="aS1Title">ऊपर दाईं ओर ⋮ मेनू दबाएँ</div>
+          <div class="step-desc" id="aS1Desc">Google Chrome में यह लिंक खुला हो और दाईं ओर तीन बिंदुओं (⋮) पर टैप करें।</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </div>
+        <div>
+          <div class="step-num" id="aS2Num">चरण 2</div>
+          <div class="step-title" id="aS2Title">“Install app” या “Add to Home screen” चुनें</div>
+          <div class="step-desc" id="aS2Desc">मेनू में थोड़ा नीचे स्क्रॉल करने पर यह विकल्प दिखेगा।</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-icon sage" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <div class="step-num" id="aS3Num">चरण 3</div>
+          <div class="step-title" id="aS3Title">“Install” दबाकर पुष्टि करें</div>
+          <div class="step-desc" id="aS3Desc">कुछ सेकंड में आपके फ़ोन की Home Screen पर दिल का डॉक्टर आइकन आ जाएगा।</div>
+        </div>
+      </div>
+
+      <div class="helper-note" id="androidNote">💡 Samsung / Mi ब्राउज़र: नीचे <strong>≡</strong> मेनू → <strong>Add page to</strong> → <strong>Home screen</strong> चुनें।</div>
+    </div>
+
+    <!-- iPhone / Safari Panel -->
+    <div class="dev-panel" id="panelIos" role="tabpanel" aria-labelledby="tabIos">
+      <div class="step-card">
+        <div class="step-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        </div>
+        <div>
+          <div class="step-num" id="iS1Num">चरण 1</div>
+          <div class="step-title" id="iS1Title">Safari में नीचे Share (↑) दबाएँ</div>
+          <div class="step-desc" id="iS1Desc">चौकोर बॉक्स से ऊपर निकलते तीर वाले बटन पर टैप करें।</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <div>
+          <div class="step-num" id="iS2Num">चरण 2</div>
+          <div class="step-title" id="iS2Title">“Add to Home Screen” चुनें</div>
+          <div class="step-desc" id="iS2Desc">लिस्ट में थोड़ा नीचे स्क्रॉल करें और + आइकन वाले विकल्प पर टैप करें।</div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-icon sage" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <div class="step-num" id="iS3Num">चरण 3</div>
+          <div class="step-title" id="iS3Title">ऊपर दाईं ओर “Add” दबाएँ</div>
+          <div class="step-desc" id="iS3Desc">होम स्क्रीन पर आपका Dil Ka Doctor ऐप आइकन तैयार हो जाएगा।</div>
+        </div>
+      </div>
+
+      <div class="helper-note" id="iosNote">💡 iPhone पर Home Screen में जोड़ने के लिए यह लिंक <strong>Safari</strong> में खोलना ज़रूरी है।</div>
+    </div>
+
+    <!-- Desktop Panel -->
+    <div class="dev-panel" id="panelDesktop" role="tabpanel" aria-labelledby="tabDesktop">
+      <div class="step-card">
+        <div class="step-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        </div>
+        <div>
+          <div class="step-num" id="dS1Num">चरण 1</div>
+          <div class="step-title" id="dS1Title">एड्रेस बार के दाईं ओर Install (⊕) देखें</div>
+          <div class="step-desc" id="dS1Desc">Chrome या Edge में URL बार के अंत में एक छोटा इंस्टॉल आइकन दिखेगा।</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon sage" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <div class="step-num" id="dS2Num">चरण 2</div>
+          <div class="step-title" id="dS2Title">“Install” पर क्लिक करें</div>
+          <div class="step-desc" id="dS2Desc">यह आपके कंप्यूटर पर एक अलग ऐप विंडो की तरह खुल जाएगा।</div>
+        </div>
+      </div>
+      <div class="helper-note" id="desktopNote">💡 माता-पिता या मरीज़ के फ़ोन के लिए ऊपर <strong>Android</strong> या <strong>iPhone</strong> टैब चुनें।</div>
+    </div>
+  </section>
+
+  <!-- 3 Calm Benefit Chips -->
+  <section class="benefits-grid" aria-label="Benefits">
+    <div class="benefit-chip">
+      <span class="b-ico" aria-hidden="true">⚡</span>
+      <div>
+        <strong id="b1Title">एक टैप में खुलता है</strong>
+        <span id="b1Sub">Home Screen पर सीधा आइकन</span>
+      </div>
+    </div>
+    <div class="benefit-chip">
+      <span class="b-ico" aria-hidden="true">📴</span>
+      <div>
+        <strong id="b2Title">ऑफ़लाइन चलता है</strong>
+        <span id="b2Sub">इंटरनेट के बिना भी गाइड व ट्रैकर</span>
+      </div>
+    </div>
+    <div class="benefit-chip">
+      <span class="b-ico" aria-hidden="true">🔄</span>
+      <div>
+        <strong id="b3Title">अपने-आप अपडेट</strong>
+        <span id="b3Sub">हमेशा नया संस्करण उपलब्ध</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Share / Print Actions -->
+  <section class="action-card">
+    <button class="action-btn accent" id="copyBtn" type="button" onclick="copyAppLink(this)">📋 ऐप का लिंक कॉपी करें</button>
+    <button class="action-btn sage" id="waShareBtn" type="button" onclick="shareGuideWhatsApp()">💬 परिवार / मरीज़ को WhatsApp पर भेजें</button>
+    <a class="action-btn" id="qrPosterLink" href="./qr.html#install-poster">🖨️ क्लिनिक प्रतीक्षा कक्ष QR इंस्टॉल पोस्टर</a>
+  </section>
+
+  <p class="foot-note" id="footNote"><strong>Dr. Himanshu Parashar</strong> • Gajraj Hospital, Karnal • 100% निःशुल्क और सुरक्षित (डेटा आपके फ़ोन में ही रहता है)</p>
+</main>
+
+<script>
+  const PREFS_KEY = 'dk_light_prefs';
+  const APP_URL = 'https://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/';
+  let currentLang = 'hi';
+  let aPlusOn = false;
+  let swReg = null;
+  let waitingWorker = null;
+
+  const i18n = {
+    hi: {
+      homeText: "होम",
+      brandTitle: "ऐप इंस्टॉल गाइड",
+      langBtn: "English",
+      updateText: "नया अपडेट उपलब्ध है",
+      updateBtn: "Update Now",
+      heroPill: "मुफ़्त • ऑफ़लाइन • बिना Play Store",
+      heroTitle: "फ़ोन में ऐप की तरह जोड़ें",
+      heroSub: "केवल 3 आसान टैप में Home Screen पर दिल का डॉक्टर आइकन पाएँ।",
+      instTitle: "✅ ऐप पहले से इंस्टॉल है",
+      instText: "दिल का डॉक्टर आपके फ़ोन में ऐप की तरह चल रहा है। सभी गाइड और ट्रैकर अब एक टैप में उपलब्ध हैं।",
+      instOpenBtn: "ऐप खोलें →",
+      inAppTitle: "⚠️ पहले Chrome या Safari में खोलें",
+      inAppText: "WhatsApp / Instagram के अंदर से ऐप इंस्टॉल नहीं होता। ऊपर दाईं ओर <strong>⋮</strong> दबाएँ और <strong>“Open in Chrome”</strong> (या iPhone पर <strong>Safari</strong>) चुनें।",
+      inAppCopyBtn: "🔗 लिंक कॉपी करें (Chrome में पेस्ट करने के लिए)",
+      nativeInstallBtn: "⬇ अभी इंस्टॉल करें",
+      nativeCtaSub: "Chrome का आधिकारिक इंस्टॉल पॉपअप खुलेगा — कोई APK फ़ाइल नहीं।",
+      tabLabel: "अपना फ़ोन चुनें",
+      aS1Num: "चरण 1", aS1Title: "ऊपर दाईं ओर ⋮ मेनू दबाएँ", aS1Desc: "Google Chrome में यह लिंक खुला हो और दाईं ओर तीन बिंदुओं (⋮) पर टैप करें।",
+      aS2Num: "चरण 2", aS2Title: "“Install app” या “Add to Home screen” चुनें", aS2Desc: "मेनू में थोड़ा नीचे स्क्रॉल करने पर यह विकल्प दिखेगा।",
+      aS3Num: "चरण 3", aS3Title: "“Install” दबाकर पुष्टि करें", aS3Desc: "कुछ सेकंड में आपके फ़ोन की Home Screen पर दिल का डॉक्टर आइकन आ जाएगा।",
+      androidNote: "💡 Samsung / Mi ब्राउज़र: नीचे <strong>≡</strong> मेनू → <strong>Add page to</strong> → <strong>Home screen</strong> चुनें।",
+      iS1Num: "चरण 1", iS1Title: "Safari में नीचे Share (↑) दबाएँ", iS1Desc: "चौकोर बॉक्स से ऊपर निकलते तीर वाले बटन पर टैप करें।",
+      iS2Num: "चरण 2", iS2Title: "“Add to Home Screen” चुनें", iS2Desc: "लिस्ट में थोड़ा नीचे स्क्रॉल करें और + आइकन वाले विकल्प पर टैप करें।",
+      iS3Num: "चरण 3", iS3Title: "ऊपर दाईं ओर “Add” दबाएँ", iS3Desc: "होम स्क्रीन पर आपका Dil Ka Doctor ऐप आइकन तैयार हो जाएगा।",
+      iosNote: "💡 iPhone पर Home Screen में जोड़ने के लिए यह लिंक <strong>Safari</strong> में खोलना ज़रूरी है।",
+      dS1Num: "चरण 1", dS1Title: "एड्रेस बार के दाईं ओर Install (⊕) देखें", dS1Desc: "Chrome या Edge में URL बार के अंत में एक छोटा इंस्टॉल आइकन दिखेगा।",
+      dS2Num: "चरण 2", dS2Title: "“Install” पर क्लिक करें", dS2Desc: "यह आपके कंप्यूटर पर एक अलग ऐप विंडो की तरह खुल जाएगा।",
+      desktopNote: "💡 माता-पिता या मरीज़ के फ़ोन के लिए ऊपर <strong>Android</strong> या <strong>iPhone</strong> टैब चुनें।",
+      b1Title: "एक टैप में खुलता है", b1Sub: "Home Screen पर सीधा आइकन",
+      b2Title: "ऑफ़लाइन चलता है", b2Sub: "इंटरनेट के बिना भी गाइड व ट्रैकर",
+      b3Title: "अपने-आप अपडेट", b3Sub: "हमेशा नया संस्करण उपलब्ध",
+      copyBtn: "📋 ऐप का लिंक कॉपी करें",
+      copyDone: "✓ लिंक कॉपी हो गया!",
+      waShareBtn: "💬 परिवार / मरीज़ को WhatsApp पर भेजें",
+      qrPosterLink: "🖨️ क्लिनिक प्रतीक्षा कक्ष QR इंस्टॉल पोस्टर",
+      footNote: "<strong>Dr. Himanshu Parashar</strong> • Gajraj Hospital, Karnal • 100% निःशुल्क और सुरक्षित (डेटा आपके फ़ोन में ही रहता है)",
+      waMsg: "दिल का डॉक्टर (Dr. Himanshu Parashar) को फ़ोन की Home Screen पर ऐप की तरह जोड़ने के आसान कदम देखें:\n" + APP_URL + "install.html?lang=hi"
+    },
+    en: {
+      homeText: "Home",
+      brandTitle: "Install Guide",
+      langBtn: "हिंदी",
+      updateText: "New app version available",
+      updateBtn: "Update Now",
+      heroPill: "Free • Offline • No Play Store",
+      heroTitle: "Add Dil Ka Doctor to Your Phone",
+      heroSub: "Save the app icon to your Home Screen in 3 simple taps.",
+      instTitle: "✅ App Already Installed",
+      instText: "Dil Ka Doctor is running as an app on your phone. All guides and trackers are one tap away.",
+      instOpenBtn: "Open App →",
+      inAppTitle: "⚠️ Open in Chrome or Safari First",
+      inAppText: "WhatsApp / Instagram in-app browsers block installation. Tap <strong>⋮</strong> (top-right) and choose <strong>“Open in Chrome”</strong> (or <strong>Safari</strong> on iPhone).",
+      inAppCopyBtn: "🔗 Copy Link (to paste in Chrome)",
+      nativeInstallBtn: "⬇ Install App Now",
+      nativeCtaSub: "Opens Chrome's official install prompt — no APK file needed.",
+      tabLabel: "Choose your phone",
+      aS1Num: "Step 1", aS1Title: "Tap ⋮ menu (top-right)", aS1Desc: "Make sure this page is open in Google Chrome, then tap the three dots.",
+      aS2Num: "Step 2", aS2Title: "Tap “Install app” or “Add to Home screen”", aS2Desc: "Scroll slightly down in the menu to find this option.",
+      aS3Num: "Step 3", aS3Title: "Tap “Install” to confirm", aS3Desc: "The Dil Ka Doctor icon will appear on your Home Screen in seconds.",
+      androidNote: "💡 Samsung / Mi Browser: Tap <strong>≡</strong> menu → <strong>Add page to</strong> → <strong>Home screen</strong>.",
+      iS1Num: "Step 1", iS1Title: "Tap Share (↑) at the bottom of Safari", iS1Desc: "Look for the square icon with an arrow pointing upward.",
+      iS2Num: "Step 2", iS2Title: "Tap “Add to Home Screen”", iS2Desc: "Scroll down the Share sheet and tap the option with a + icon.",
+      iS3Num: "Step 3", iS3Title: "Tap “Add” (top-right)", iS3Desc: "Your Dil Ka Doctor icon is now ready on your Home Screen.",
+      iosNote: "💡 On iPhone, please open this page in <strong>Safari</strong> to add it to your Home Screen.",
+      dS1Num: "Step 1", dS1Title: "Click the Install icon (⊕) in the address bar", dS1Desc: "In Chrome or Edge, look at the right side of the URL bar.",
+      dS2Num: "Step 2", dS2Title: "Click “Install”", dS2Desc: "Dil Ka Doctor opens in its own clean app window on your computer.",
+      desktopNote: "💡 Helping a parent or patient? Pick <strong>Android</strong> or <strong>iPhone</strong> above.",
+      b1Title: "1-Tap Access", b1Sub: "Icon on your Home Screen",
+      b2Title: "Works Offline", b2Sub: "Guides & tracker need no internet",
+      b3Title: "Auto-Updates", b3Sub: "Always get the newest guides",
+      copyBtn: "📋 Copy App Link",
+      copyDone: "✓ Link Copied!",
+      waShareBtn: "💬 Send Install Guide on WhatsApp",
+      qrPosterLink: "🖨️ Printable Waiting Room QR Install Poster",
+      footNote: "<strong>Dr. Himanshu Parashar</strong> • Gajraj Hospital, Karnal • 100% free & private (data stays on your phone)",
+      waMsg: "Easy 3-step guide to add Dil Ka Doctor (by Dr. Himanshu Parashar) to your phone Home Screen:\n" + APP_URL + "install.html?lang=en"
+    }
+  };
+
+  function detectEnv() {
+    const ua = navigator.userAgent || '';
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isInApp = /WhatsApp|Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|Snapchat|LinkedInApp|Telegram/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    return { isStandalone, isInApp, isIOS, isAndroid };
+  }
+
+  function showTab(tab) {
+    ['android', 'ios', 'desktop'].forEach(key => {
+      const cap = key.charAt(0).toUpperCase() + key.slice(1);
+      const active = key === tab;
+      document.getElementById('tab' + cap).classList.toggle('active', active);
+      document.getElementById('tab' + cap).setAttribute('aria-selected', active ? 'true' : 'false');
+      document.getElementById('panel' + cap).classList.toggle('active', active);
+    });
+  }
+
+  function updateNativeCta() {
+    const hasPrompt = Boolean(window.__dkdDeferredInstallPrompt);
+    const env = detectEnv();
+    document.getElementById('nativeCta').classList.toggle('show', hasPrompt && !env.isStandalone);
+  }
+
+  async function triggerNativeInstall() {
+    const evt = window.__dkdDeferredInstallPrompt;
+    if (!evt || typeof evt.prompt !== 'function') return;
+    window.__dkdDeferredInstallPrompt = null;
+    try {
+      await evt.prompt();
+      const ch = await evt.userChoice;
+      if (ch && ch.outcome === 'accepted') {
+        document.getElementById('installedCard').classList.add('show');
+      }
+    } catch (e) {}
+    updateNativeCta();
+  }
+
+  function copyAppLink(btn) {
+    const t = i18n[currentLang];
+    const url = APP_URL + '?lang=' + currentLang;
+    const orig = btn.textContent;
+    const done = () => {
+      btn.textContent = t.copyDone;
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = btn.id === 'inAppCopyBtn' ? i18n[currentLang].inAppCopyBtn : i18n[currentLang].copyBtn;
+        btn.classList.remove('copied');
+      }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+    } else {
+      fallbackCopy(url, done);
+    }
+    return orig;
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  function shareGuideWhatsApp() {
+    window.open('https://wa.me/?text=' + encodeURIComponent(i18n[currentLang].waMsg), '_blank', 'noopener,noreferrer');
+  }
+
+  function savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ lang: currentLang, aPlusOn })); } catch (e) {}
+  }
+
+  function setLang(lang) {
+    currentLang = lang === 'en' ? 'en' : 'hi';
+    document.documentElement.lang = currentLang;
+    const t = i18n[currentLang];
+    const textIds = [
+      'homeText', 'brandTitle', 'langBtn', 'updateText', 'updateBtn',
+      'heroPill', 'heroTitle', 'heroSub',
+      'instTitle', 'instText', 'instOpenBtn',
+      'inAppTitle', 'inAppCopyBtn',
+      'nativeInstallBtn', 'nativeCtaSub', 'tabLabel',
+      'aS1Num', 'aS1Title', 'aS1Desc', 'aS2Num', 'aS2Title', 'aS2Desc', 'aS3Num', 'aS3Title', 'aS3Desc',
+      'iS1Num', 'iS1Title', 'iS1Desc', 'iS2Num', 'iS2Title', 'iS2Desc', 'iS3Num', 'iS3Title', 'iS3Desc',
+      'dS1Num', 'dS1Title', 'dS1Desc', 'dS2Num', 'dS2Title', 'dS2Desc',
+      'b1Title', 'b1Sub', 'b2Title', 'b2Sub', 'b3Title', 'b3Sub',
+      'copyBtn', 'waShareBtn', 'qrPosterLink'
+    ];
+    textIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && t[id] !== undefined) el.textContent = t[id];
+    });
+    document.getElementById('inAppText').innerHTML = t.inAppText;
+    document.getElementById('androidNote').innerHTML = t.androidNote;
+    document.getElementById('iosNote').innerHTML = t.iosNote;
+    document.getElementById('desktopNote').innerHTML = t.desktopNote;
+    document.getElementById('footNote').innerHTML = t.footNote;
+    document.getElementById('homeLink').href = './index.html?lang=' + currentLang;
+    document.getElementById('instOpenBtn').href = './index.html?lang=' + currentLang;
+    savePrefs();
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('lang', currentLang);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  function toggleLang() { setLang(currentLang === 'hi' ? 'en' : 'hi'); }
+  function applyAPlus(enabled) {
+    aPlusOn = Boolean(enabled);
+    document.documentElement.style.setProperty('--font-scale', aPlusOn ? '1.18' : '1.04');
+    const btn = document.getElementById('aplusBtn');
+    btn.classList.toggle('active', aPlusOn);
+    btn.setAttribute('aria-pressed', aPlusOn ? 'true' : 'false');
+    savePrefs();
+  }
+  function toggleAPlus() { applyAPlus(!aPlusOn); }
+
+  /* Initialize device detection & prefs */
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); } catch (e) {}
+  const params = new URLSearchParams(window.location.search);
+  const qLang = params.get('lang');
+  const initialLang = (qLang === 'en' || qLang === 'hi') ? qLang : (saved.lang === 'en' ? 'en' : 'hi');
+  applyAPlus(Boolean(saved.aPlusOn));
+  setLang(initialLang);
+
+  const env = detectEnv();
+  if (env.isStandalone) document.getElementById('installedCard').classList.add('show');
+  if (env.isInApp && !env.isStandalone) document.getElementById('inAppCard').classList.add('show');
+  if (env.isIOS) showTab('ios');
+  else if (env.isAndroid) showTab('android');
+  else showTab('desktop');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    window.__dkdDeferredInstallPrompt = e;
+    updateNativeCta();
+  });
+  window.addEventListener('appinstalled', () => {
+    window.__dkdDeferredInstallPrompt = null;
+    updateNativeCta();
+    document.getElementById('installedCard').classList.add('show');
+  });
+  updateNativeCta();
+
+  function applyUpdate() {
+    if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+    setTimeout(() => window.location.reload(), 150);
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => {
+      try {
+        swReg = await navigator.serviceWorker.register('./sw.js');
+        if (swReg.waiting) { waitingWorker = swReg.waiting; document.getElementById('updateBar').classList.add('show'); }
+        swReg.addEventListener('updatefound', () => {
+          const nw = swReg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              waitingWorker = nw;
+              document.getElementById('updateBar').classList.add('show');
+            }
+          });
+        });
+        swReg.update().catch(() => {});
+      } catch (e) {}
+    });
+  }
+</script>
+</body>
+</html>
