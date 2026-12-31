@@ -170,6 +170,62 @@
   }
   .dl-btn:hover { background: var(--accent-dark); }
 
+  .install-steps-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0 8px;
+    text-align: center;
+  }
+  .i-step {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 8px;
+  }
+  .i-step-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 900;
+    font-size: 0.95rem;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 6px;
+  }
+  .i-step-badge.sage { background: #E8F2EE; color: #3B5F53; }
+  .i-step strong { display: block; font-size: 0.82rem; color: var(--ink); line-height: 1.25; }
+  .i-step span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+  .install-qr-mini {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 12px 0 4px;
+  }
+  .install-qr-mini img {
+    width: 124px;
+    height: 124px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 4px;
+    background: #FFFFFF;
+  }
+  .install-qr-note {
+    text-align: left;
+    max-width: 280px;
+    font-size: 0.8rem;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  @media (max-width: 520px) {
+    .install-steps-row { grid-template-columns: 1fr; }
+    .install-qr-note { text-align: center; }
+  }
+
   @media print {
     .topbar, .intro, .dl-btn { display: none !important; }
     body { background: #FFFFFF; padding: 0; }
@@ -225,6 +281,39 @@
       <div class="poster-url">…/Dil-Ka-Doctor/check.html?lang=hi</div>
       <div class="poster-doc">Dr. Himanshu Parashar • Gajraj Hospital, Karnal</div>
       <a class="dl-btn" href="./qr-check.png" download="dil-ka-doctor-qr-check.png">⬇️ Download PNG</a>
+    </section>
+
+    <section class="poster-card poster-featured" id="install-poster">
+      <span class="poster-tag">3-Step Phone Install Poster</span>
+      <h2>फ़ोन में ऐप की तरह जोड़ें • Install App Guide</h2>
+      <p class="poster-sub">मुफ़्त • बिना Play Store के • ऑफ़लाइन चलता है (Android &amp; iPhone)</p>
+      <div class="install-steps-row">
+        <div class="i-step">
+          <div class="i-step-badge">1</div>
+          <strong>QR स्कैन करें</strong>
+          <span>Chrome (Android) या Safari (iPhone) में खोलें</span>
+        </div>
+        <div class="i-step">
+          <div class="i-step-badge">2</div>
+          <strong>⋮ या Share दबाएँ</strong>
+          <span>“Install app” / “Add to Home Screen” चुनें</span>
+        </div>
+        <div class="i-step">
+          <div class="i-step-badge sage">✓</div>
+          <strong>“Install / Add” दबाएँ</strong>
+          <span>Home Screen पर दिल का डॉक्टर आइकन तैयार</span>
+        </div>
+      </div>
+      <div class="install-qr-mini">
+        <img src="./qr-home.png" alt="QR code to install Dil Ka Doctor" width="124" height="124">
+        <div class="install-qr-note">
+          <strong>⚠️ WhatsApp से खोला है?</strong><br>
+          पहले ऊपर दाईं ओर <strong>⋮</strong> दबाकर <strong>“Open in Chrome”</strong> चुनें।<br>
+          <span style="color:var(--muted); font-size:0.74rem;">Online guide: …/Dil-Ka-Doctor/install.html</span>
+        </div>
+      </div>
+      <div class="poster-doc">Dr. Himanshu Parashar • Gajraj Hospital, Karnal • 890-143-1430</div>
+      <a class="dl-btn" href="./install.html?lang=hi">📱 Open Install Guide</a>
     </section>
   </div>
 </main>

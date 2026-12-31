@@ -712,7 +712,8 @@ window.addEventListener('beforeinstallprompt', function(e) {
 
   <footer class="site-footer">
     <span id="footerNote">केवल रोगी जागरूकता हेतु; चिकित्सकीय परामर्श का विकल्प नहीं। आपात स्थिति में 112 / 108 कॉल करें।</span>
-    <div style="margin-top:6px;">
+    <div style="margin-top:6px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+      <a id="installGuideFooterLink" href="./install.html?lang=hi">ऐप इंस्टॉल गाइड</a>
       <a id="qrFooterLink" href="./qr.html">क्लिनिक QR पोस्टर</a>
     </div>
   </footer>
@@ -729,13 +730,15 @@ window.addEventListener('beforeinstallprompt', function(e) {
 <div class="modal-bg" id="installModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if (event.target === this) closeModal()">
   <div class="modal-card">
     <h2 id="modalTitle">Home Screen पर जोड़ें</h2>
+    <p id="modalInAppWarn" style="display:none; background:#FFF6E3; border:1px solid rgba(196,142,36,0.55); border-left:4px solid #C48E24; border-radius:10px; padding:8px 10px; font-size:0.8rem; color:#7A4F08; margin:8px 0; line-height:1.4;"></p>
     <ol id="modalSteps">
       <li>ब्राउज़र के ऊपर दाईं ओर <strong>⋮</strong> (या Safari में <strong>Share</strong>) दबाएँ।</li>
       <li><strong>“Install app”</strong> या <strong>“Add to Home screen”</strong> चुनें।</li>
       <li><strong>“Install / Add”</strong> दबाकर ऐप को Home Screen पर जोड़ें।</li>
     </ol>
-    <div class="modal-actions">
-      <button class="modal-close" type="button" onclick="closeModal()" id="modalOkBtn">ठीक है</button>
+    <div class="modal-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a class="modal-close" style="text-decoration:none; background:var(--sage); color:#FFFFFF; flex:1 1 130px; text-align:center;" id="modalFullGuideBtn" href="./install.html?lang=hi">पूरा गाइड देखें →</a>
+      <button class="modal-close" style="flex:1 1 90px;" type="button" onclick="closeModal()" id="modalOkBtn">ठीक है</button>
     </div>
   </div>
 </div>
@@ -765,12 +768,16 @@ window.addEventListener('beforeinstallprompt', function(e) {
       btnCallDr: "कॉल करें", btnHospAddr: "पता", btnEmerg: "112 / 108",
       footerNote: "केवल रोगी जागरूकता हेतु; चिकित्सकीय परामर्श का विकल्प नहीं। आपात स्थिति में 112 / 108 कॉल करें।",
       qrFooterLink: "क्लिनिक QR पोस्टर",
+      installGuideFooterLink: "ऐप इंस्टॉल गाइड",
       navHome: "होम", navBook: "पुस्तिका", navCare: "देखभाल", navTrack: "ट्रैकर",
       installText: "फ़ोन की Home Screen पर जोड़ें", installBtn: "Install",
       updateText: "नया अपडेट उपलब्ध है", updateBtn: "Update",
       shareMsg: "दिल का डॉक्टर – Dr. Himanshu Parashar का Heart Health ऐप देखें: https://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/",
       modalTitle: "Home Screen पर जोड़ें",
-      modalSteps: "<li>ब्राउज़र के ऊपर दाईं ओर <strong>⋮</strong> (या Safari में <strong>Share</strong>) दबाएँ।</li><li><strong>“Install app”</strong> या <strong>“Add to Home screen”</strong> चुनें।</li><li><strong>“Install / Add”</strong> दबाकर ऐप को Home Screen पर जोड़ें।</li>",
+      modalInAppWarn: "⚠️ WhatsApp के अंदर से इंस्टॉल नहीं होता। पहले ऊपर <strong>⋮</strong> दबाएँ → <strong>Open in Chrome</strong> चुनें।",
+      modalSteps: "<li>Chrome में ऊपर दाईं ओर <strong>⋮</strong> दबाएँ।</li><li><strong>“Install app”</strong> या <strong>“Add to Home screen”</strong> चुनें।</li><li><strong>“Install”</strong> दबाकर Home Screen पर जोड़ें।</li>",
+      modalStepsIos: "<li>Safari में नीचे <strong>Share (↑)</strong> बटन दबाएँ।</li><li><strong>“Add to Home Screen” (+)</strong> चुनें।</li><li>ऊपर दाईं ओर <strong>“Add”</strong> दबाएँ।</li>",
+      modalFullGuide: "पूरा गाइड देखें →",
       modalOk: "ठीक है"
     },
     en: {
@@ -790,12 +797,16 @@ window.addEventListener('beforeinstallprompt', function(e) {
       btnCallDr: "Call Doctor", btnHospAddr: "Directions", btnEmerg: "112 / 108",
       footerNote: "For patient awareness only; not a substitute for personal medical advice. In an emergency, call 112 / 108.",
       qrFooterLink: "Printable Clinic QR Posters",
+      installGuideFooterLink: "Install App Guide",
       navHome: "Home", navBook: "Booklet", navCare: "Care", navTrack: "Tracker",
       installText: "Add app to your Home Screen", installBtn: "Install",
       updateText: "New app version available", updateBtn: "Update",
       shareMsg: "Check out Dil Ka Doctor by Dr. Himanshu Parashar: https://himanshuparashar86-ui.github.io/Dil-Ka-Doctor/",
       modalTitle: "Add to Home Screen",
-      modalSteps: "<li>Tap <strong>⋮</strong> in Chrome (or <strong>Share</strong> in Safari).</li><li>Select <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong>.</li><li>Tap <strong>“Install / Add”</strong> to save on Home Screen.</li>",
+      modalInAppWarn: "⚠️ In-app browsers block installation. Tap <strong>⋮</strong> (top-right) → <strong>Open in Chrome</strong> first.",
+      modalSteps: "<li>Tap <strong>⋮</strong> (top-right) in Chrome.</li><li>Select <strong>“Install app”</strong> or <strong>“Add to Home screen”</strong>.</li><li>Tap <strong>“Install”</strong> to add to Home Screen.</li>",
+      modalStepsIos: "<li>Tap <strong>Share (↑)</strong> at the bottom of Safari.</li><li>Select <strong>“Add to Home Screen” (+)</strong>.</li><li>Tap <strong>“Add”</strong> (top-right).</li>",
+      modalFullGuide: "Full Visual Guide →",
       modalOk: "OK"
     }
   };
@@ -874,6 +885,8 @@ window.addEventListener('beforeinstallprompt', function(e) {
     document.getElementById('btnEmerg').textContent = t.btnEmerg;
     document.getElementById('footerNote').textContent = t.footerNote;
     document.getElementById('qrFooterLink').textContent = t.qrFooterLink;
+    document.getElementById('installGuideFooterLink').textContent = t.installGuideFooterLink;
+    document.getElementById('installGuideFooterLink').href = './install.html?lang=' + lang;
     document.getElementById('navHome').textContent = t.navHome;
     document.getElementById('navBook').textContent = t.navBook;
     document.getElementById('navCare').textContent = t.navCare;
@@ -883,7 +896,15 @@ window.addEventListener('beforeinstallprompt', function(e) {
     document.getElementById('updateText').textContent = t.updateText;
     document.getElementById('updateBtn').textContent = t.updateBtn;
     document.getElementById('modalTitle').textContent = t.modalTitle;
-    document.getElementById('modalSteps').innerHTML = t.modalSteps;
+    const ua = navigator.userAgent || '';
+    const isInApp = /WhatsApp|Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|Snapchat|LinkedInApp|Telegram/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const warnEl = document.getElementById('modalInAppWarn');
+    warnEl.innerHTML = t.modalInAppWarn;
+    warnEl.style.display = isInApp ? 'block' : 'none';
+    document.getElementById('modalSteps').innerHTML = isIOS ? t.modalStepsIos : t.modalSteps;
+    document.getElementById('modalFullGuideBtn').textContent = t.modalFullGuide;
+    document.getElementById('modalFullGuideBtn').href = './install.html?lang=' + lang;
     document.getElementById('modalOkBtn').textContent = t.modalOk;
 
     ['linkBook', 'navBook'].forEach(id => document.getElementById(id).href = './book.html?lang=' + lang);
