@@ -799,6 +799,301 @@ button { font-family: inherit; }
 .dkd-table th, .dkd-table td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: left; }
 .dkd-table th { font-weight: 800; color: var(--berry); background: var(--blush-soft); }
 
+/* ==========================================================================
+   Home Screen — Mockup-Faithful Composition
+   ========================================================================== */
+.dkd-home-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 4px 18px;
+  background: radial-gradient(circle at 88% 58%, rgba(244, 223, 220, 0.72) 0%, rgba(251, 246, 240, 0) 62%);
+}
+.dkd-home-hero-left {
+  flex: 1;
+  min-width: 0;
+  padding-right: 4px;
+}
+.dkd-home-greet {
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--berry);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.dkd-home-sub {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.dkd-home-underline {
+  display: block;
+  width: 120px;
+  height: 10px;
+  margin-top: 6px;
+}
+.dkd-home-hero-right {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  flex-shrink: 0;
+}
+.dkd-speech-bubble {
+  position: relative;
+  background: var(--white);
+  border: 1px solid rgba(158, 43, 57, 0.12);
+  border-radius: 18px;
+  padding: 8px 10px;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink);
+  font-weight: 600;
+  max-width: 108px;
+  box-shadow: var(--shadow-xs);
+  margin-right: -8px;
+  margin-top: 2px;
+  z-index: 2;
+}
+.dkd-speech-bubble strong { color: var(--berry); font-weight: 800; }
+.dkd-speech-bubble::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 24px;
+  width: 10px;
+  height: 10px;
+  background: var(--white);
+  border-right: 1px solid rgba(158, 43, 57, 0.12);
+  border-top: 1px solid rgba(158, 43, 57, 0.12);
+  transform: rotate(45deg);
+}
+.dkd-hero-mascot {
+  width: 96px;
+  height: 106px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(158, 43, 57, 0.12));
+  border-radius: 20px;
+}
+@media (max-width: 390px) {
+  .dkd-home-greet { font-size: 1.75rem; }
+  .dkd-speech-bubble { display: none; }
+  .dkd-hero-mascot { width: 88px; height: 96px; }
+}
+
+/* Snapshot Outer Panel */
+.dkd-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.dkd-panel-head-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--blush-soft);
+  color: var(--berry);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.dkd-panel-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--berry);
+  line-height: 1.25;
+}
+.dkd-panel-sub {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.dkd-snap-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 15px 13px;
+  box-shadow: var(--shadow-xs);
+}
+.dkd-snap-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  align-items: stretch;
+}
+@media (max-width: 380px) {
+  .dkd-snap-row { grid-template-columns: 1fr; }
+}
+.dkd-snap-tile {
+  border-radius: 16px;
+  padding: 11px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid rgba(41, 43, 44, 0.05);
+  transition: transform 0.14s ease;
+}
+.dkd-snap-tile:hover { transform: translateY(-1px); }
+.dkd-snap-tile.sage { background: #EAF3EF; }
+.dkd-snap-tile.lav { background: #F0ECF6; }
+.dkd-snap-tile.peach { background: #FBF1E6; }
+.dkd-snap-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 6px;
+  min-height: 30px;
+}
+.dkd-snap-tile-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.18;
+}
+.dkd-snap-tile-val {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0.85;
+  margin-bottom: 8px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dkd-snap-tile-val.has-val {
+  font-size: 0.96rem;
+  font-weight: 800;
+  opacity: 1;
+  color: var(--berry);
+}
+.dkd-snap-add-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 5px 6px;
+  border-radius: 99px;
+  background: var(--blush);
+  color: var(--berry);
+  font-size: 0.66rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Explore Your Heart 4-Card Row */
+.dkd-explore-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  align-items: stretch;
+}
+@media (max-width: 440px) {
+  .dkd-explore-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+.dkd-explore-tile {
+  border-radius: 18px;
+  padding: 13px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid rgba(41, 43, 44, 0.05);
+  box-shadow: 0 2px 6px rgba(41, 43, 44, 0.03);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.dkd-explore-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.dkd-explore-tile.sage { background: #E9F3EF; }
+.dkd-explore-tile.blush { background: #F9EAE8; }
+.dkd-explore-tile.lav { background: #EFEAF5; }
+.dkd-explore-ico {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+.dkd-explore-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.24;
+}
+.dkd-explore-desc {
+  font-size: 0.66rem;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+/* Dil Kumar's Heart Class Banner */
+.dkd-class-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(110deg, #FBF0EE 0%, #FBF6F0 65%, #F6EEE3 100%);
+  border: 1px solid rgba(158, 43, 57, 0.14);
+  border-radius: 22px;
+  padding: 12px 14px;
+  text-decoration: none;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.14s ease;
+}
+.dkd-class-banner:hover { transform: translateY(-1px); }
+.dkd-class-mascot {
+  width: 68px;
+  height: 74px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 16px;
+}
+.dkd-class-divider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(158, 43, 57, 0.16);
+  margin: 6px 0;
+  flex-shrink: 0;
+}
+.dkd-class-body { flex: 1; min-width: 0; }
+.dkd-class-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--berry);
+  line-height: 1.28;
+}
+.dkd-class-desc {
+  font-size: 0.74rem;
+  color: var(--ink);
+  margin-top: 3px;
+  line-height: 1.36;
+}
+.dkd-class-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: var(--berry);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 @media print {
   .dkd-header, .dkd-bottom-nav, .dkd-banner, .dkd-modal-backdrop, .dkd-toast, .no-print {
     display: none !important;
