@@ -34,6 +34,20 @@
       </div>
     </section>
 
+    <!-- Share My Health Record with Doctor (Explicit User Consent) -->
+    <section class="dkd-section">
+      <div class="dkd-card dkd-card-lavender">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="dkd-row-ico" style="background:#fff;">📄</div>
+          <div style="flex:1;min-width:0;">
+            <h3 style="margin:0;color:var(--berry);" id="srCardTitle">डॉक्टर को मेरा स्वास्थ्य रिकॉर्ड भेजें</h3>
+            <p class="dkd-muted" id="srCardSub" style="margin:2px 0 0;">BP, शुगर, HbA1c, वज़न और सक्रिय दवाइयाँ चुनकर भेजें — पहले प्रीव्यू देखें।</p>
+          </div>
+        </div>
+        <button class="dkd-btn dkd-btn-berry dkd-btn-block" id="openShareRecBtn" type="button" style="margin-top:12px;">📤 स्वास्थ्य रिकॉर्ड शेयर करें</button>
+      </div>
+    </section>
+
     <!-- Emergency Notice -->
     <section class="dkd-section">
       <div class="dkd-emergency-banner" role="alert">
@@ -104,12 +118,16 @@
   </main>
 
   <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/diary-db.js"></script>
   <script src="./assets/js/app-shell.js"></script>
+  <script src="./assets/js/share-record.js"></script>
   <script>
     (function () {
       const cfg = window.DKD_CONFIG;
       const shell = window.DKD_SHELL;
       shell.init({ activeTab: 'contact', showBack: true });
+      const srBtn = document.getElementById('openShareRecBtn');
+      if (srBtn) srBtn.onclick = () => window.DKD_SHARE_RECORD.open();
 
       function shareText(msg) {
         if (navigator.share) {
@@ -209,6 +227,9 @@
         const hi = lang === 'hi';
         document.title = hi ? 'डॉक्टर से संपर्क • Dil Ka Doctor®' : 'Contact Your Doctor • Dil Ka Doctor®';
         document.getElementById('docName').textContent = hi ? cfg.doctor.nameHi : cfg.doctor.name;
+        document.getElementById('srCardTitle').textContent = hi ? 'डॉक्टर को मेरा स्वास्थ्य रिकॉर्ड भेजें' : 'Share My Health Record with Doctor';
+        document.getElementById('srCardSub').textContent = hi ? 'BP, शुगर, HbA1c, वज़न और सक्रिय दवाइयाँ चुनकर भेजें — पहले प्रीव्यू देखें।' : 'Choose BP, sugar, HbA1c, weight and active medicines — preview before sending.';
+        document.getElementById('openShareRecBtn').textContent = hi ? '📤 स्वास्थ्य रिकॉर्ड शेयर करें' : '📤 Share Health Record';
         document.getElementById('docReg').textContent = hi ? 'पंजीकरण सं. 22695 • इंटरवेंशनल कार्डियोलॉजिस्ट' : 'Reg. No. 22695 • Interventional Cardiologist';
         document.getElementById('callBtn').textContent = hi ? '📞 कॉल करें (+91 8901431430)' : '📞 Call (+91 8901431430)';
         document.getElementById('waApptBtn').textContent = hi ? '💬 WhatsApp अनुरोध' : '💬 WhatsApp Request';

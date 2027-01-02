@@ -22,6 +22,10 @@
       </div>
     </section>
 
+    <section class="dkd-section no-print" style="margin-top:12px;">
+      <button class="dkd-btn dkd-btn-wa dkd-btn-block" id="diaryShareRecBtn" type="button">📤 डॉक्टर को स्वास्थ्य रिकॉर्ड भेजें (WhatsApp / PDF)</button>
+    </section>
+
     <section class="dkd-section no-print">
       <div class="dkd-tabs" id="diaryTabs" role="tablist"></div>
     </section>
@@ -32,7 +36,19 @@
   <script src="./assets/js/config.js"></script>
   <script src="./assets/js/diary-db.js"></script>
   <script src="./assets/js/app-shell.js"></script>
+  <script src="./assets/js/share-record.js"></script>
   <script src="./assets/js/diary-ui.js"></script>
-  <script>window.DKD_DIARY_UI.init();</script>
+  <script>
+    window.DKD_DIARY_UI.init();
+    document.getElementById('diaryShareRecBtn').onclick = () => window.DKD_SHARE_RECORD.open();
+    window.DKD_SHELL.onLangChange((l) => {
+      document.getElementById('diaryShareRecBtn').textContent = l === 'hi'
+        ? '📤 डॉक्टर को स्वास्थ्य रिकॉर्ड भेजें (WhatsApp / PDF)'
+        : '📤 Share Health Record with Doctor (WhatsApp / PDF)';
+    });
+    if (window.DKD_SHELL.getLang() === 'en') {
+      document.getElementById('diaryShareRecBtn').textContent = '📤 Share Health Record with Doctor (WhatsApp / PDF)';
+    }
+  </script>
 </body>
 </html>

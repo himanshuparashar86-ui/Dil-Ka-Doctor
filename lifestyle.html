@@ -44,31 +44,32 @@
 
       const CATS = [
         {
-          ico: '🩺', cls: 'ico-blush',
+          img: './assets/guides/bp-measure-2.jpg', cls: 'ico-blush',
           tHi: 'ब्लड प्रेशर देखभाल', tEn: 'Blood Pressure Care',
-          sHi: '2 इंटरैक्टिव 6-पृष्ठ पुस्तिकाएँ', sEn: '2 interactive 6-page guides',
+          sHi: '2 सचित्र 6-पृष्ठ इंटरैक्टिव पुस्तिकाएँ', sEn: '2 illustrated 6-page guides',
           links: [
             { topic: 'bp-basics', lHi: 'ब्लड प्रेशर को जानें', lEn: 'Learn About Blood Pressure' },
             { topic: 'bp-measure', lHi: 'घर पर BP कैसे मापें?', lEn: 'How to Measure BP at Home' }
           ]
         },
-        { ico: '🌾', cls: 'ico-sage', topic: 'diabetes-heart', tHi: 'डायबिटीज़ और दिल', tEn: 'Diabetes & Heart', sHi: 'शुगर, HbA1c और लिपिड जोखिम की समझ', sEn: 'Glucose, HbA1c, lipids & risk factors' },
-        { ico: '❤️‍🩹', cls: 'ico-blush', topic: 'heart-attack-prevention', tHi: 'हार्ट अटैक से बचाव', tEn: 'Heart Attack Prevention', sHi: 'लक्षण, जोखिम और समय पर कदम', sEn: 'Causes, prevention & warning signs' },
-        { ico: '🚭', cls: 'ico-lavender', topic: 'alcohol-smoking', tHi: 'शराब और धूम्रपान', tEn: 'Alcohol & Smoking', sHi: 'बीड़ी, गुटखा, वेपिंग और छोड़ने के कदम', sEn: 'Tobacco forms, alcohol myths & quitting' },
-        { ico: '🥗', cls: 'ico-sage', topic: 'healthy-diet', tHi: 'दिल के लिए स्वस्थ आहार', tEn: 'Healthy Diet for Heart', sHi: 'DASH, मेडिटेरेनियन, कम नमक व भारतीय थाली', sEn: 'DASH, Mediterranean, low salt & Indian plate' },
-        { ico: '🚶', cls: 'ico-lavender', topic: 'exercise-fitness', tHi: 'व्यायाम और फ़िटनेस', tEn: 'Exercise & Fitness', sHi: 'टहलना, कार्डियक रिहैब और सुरक्षित गतिविधि', sEn: 'Walking, cardiac rehab & safe movement' },
-        { ico: '😴', cls: 'ico-sage', topic: 'sleep-stress', tHi: 'नींद और तनाव प्रबंधन', tEn: 'Sleep & Stress Management', sHi: 'नींद की भूमिका, बैठने से ब्रेक और तनाव', sEn: 'Sleep habits, sitting breaks & relaxation' },
-        { ico: '🚨', cls: 'ico-blush', topic: 'warning-signs', tHi: 'चेतावनी के संकेत और आपातकाल', tEn: 'Warning Signs & Emergency Help', sHi: 'हार्ट अटैक, स्ट्रोक और 112 आपातकालीन मदद', sEn: 'Heart attack, stroke & call 112' }
+        { img: './assets/guides/diabetes-heart-hi-1.jpg', imgEn: './assets/guides/diabetes-heart-en-1.jpg', cls: 'ico-sage', topic: 'diabetes-heart', tHi: 'डायबिटीज़ और दिल', tEn: 'Diabetes & Heart', sHi: 'शुगर, HbA1c और लिपिड जोखिम (सचित्र गाइड)', sEn: 'Glucose, HbA1c & lipids (illustrated)' },
+        { img: './assets/guides/heart-attack-hi-1.jpg', cls: 'ico-blush', topic: 'heart-attack-prevention', tHi: 'हार्ट अटैक से बचाव', tEn: 'Heart Attack Prevention', sHi: 'लक्षण, जोखिम और समय पर कदम (सचित्र गाइड)', sEn: 'Causes, prevention & signs (illustrated)' },
+        { img: './assets/guides/alcohol-smoking-hi-1.jpg', cls: 'ico-lavender', topic: 'alcohol-smoking', tHi: 'शराब और धूम्रपान', tEn: 'Alcohol & Smoking', sHi: 'बीड़ी, गुटखा, वेपिंग और छोड़ने के कदम', sEn: 'Tobacco forms, alcohol & quitting' },
+        { img: './assets/img/heart-anatomy.jpg', cls: 'ico-sage', topic: 'healthy-diet', tHi: 'दिल के लिए स्वस्थ आहार', tEn: 'Healthy Diet for Heart', sHi: 'DASH, मेडिटेरेनियन, कम नमक व भारतीय थाली', sEn: 'DASH, Mediterranean, low salt & Indian plate' },
+        { img: './assets/img/dil-kumar-class.jpg', cls: 'ico-lavender', topic: 'exercise-fitness', tHi: 'व्यायाम और फ़िटनेस', tEn: 'Exercise & Fitness', sHi: 'टहलना, कार्डियक रिहैब और सुरक्षित गतिविधि', sEn: 'Walking, cardiac rehab & safe movement' },
+        { img: './assets/img/female-doctor.jpg', cls: 'ico-sage', topic: 'sleep-stress', tHi: 'नींद और तनाव प्रबंधन', tEn: 'Sleep & Stress Management', sHi: 'नींद की भूमिका, बैठने से ब्रेक और तनाव', sEn: 'Sleep habits, sitting breaks & relaxation' },
+        { img: './assets/guides/heart-attack-hi-5.jpg', cls: 'ico-blush', topic: 'warning-signs', tHi: 'चेतावनी के संकेत और आपातकाल', tEn: 'Warning Signs & Emergency Help', sHi: 'हार्ट अटैक, स्ट्रोक और 112 आपातकालीन मदद', sEn: 'Heart attack, stroke & call 112' }
       ];
 
       function renderBooklets(lang) {
         const hi = lang === 'hi';
         document.getElementById('panelBooklets').innerHTML = CATS.map((c) => {
+          const thumb = (!hi && c.imgEn) ? c.imgEn : c.img;
           if (c.links) {
-            return `<div class="dkd-card">
+            return `<div class="dkd-card" style="padding:13px;">
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-                <div class="dkd-row-ico ${c.cls}">${c.ico}</div>
-                <div>
+                <img src="${thumb}" alt="" style="width:78px;height:62px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex-shrink:0;" />
+                <div style="min-width:0;">
                   <h3 style="margin:0;">${shell.escapeHtml(hi ? c.tHi : c.tEn)}</h3>
                   <div class="dkd-muted">${shell.escapeHtml(hi ? c.sHi : c.sEn)}</div>
                 </div>
@@ -78,8 +79,8 @@
               </div>
             </div>`;
           }
-          return `<a class="dkd-row-link" href="./booklet.html?topic=${c.topic}&lang=${lang}" style="margin-bottom:10px;">
-            <div class="dkd-row-ico ${c.cls}">${c.ico}</div>
+          return `<a class="dkd-row-link" href="./booklet.html?topic=${c.topic}&lang=${lang}" style="margin-bottom:10px;padding:11px 12px;">
+            <img src="${thumb}" alt="" style="width:78px;height:62px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex-shrink:0;" />
             <div class="dkd-row-body">
               <div class="dkd-row-title">${shell.escapeHtml(hi ? c.tHi : c.tEn)}</div>
               <div class="dkd-row-sub">${shell.escapeHtml(hi ? c.sHi : c.sEn)}</div>
