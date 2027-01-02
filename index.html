@@ -3,266 +3,234 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0B4F54" />
+  <meta name="theme-color" content="#FBF6F0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Dil Ka Doctor" />
-  <title>दिल का डॉक्टर • Dil Ka Doctor® 2.0</title>
+  <title>दिल का डॉक्टर • Dil Ka Doctor®</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon-64.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/design-system.css" />
 </head>
 <body>
-  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <a class="skip-link" href="#mainContent">Skip</a>
 
-  <!-- Screen 1: Splash -->
-  <div class="dkd-splash" id="dkdSplash" aria-hidden="true">
-    <div class="dkd-brand-mark" style="width:52px;height:52px;border-radius:16px;margin-bottom:6px;">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 21s-7.2-4.6-9.5-8.9C.7 8.9 2.4 5 6 5c2.1 0 3.7 1.1 4.6 2.6h2.8C14.3 6.1 15.9 5 18 5c3.6 0 5.3 3.9 3.5 7.1C19 16.4 12 21 12 21z" fill="rgba(255,255,255,0.25)"/>
-        <path d="M6.5 12h2.2l1.3-2.5 2.2 5 1.3-2.5h4"/>
-      </svg>
+  <!-- Welcome Overlay (Guest Mode ONLY — no login or registration) -->
+  <div class="dkd-welcome" id="dkdWelcome" role="dialog" aria-modal="true" aria-label="Welcome">
+    <div style="display:flex;justify-content:flex-end;">
+      <button class="dkd-pill-btn" id="wLangBtn" type="button" aria-label="Switch language">EN</button>
     </div>
-    <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="116" height="116" />
-    <div style="font-size:1.35rem;font-weight:800;color:#00646B;">दिल का डॉक्टर®</div>
-    <div style="font-size:0.9rem;color:#696969;margin-top:4px;font-weight:600;">आपके दिल की सेहत का साथी</div>
-  </div>
-
-  <!-- Screen 2: Onboarding (max 3 slides, skippable, no login) -->
-  <div class="dkd-onboard" id="dkdOnboard" role="dialog" aria-modal="true" aria-label="Welcome onboarding">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <button class="dkd-pill-btn" id="obLangBtn" type="button">EN</button>
-      <button class="dkd-pill-btn" id="obSkipBtn" type="button" style="border-color:transparent;background:transparent;">छोड़ें</button>
-    </div>
-    <div style="text-align:center;max-width:420px;margin:0 auto;padding:12px 0;">
-      <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="128" height="128" style="margin:0 auto 14px;" />
-      <div class="dkd-badge" id="obStepBadge" style="margin-bottom:10px;">1 / 3</div>
-      <h2 id="obTitle" style="margin:0 0 8px;font-size:1.45rem;color:#00646B;">समझिए अपने दिल को</h2>
-      <p id="obText" style="margin:0;color:#696969;font-size:0.96rem;line-height:1.5;">सरल हिन्दी और अंग्रेज़ी में दिल की सेहत, बीमारी और इलाज की भरोसेमंद जानकारी।</p>
-      <div class="dkd-onboard-dots" id="obDots">
-        <span class="dkd-onboard-dot active"></span>
-        <span class="dkd-onboard-dot"></span>
-        <span class="dkd-onboard-dot"></span>
+    <div style="text-align:center;max-width:400px;margin:0 auto;">
+      <div class="dkd-brand-mark" style="width:54px;height:54px;border-radius:16px;margin:0 auto 14px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7.2-4.6-9.5-8.9C.7 8.9 2.4 5 6 5c2.1 0 3.7 1.1 4.6 2.6h2.8C14.3 6.1 15.9 5 18 5c3.6 0 5.3 3.9 3.5 7.1C19 16.4 12 21 12 21z" fill="rgba(255,255,255,0.22)"/>
+          <path d="M6.5 12h2.2l1.3-2.5 2.2 5 1.3-2.5h4"/>
+        </svg>
       </div>
+      <img src="./dil-kumar-mascot.png" alt="Dil Kumar" width="112" height="112" style="margin:0 auto 12px;object-fit:contain;" />
+      <h1 id="wTitle" style="margin:0;font-size:1.6rem;color:#9E2B39;">दिल का डॉक्टर®</h1>
+      <p id="wTag" style="margin:8px 0 0;font-size:0.96rem;color:#696969;">अपने दिल का ख्याल रखें।</p>
+      <p id="wNote" style="margin:12px 0 0;font-size:0.82rem;color:#696969;line-height:1.5;">हृदय स्वास्थ्य की भरोसेमंद शिक्षा और निजी स्वास्थ्य डायरी — बिना किसी लॉगिन के।</p>
     </div>
-    <div>
-      <button class="dkd-btn dkd-btn-teal dkd-btn-block" id="obNextBtn" type="button">आगे बढ़ें</button>
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:400px;width:100%;margin:0 auto;">
+      <button class="dkd-btn dkd-btn-berry dkd-btn-block" id="wStartBtn" type="button">शुरू करें</button>
+      <button class="dkd-btn dkd-btn-outline dkd-btn-block" id="wGuestBtn" type="button">अतिथि के रूप में आगे बढ़ें</button>
     </div>
   </div>
 
-  <!-- Screen 3: Unified Home -->
+  <!-- Guest Mode Home -->
   <main class="dkd-main" id="mainContent">
-    <section class="dkd-hero" aria-label="Welcome">
+    <section class="dkd-hero">
       <div class="dkd-hero-copy">
-        <span class="dkd-hero-kicker" id="heroKicker">दिल का डॉक्टर®</span>
-        <h1 id="heroTitle">आपके दिल की सेहत का साथी</h1>
-        <p id="heroSub">OPD और डिस्चार्ज — दोनों मरीज़ों के लिए।</p>
+        <span class="dkd-hero-kicker" id="guestPill">अतिथि मोड</span>
+        <h1 id="heroGreet">नमस्ते!</h1>
+        <p id="heroTag">अपने दिल का ख्याल रखें।</p>
       </div>
       <div class="dkd-mascot-wrap">
-        <img src="./dil-kumar-mascot.png" alt="Dil Kumar, heart health guide mascot" width="76" height="76" />
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar" width="68" height="68" />
       </div>
     </section>
 
-    <!-- Six Main Cards -->
-    <section class="dkd-section" aria-labelledby="quickHeading">
+    <!-- My Health Snapshot (Actual user-entered local IndexedDB values ONLY) -->
+    <section class="dkd-section">
       <div class="dkd-section-head">
-        <h2 class="dkd-section-title" id="quickHeading">आपकी देखभाल के 6 हिस्से</h2>
+        <h2 class="dkd-section-title" id="snapHeading">मेरा स्वास्थ्य स्नैपशॉट</h2>
+        <a class="dkd-section-link" id="snapAllLink" href="./diary.html">+ रीडिंग जोड़ें</a>
       </div>
-      <div class="dkd-six-grid" id="sixGrid"></div>
+      <div class="dkd-grid-3" id="snapGrid"></div>
     </section>
 
-    <!-- Compact Dil Ki Baatein Featured Card -->
-    <section class="dkd-section" aria-labelledby="featuredHeading">
-      <div class="dkd-section-head">
-        <h2 class="dkd-section-title" id="featuredHeading">दिल की बातें</h2>
-        <a class="dkd-section-link" id="featuredAllLink" href="./learn.html">सब देखें →</a>
-      </div>
-      <a class="dkd-featured-article" id="featuredCard" href="./care.html">
-        <div class="dkd-fa-badge" aria-hidden="true">📖</div>
+    <!-- Dil Kumar's Heart Class Educational Banner -->
+    <section class="dkd-section">
+      <a class="dkd-card dkd-card-lavender" id="classBanner" href="./booklet.html?topic=bp-basics" style="display:flex;align-items:center;gap:14px;text-decoration:none;">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar" width="52" height="52" style="object-fit:contain;flex-shrink:0;" />
         <div style="flex:1;min-width:0;">
-          <div class="dkd-badge dkd-badge-berry" id="featuredBadge">प्रमुख गाइड</div>
-          <div style="font-size:0.93rem;font-weight:800;color:#292B2C;margin-top:4px;" id="featuredTitle">स्टेंट / एंजियोप्लास्टी के बाद किन बातों का ध्यान रखें?</div>
-          <div class="dkd-muted" id="featuredSub" style="margin-top:2px;">हाथ/जांघ की देखभाल, दवाइयाँ और रिकवरी कैलेंडर</div>
+          <div class="dkd-badge dkd-badge-lavender" id="classBadge">इंटरैक्टिव पुस्तिका</div>
+          <div style="font-size:0.96rem;font-weight:800;margin-top:4px;" id="classTitle">दिल कुमार की हार्ट क्लास</div>
+          <div class="dkd-muted" id="classSub">सरल 6-पन्नों वाली गाइड से हृदय स्वास्थ्य सीखें।</div>
         </div>
-        <span style="color:#9E2B39;font-weight:800;font-size:1.1rem;">›</span>
+        <span class="dkd-row-chev">›</span>
       </a>
     </section>
 
-    <!-- Compact Daily Quick Tools Row (preserves existing quick access) -->
-    <section class="dkd-section" aria-labelledby="toolsHeading">
-      <div class="dkd-section-head">
-        <h2 class="dkd-section-title" id="toolsHeading">उपयोगी टूल्स</h2>
-      </div>
-      <div class="dkd-list-grid cols-2">
-        <a class="dkd-row-link" id="linkTracker" href="./tracker.html">
-          <div class="dkd-row-ico bg-mint">📊</div>
-          <div class="dkd-row-body">
-            <div class="dkd-row-title" id="tTracker">BP / शुगर ट्रैकर</div>
-            <div class="dkd-row-sub" id="sTracker">फ़ोन में निजी दैनिक लॉग</div>
-          </div>
-          <span class="dkd-row-chev">›</span>
-        </a>
-        <a class="dkd-row-link" id="linkCheck" href="./check.html">
-          <div class="dkd-row-ico bg-sky">🩺</div>
-          <div class="dkd-row-body">
-            <div class="dkd-row-title" id="tCheck">दिल जोखिम जाँच</div>
-            <div class="dkd-row-sub" id="sCheck">3-स्टेप लक्षण और जोखिम जाँच</div>
-          </div>
-          <span class="dkd-row-chev">›</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Compact WhatsApp Appointment Button -->
+    <!-- Explore Your Heart Shortcuts -->
     <section class="dkd-section">
-      <button class="dkd-btn dkd-btn-wa dkd-btn-block" id="homeWaBtn" type="button">
-        <span>💬</span>
-        <span id="homeWaTxt">सवाल पूछें / अपॉइंटमेंट बुक करें</span>
-      </button>
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="expHeading">अपने दिल के बारे में जानें</h2>
+      </div>
+      <div class="dkd-grid-2" id="expGrid"></div>
     </section>
 
-    <footer class="dkd-footer" id="homeFooter">
-      दिल का डॉक्टर® — शैक्षिक साथी। आपातकाल: <strong>112</strong> / <strong>108</strong>
-    </footer>
+    <!-- Restrained Emergency Notice -->
+    <section class="dkd-section">
+      <a class="dkd-card dkd-card-blush" id="emStrip" href="./booklet.html?topic=warning-signs" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+        <div class="dkd-row-ico" style="background:#FFFFFF;">🚨</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.9rem;font-weight:800;color:#9E2B39;" id="emStripTitle">चेतावनी के संकेत?</div>
+          <div class="dkd-muted" id="emStripSub">आपातकाल में इंतज़ार न करें — तुरंत 112 पर कॉल करें।</div>
+        </div>
+        <span class="dkd-row-chev">›</span>
+      </a>
+    </section>
+
+    <footer class="dkd-footer" id="homeFooter"></footer>
   </main>
 
   <script src="./assets/js/config.js"></script>
-  <script src="./assets/js/storage.js"></script>
-  <script src="./assets/js/search-index.js"></script>
-  <script src="./content/translations.js"></script>
+  <script src="./assets/js/diary-db.js"></script>
   <script src="./assets/js/app-shell.js"></script>
   <script>
     (function () {
-      const store = window.DKD_STORAGE;
       const shell = window.DKD_SHELL;
-      const tr = window.DKD_TRANSLATIONS;
+      const db = window.DKD_DIARY_DB;
+      const WELCOME_KEY = 'dk_v1_welcome_done';
 
       shell.init({ activeTab: 'home', showBack: false });
 
-      function renderHome(lang) {
-        const hi = lang === 'hi';
-        const copy = tr.home[hi ? 'hi' : 'en'];
-        document.getElementById('heroKicker').textContent = copy.heroKicker;
-        document.getElementById('heroTitle').textContent = copy.heroTitle;
-        document.getElementById('heroSub').textContent = copy.heroSub;
-        document.getElementById('quickHeading').textContent = copy.quickHeading;
-        document.getElementById('featuredHeading').textContent = copy.featuredHeading;
-        document.getElementById('featuredAllLink').textContent = copy.featuredAll;
-        document.getElementById('featuredAllLink').href = './learn.html?lang=' + lang;
-        document.getElementById('featuredCard').href = './care.html?lang=' + lang;
-        document.getElementById('featuredBadge').textContent = copy.featuredBadge;
-        document.getElementById('featuredTitle').textContent = copy.featuredTitle;
-        document.getElementById('featuredSub').textContent = copy.featuredSub;
-        document.getElementById('toolsHeading').textContent = copy.toolsHeading;
-        document.getElementById('linkTracker').href = './tracker.html?lang=' + lang;
-        document.getElementById('linkCheck').href = './check.html?lang=' + lang;
-        document.getElementById('tTracker').textContent = copy.tTracker;
-        document.getElementById('tCheck').textContent = copy.tCheck;
-        document.getElementById('sTracker').textContent = copy.sTracker;
-        document.getElementById('sCheck').textContent = copy.sCheck;
-        document.getElementById('homeWaTxt').textContent = copy.waBtn;
-        document.getElementById('homeFooter').innerHTML = copy.footer;
+      let latestSnap = { bp: null, sugar: null, weight: null };
 
-        const grid = document.getElementById('sixGrid');
-        grid.innerHTML = tr.homeCards.map((c) => `
-          <a class="dkd-feature-card ${c.cls}" href="${c.href}?lang=${lang}">
-            <div class="dkd-fc-icon" aria-hidden="true">${c.icon}</div>
-            <div class="dkd-fc-title">${shell.escapeHtml(hi ? c.titleHi : c.titleEn)}</div>
-            <div class="dkd-fc-desc">${shell.escapeHtml(hi ? c.descHi : c.descEn)}</div>
-            <div class="dkd-fc-arrow">${shell.escapeHtml(copy.openLabel)} →</div>
+      async function loadSnapshot() {
+        try {
+          const [bps, sugars, weights] = await Promise.all([
+            db.getAll('bp'),
+            db.getAll('sugar'),
+            db.getAll('weight')
+          ]);
+          latestSnap = {
+            bp: bps[0] || null,
+            sugar: sugars[0] || null,
+            weight: weights[0] || null
+          };
+        } catch (e) {}
+        renderSnapshot(shell.getLang());
+      }
+
+      function renderSnapshot(lang) {
+        const hi = lang === 'hi';
+        const emptyVal = hi ? 'दर्ज नहीं' : 'No data';
+        const addTxt = hi ? 'रीडिंग जोड़ें →' : 'Add Reading →';
+
+        const cards = [
+          {
+            label: hi ? 'ब्लड प्रेशर' : 'Blood Pressure',
+            val: latestSnap.bp ? `${latestSnap.bp.sys}/${latestSnap.bp.dia}` : emptyVal,
+            meta: latestSnap.bp ? `${latestSnap.bp.date}` : addTxt,
+            href: './diary.html?tab=bp&lang=' + lang
+          },
+          {
+            label: hi ? 'ब्लड शुगर' : 'Blood Sugar',
+            val: latestSnap.sugar ? `${latestSnap.sugar.value} ${latestSnap.sugar.unit || 'mg/dL'}` : emptyVal,
+            meta: latestSnap.sugar ? `${latestSnap.sugar.date}` : addTxt,
+            href: './diary.html?tab=sugar&lang=' + lang
+          },
+          {
+            label: hi ? 'वज़न' : 'Weight',
+            val: latestSnap.weight ? `${latestSnap.weight.weight} kg` : emptyVal,
+            meta: latestSnap.weight ? `${latestSnap.weight.date}` : addTxt,
+            href: './diary.html?tab=weight&lang=' + lang
+          }
+        ];
+
+        document.getElementById('snapGrid').innerHTML = cards.map((c) => `
+          <a class="dkd-snap-card" href="${c.href}">
+            <div class="dkd-snap-label">${shell.escapeHtml(c.label)}</div>
+            <div class="dkd-snap-val">${shell.escapeHtml(c.val)}</div>
+            <div class="dkd-snap-meta">${shell.escapeHtml(c.meta)}</div>
           </a>
         `).join('');
       }
 
-      document.getElementById('homeWaBtn').addEventListener('click', shell.openAppointment);
-      shell.onLangChange(renderHome);
-      renderHome(shell.getLang());
+      function renderPage(lang) {
+        const hi = lang === 'hi';
+        document.title = hi ? 'दिल का डॉक्टर®' : 'Dil Ka Doctor®';
+        document.getElementById('guestPill').textContent = hi ? 'अतिथि मोड' : 'Guest Mode';
+        document.getElementById('heroGreet').textContent = hi ? 'नमस्ते!' : 'Hello!';
+        document.getElementById('heroTag').textContent = hi ? 'अपने दिल का ख्याल रखें।' : 'Care for your heart, every day.';
+        document.getElementById('snapHeading').textContent = hi ? 'मेरा स्वास्थ्य स्नैपशॉट' : 'My Health Snapshot';
+        document.getElementById('snapAllLink').textContent = hi ? '+ रीडिंग जोड़ें' : '+ Add Reading';
+        document.getElementById('snapAllLink').href = './diary.html?lang=' + lang;
 
-      // Splash (once per session so back-nav stays instant)
-      const splash = document.getElementById('dkdSplash');
-      const seenSplash = sessionStorage.getItem('dkd_v2_splash_seen');
-      if (seenSplash) {
-        splash.classList.add('hidden');
-      } else {
-        sessionStorage.setItem('dkd_v2_splash_seen', '1');
-        setTimeout(() => {
-          splash.classList.add('hidden');
-          maybeShowOnboarding();
-        }, 750);
+        document.getElementById('classBanner').href = './booklet.html?topic=bp-basics&lang=' + lang;
+        document.getElementById('classBadge').textContent = hi ? 'इंटरैक्टिव पुस्तिका' : 'Interactive Guide';
+        document.getElementById('classTitle').textContent = hi ? 'दिल कुमार की हार्ट क्लास' : 'Dil Kumar’s Heart Class';
+        document.getElementById('classSub').textContent = hi
+          ? 'सरल 6-पन्नों वाली गाइड से हृदय स्वास्थ्य सीखें।'
+          : 'Learn heart health through concise 6-page interactive guides.';
+
+        document.getElementById('expHeading').textContent = hi ? 'और देखें' : 'Explore Your Heart';
+        const shortcuts = [
+          { href: './booklet.html?topic=bp-measure&lang=' + lang, cls: 'ico-sage', ico: '📋', t: hi ? 'घर पर BP कैसे मापें?' : 'How to Measure BP', d: hi ? '6-चरणीय सही तरीका' : '6-step accurate method' },
+          { href: './lifestyle.html?view=articles&lang=' + lang, cls: 'ico-lavender', ico: '📰', t: hi ? 'ताज़ा लेख' : 'Latest Articles', d: hi ? 'डॉ. हिमांशु के लेख' : 'From the doctor’s website' },
+          { href: './diary.html?tab=reports&lang=' + lang, cls: 'ico-blush', ico: '📄', t: hi ? 'स्वास्थ्य रिपोर्ट PDF' : 'Health Reports PDF', d: hi ? 'प्रिंट और शेयर करें' : 'Preview & share locally' },
+          { href: './diary.html?tab=meds&lang=' + lang, cls: 'ico-sage', ico: '💊', t: hi ? 'मेरी दवाइयाँ' : 'My Medicines', d: hi ? 'स्वयं दर्ज की गई सूची' : 'Self-reported list' }
+        ];
+        document.getElementById('expGrid').innerHTML = shortcuts.map((s) => `
+          <a class="dkd-feature-card" href="${s.href}">
+            <div class="dkd-fc-icon ${s.cls}">${s.ico}</div>
+            <div class="dkd-fc-title">${shell.escapeHtml(s.t)}</div>
+            <div class="dkd-fc-desc">${shell.escapeHtml(s.d)}</div>
+            <div class="dkd-fc-arrow"><span>${hi ? 'खोलें' : 'Open'}</span><span>→</span></div>
+          </a>
+        `).join('');
+
+        document.getElementById('emStrip').href = './booklet.html?topic=warning-signs&lang=' + lang;
+        document.getElementById('emStripTitle').textContent = hi ? 'चेतावनी के संकेत?' : 'Warning Signs?';
+        document.getElementById('emStripSub').textContent = hi
+          ? 'आपातकाल में इंतज़ार न करें — तुरंत 112 पर कॉल करें।'
+          : 'Do not wait in emergencies — call 112 immediately.';
+
+        document.getElementById('homeFooter').textContent = hi
+          ? 'डॉ. हिमांशु पराशर द्वारा संकल्पित शैक्षिक पहल • निजी डेटा आपके फ़ोन में सुरक्षित रहता है।'
+          : 'Doctor-led heart-health education • Personal diary stays privately on your device.';
+
+        // Welcome overlay copy
+        document.getElementById('wLangBtn').textContent = hi ? 'EN' : 'हिं';
+        document.getElementById('wTitle').textContent = hi ? 'दिल का डॉक्टर®' : 'Dil Ka Doctor®';
+        document.getElementById('wTag').textContent = hi ? 'अपने दिल का ख्याल रखें।' : 'Care for your heart, every day.';
+        document.getElementById('wNote').textContent = hi
+          ? 'हृदय स्वास्थ्य की भरोसेमंद शिक्षा और निजी स्वास्थ्य डायरी — बिना किसी लॉगिन के।'
+          : 'Trusted heart-health education and personal health diary — no login or account required.';
+        document.getElementById('wStartBtn').textContent = hi ? 'शुरू करें' : 'Get Started';
+        document.getElementById('wGuestBtn').textContent = hi ? 'अतिथि के रूप में आगे बढ़ें' : 'Continue as Guest';
+
+        renderSnapshot(lang);
       }
 
-      // Onboarding (3 screens max, skippable, no login)
-      const slides = [
-        {
-          titleHi: 'समझिए अपने दिल को',
-          textHi: 'सरल हिन्दी और अंग्रेज़ी में दिल की सेहत, बीमारी और इलाज की भरोसेमंद जानकारी।',
-          titleEn: 'Understand Your Heart',
-          textEn: 'Simple, trustworthy heart health education in Hindi and English.'
-        },
-        {
-          titleHi: 'OPD और डिस्चार्ज दोनों के लिए',
-          textHi: 'चाहे नियमित जाँच हो या स्टेंट/डिस्चार्ज के बाद रिकवरी — एक ही आसान साथी।',
-          titleEn: 'For Both OPD & Post-Discharge',
-          textEn: 'One unified companion for routine OPD care and recovery after hospital procedures.'
-        },
-        {
-          titleHi: 'वीडियो, डाइट, एक्टिविटी और टिप्स',
-          textHi: '7-दिन के भारतीय भोजन चार्ट, टहलने की सलाह, दवा जानकारी और आपातकालीन मार्गदर्शन — ऑफ़लाइन भी।',
-          titleEn: 'Videos, Diet, Activity & Tips',
-          textEn: 'Indian meal charts, walking guidance, medicine education and urgent care tips — offline ready.'
-        }
-      ];
-      let slideIdx = 0;
-
-      function maybeShowOnboarding() {
-        if (store.get(store.KEYS.ONBOARD, false)) return;
-        const ob = document.getElementById('dkdOnboard');
-        ob.classList.add('open');
-        renderSlide();
+      // Welcome flow (Guest Mode only)
+      const welcome = document.getElementById('dkdWelcome');
+      function enterGuest() {
+        try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
+        welcome.classList.remove('open');
       }
-
-      function renderSlide() {
-        const hi = shell.getLang() === 'hi';
-        const s = slides[slideIdx];
-        document.getElementById('obStepBadge').textContent = (slideIdx + 1) + ' / 3';
-        document.getElementById('obTitle').textContent = hi ? s.titleHi : s.titleEn;
-        document.getElementById('obText').textContent = hi ? s.textHi : s.textEn;
-        document.getElementById('obLangBtn').textContent = hi ? 'EN' : 'हिं';
-        document.getElementById('obSkipBtn').textContent = hi ? 'छोड़ें' : 'Skip';
-        document.getElementById('obNextBtn').textContent = slideIdx === 2
-          ? (hi ? 'शुरुआत करें' : 'Get Started')
-          : (hi ? 'आगे बढ़ें' : 'Next');
-        document.querySelectorAll('#obDots .dkd-onboard-dot').forEach((d, i) => {
-          d.classList.toggle('active', i === slideIdx);
-        });
+      if (!localStorage.getItem(WELCOME_KEY)) {
+        welcome.classList.add('open');
       }
+      document.getElementById('wLangBtn').onclick = shell.toggleLang;
+      document.getElementById('wStartBtn').onclick = enterGuest;
+      document.getElementById('wGuestBtn').onclick = enterGuest;
 
-      function finishOnboarding() {
-        store.set(store.KEYS.ONBOARD, true);
-        document.getElementById('dkdOnboard').classList.remove('open');
-      }
-
-      document.getElementById('obLangBtn').addEventListener('click', () => {
-        shell.toggleLang();
-        renderSlide();
-      });
-      document.getElementById('obSkipBtn').addEventListener('click', finishOnboarding);
-      document.getElementById('obNextBtn').addEventListener('click', () => {
-        if (slideIdx < 2) {
-          slideIdx++;
-          renderSlide();
-        } else {
-          finishOnboarding();
-        }
-      });
-
-      if (seenSplash && !store.get(store.KEYS.ONBOARD, false)) {
-        maybeShowOnboarding();
-      }
+      shell.onLangChange(renderPage);
+      renderPage(shell.getLang());
+      loadSnapshot();
     })();
   </script>
 </body>

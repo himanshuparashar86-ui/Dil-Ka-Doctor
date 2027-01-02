@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF6F0" />
+  <title>दिल और जीवनशैली • Heart &amp; Lifestyle — Dil Ka Doctor®</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-hero dkd-hero-sage">
+      <div class="dkd-hero-copy">
+        <span class="dkd-hero-kicker" id="kicker">केवल शिक्षा</span>
+        <h1 id="pageTitle">दिल और जीवनशैली</h1>
+        <p id="pageSub">8 आवश्यक विषयों पर इंटरैक्टिव पुस्तिकाएँ और डॉ. हिमांशु के ताज़ा लेख।</p>
+      </div>
+      <div class="dkd-mascot-wrap">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar" width="66" height="66" />
+      </div>
+    </section>
+
+    <section class="dkd-section">
+      <div class="dkd-tabs" role="tablist">
+        <button class="dkd-tab active" id="tabBooklets" type="button" role="tab" aria-selected="true">इंटरैक्टिव पुस्तिकाएँ</button>
+        <button class="dkd-tab" id="tabArticles" type="button" role="tab" aria-selected="false">ताज़ा लेख</button>
+      </div>
+    </section>
+
+    <section class="dkd-section" id="panelBooklets"></section>
+    <section class="dkd-section" id="panelArticles" style="display:none;"></section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/articles-service.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const shell = window.DKD_SHELL;
+      const artSvc = window.DKD_ARTICLES;
+      shell.init({ activeTab: 'lifestyle', showBack: true });
+
+      const CATS = [
+        {
+          ico: '🩺', cls: 'ico-blush',
+          tHi: 'ब्लड प्रेशर देखभाल', tEn: 'Blood Pressure Care',
+          sHi: '2 इंटरैक्टिव 6-पृष्ठ पुस्तिकाएँ', sEn: '2 interactive 6-page guides',
+          links: [
+            { topic: 'bp-basics', lHi: 'ब्लड प्रेशर को जानें', lEn: 'Learn About Blood Pressure' },
+            { topic: 'bp-measure', lHi: 'घर पर BP कैसे मापें?', lEn: 'How to Measure BP at Home' }
+          ]
+        },
+        { ico: '🌾', cls: 'ico-sage', topic: 'diabetes-heart', tHi: 'डायबिटीज़ और दिल', tEn: 'Diabetes & Heart', sHi: 'शुगर, HbA1c और लिपिड जोखिम की समझ', sEn: 'Glucose, HbA1c, lipids & risk factors' },
+        { ico: '❤️‍🩹', cls: 'ico-blush', topic: 'heart-attack-prevention', tHi: 'हार्ट अटैक से बचाव', tEn: 'Heart Attack Prevention', sHi: 'लक्षण, जोखिम और समय पर कदम', sEn: 'Causes, prevention & warning signs' },
+        { ico: '🚭', cls: 'ico-lavender', topic: 'alcohol-smoking', tHi: 'शराब और धूम्रपान', tEn: 'Alcohol & Smoking', sHi: 'बीड़ी, गुटखा, वेपिंग और छोड़ने के कदम', sEn: 'Tobacco forms, alcohol myths & quitting' },
+        { ico: '🥗', cls: 'ico-sage', topic: 'healthy-diet', tHi: 'दिल के लिए स्वस्थ आहार', tEn: 'Healthy Diet for Heart', sHi: 'DASH, मेडिटेरेनियन, कम नमक व भारतीय थाली', sEn: 'DASH, Mediterranean, low salt & Indian plate' },
+        { ico: '🚶', cls: 'ico-lavender', topic: 'exercise-fitness', tHi: 'व्यायाम और फ़िटनेस', tEn: 'Exercise & Fitness', sHi: 'टहलना, कार्डियक रिहैब और सुरक्षित गतिविधि', sEn: 'Walking, cardiac rehab & safe movement' },
+        { ico: '😴', cls: 'ico-sage', topic: 'sleep-stress', tHi: 'नींद और तनाव प्रबंधन', tEn: 'Sleep & Stress Management', sHi: 'नींद की भूमिका, बैठने से ब्रेक और तनाव', sEn: 'Sleep habits, sitting breaks & relaxation' },
+        { ico: '🚨', cls: 'ico-blush', topic: 'warning-signs', tHi: 'चेतावनी के संकेत और आपातकाल', tEn: 'Warning Signs & Emergency Help', sHi: 'हार्ट अटैक, स्ट्रोक और 112 आपातकालीन मदद', sEn: 'Heart attack, stroke & call 112' }
+      ];
+
+      function renderBooklets(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('panelBooklets').innerHTML = CATS.map((c) => {
+          if (c.links) {
+            return `<div class="dkd-card">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                <div class="dkd-row-ico ${c.cls}">${c.ico}</div>
+                <div>
+                  <h3 style="margin:0;">${shell.escapeHtml(hi ? c.tHi : c.tEn)}</h3>
+                  <div class="dkd-muted">${shell.escapeHtml(hi ? c.sHi : c.sEn)}</div>
+                </div>
+              </div>
+              <div class="dkd-btn-row">
+                ${c.links.map((lk) => `<a class="dkd-btn dkd-btn-soft dkd-btn-sm" href="./booklet.html?topic=${lk.topic}&lang=${lang}">📖 ${shell.escapeHtml(hi ? lk.lHi : lk.lEn)}</a>`).join('')}
+              </div>
+            </div>`;
+          }
+          return `<a class="dkd-row-link" href="./booklet.html?topic=${c.topic}&lang=${lang}" style="margin-bottom:10px;">
+            <div class="dkd-row-ico ${c.cls}">${c.ico}</div>
+            <div class="dkd-row-body">
+              <div class="dkd-row-title">${shell.escapeHtml(hi ? c.tHi : c.tEn)}</div>
+              <div class="dkd-row-sub">${shell.escapeHtml(hi ? c.sHi : c.sEn)}</div>
+            </div>
+            <span class="dkd-row-chev">›</span>
+          </a>`;
+        }).join('');
+      }
+
+      async function renderArticles(force) {
+        const hi = shell.getLang() === 'hi';
+        const box = document.getElementById('panelArticles');
+        box.innerHTML = `<div class="dkd-card dkd-empty">${hi ? 'लेख लोड हो रहे हैं...' : 'Loading latest articles...'}</div>`;
+        const res = await artSvc.fetchArticles(Boolean(force));
+        if (!res.items.length) {
+          box.innerHTML = `<div class="dkd-card dkd-empty">
+            <p>${hi ? 'अभी लेख लोड नहीं हो सके। कृपया इंटरनेट जाँचें या सीधे वेबसाइट खोलें।' : 'Articles could not be loaded right now. Please check your connection or visit the website directly.'}</p>
+            <a class="dkd-btn dkd-btn-berry dkd-btn-sm" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener noreferrer">${hi ? 'वेबसाइट खोलें' : 'Open Website'}</a>
+          </div>`;
+          return;
+        }
+        const badgeTxt = res.source === 'live'
+          ? (hi ? 'ताज़ा अपडेट' : 'Live')
+          : (hi ? 'ऑफ़लाइन सेव' : 'Cached');
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="dkd-badge dkd-badge-sage">${badgeTxt}</span>
+            <button class="dkd-btn dkd-btn-soft dkd-btn-sm" id="refreshArtBtn" type="button">${hi ? '↻ रीफ़्रेश करें' : '↻ Refresh'}</button>
+          </div>
+          ${res.items.map((a) => `
+            <a class="dkd-card" href="${shell.escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
+              ${a.image ? `<img src="${shell.escapeHtml(a.image)}" alt="" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:10px;" loading="lazy" />` : ''}
+              <div class="dkd-muted" style="font-size:0.72rem;">${shell.escapeHtml(a.date)}</div>
+              <h3 style="margin:4px 0 6px;color:var(--berry);">${shell.escapeHtml(a.title)}</h3>
+              <p class="dkd-muted">${shell.escapeHtml(a.excerpt)}</p>
+              <div style="font-size:0.78rem;font-weight:800;color:var(--berry);margin-top:6px;">${hi ? 'मूल लेख वेबसाइट पर पढ़ें →' : 'Read full article on website →'}</div>
+            </a>
+          `).join('')}
+        `;
+        document.getElementById('refreshArtBtn').onclick = () => renderArticles(true);
+      }
+
+      const tabB = document.getElementById('tabBooklets');
+      const tabA = document.getElementById('tabArticles');
+      function showTab(which) {
+        const isArt = which === 'articles';
+        tabB.classList.toggle('active', !isArt);
+        tabA.classList.toggle('active', isArt);
+        tabB.setAttribute('aria-selected', String(!isArt));
+        tabA.setAttribute('aria-selected', String(isArt));
+        document.getElementById('panelBooklets').style.display = isArt ? 'none' : '';
+        document.getElementById('panelArticles').style.display = isArt ? '' : 'none';
+        if (isArt) renderArticles(false);
+      }
+      tabB.onclick = () => showTab('booklets');
+      tabA.onclick = () => showTab('articles');
+
+      function renderLang(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('kicker').textContent = hi ? 'केवल शिक्षा' : 'EDUCATION ONLY';
+        document.getElementById('pageTitle').textContent = hi ? 'दिल और जीवनशैली' : 'Heart & Lifestyle';
+        document.getElementById('pageSub').textContent = hi
+          ? '8 आवश्यक विषयों पर इंटरैक्टिव पुस्तिकाएँ और ताज़ा लेख।'
+          : 'Interactive 6-page booklets and latest published articles across 8 core topics.';
+        tabB.textContent = hi ? 'इंटरैक्टिव पुस्तिकाएँ' : 'Interactive Booklets';
+        tabA.textContent = hi ? 'ताज़ा लेख' : 'Latest Articles';
+        renderBooklets(lang);
+      }
+
+      shell.onLangChange(renderLang);
+      renderLang(shell.getLang());
+
+      if (new URLSearchParams(window.location.search).get('view') === 'articles') {
+        showTab('articles');
+      }
+    })();
+  </script>
+</body>
+</html>

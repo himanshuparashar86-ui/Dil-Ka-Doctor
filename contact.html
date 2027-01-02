@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF6F0" />
+  <title>डॉक्टर से संपर्क • Contact Your Doctor — Dil Ka Doctor®</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <!-- Doctor Profile Card -->
+    <section class="dkd-card dkd-card-blush">
+      <div style="display:flex;gap:14px;align-items:center;">
+        <div class="dkd-mascot-wrap" style="width:66px;height:66px;">
+          <img src="./dil-kumar-mascot.png" alt="Dil Kumar" width="56" height="56" />
+        </div>
+        <div style="min-width:0;">
+          <h1 style="margin:0;font-size:1.14rem;color:var(--berry);" id="docName">डॉ. हिमांशु पराशर</h1>
+          <div style="font-size:0.78rem;font-weight:700;margin-top:2px;">MBBS, MD (Medicine), DrNB (Cardiology)</div>
+          <div class="dkd-muted" id="docReg">पंजीकरण सं. 22695 • इंटरवेंशनल कार्डियोलॉजिस्ट</div>
+          <div class="dkd-muted" style="margin-top:2px;font-weight:600;">Gajraj Hospital, managed by Syros Healthcare.</div>
+        </div>
+      </div>
+      <div class="dkd-btn-row" style="margin-top:14px;">
+        <a class="dkd-btn dkd-btn-berry" href="tel:+918901431430" style="flex:1;min-width:140px;" id="callBtn">📞 कॉल करें (+91 8901431430)</a>
+        <button class="dkd-btn dkd-btn-wa" id="waApptBtn" type="button" style="flex:1;min-width:140px;">💬 WhatsApp अनुरोध</button>
+      </div>
+      <div class="dkd-muted" id="apptNote" style="margin-top:8px;">रिसेप्शन उपलब्ध समय देखकर पुष्टि करता है — यह रियल-टाइम बुकिंग नहीं है। डायरी डेटा स्वतः संलग्न नहीं होता।</div>
+      <div style="margin-top:10px;">
+        <a class="dkd-btn dkd-btn-outline dkd-btn-sm" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener noreferrer" id="webBtn">🌐 डॉक्टर की वेबसाइट</a>
+      </div>
+    </section>
+
+    <!-- Emergency Notice -->
+    <section class="dkd-section">
+      <div class="dkd-emergency-banner" role="alert">
+        <h2 id="emH">🚨 आपातकाल में इंतज़ार न करें</h2>
+        <p id="emP">सीने में दर्द, तेज़ साँस फूलना, स्ट्रोक के लक्षण या बेहोशी होने पर WhatsApp या नियमित अपॉइंटमेंट का इंतज़ार न करें।</p>
+        <div class="dkd-btn-row">
+          <a class="dkd-btn dkd-btn-white dkd-btn-sm" href="tel:112">📞 112</a>
+          <a class="dkd-btn dkd-btn-sm" href="tel:108" style="background:rgba(255,255,255,0.2);color:#fff;border:1.5px solid #fff;">🚑 108</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary Actions: Share, Rate Us, Feedback, Recommend -->
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="moreHeading">ऐप साझा करें और फ़ीडबैक</h2>
+      </div>
+      <div class="dkd-list-grid">
+        <button class="dkd-row-link" id="shareBtn" type="button" style="width:100%;text-align:left;cursor:pointer;border:1px solid var(--line);">
+          <div class="dkd-row-ico ico-sage">📤</div>
+          <div class="dkd-row-body">
+            <div class="dkd-row-title" id="tShare">ऐप शेयर करें</div>
+            <div class="dkd-row-sub" id="sShare">WhatsApp, SMS, ईमेल या लिंक कॉपी करें</div>
+          </div>
+          <span class="dkd-row-chev">›</span>
+        </button>
+
+        <button class="dkd-row-link" id="recBtn" type="button" style="width:100%;text-align:left;cursor:pointer;border:1px solid var(--line);">
+          <div class="dkd-row-ico ico-lavender">💛</div>
+          <div class="dkd-row-body">
+            <div class="dkd-row-title" id="tRec">दोस्तों व परिवार को सुझाएँ</div>
+            <div class="dkd-row-sub" id="sRec">हृदय शिक्षा और डायरी साथी साझा करें</div>
+          </div>
+          <span class="dkd-row-chev">›</span>
+        </button>
+
+        <a class="dkd-row-link" id="rateLink" href="https://g.page/r/CfhSiBFOt7mSEBM/review" target="_blank" rel="noopener noreferrer">
+          <div class="dkd-row-ico ico-blush">⭐</div>
+          <div class="dkd-row-body">
+            <div class="dkd-row-title" id="tRate">Google पर रेट करें</div>
+            <div class="dkd-row-sub">Gajraj Hospital, managed by Syros Healthcare.</div>
+          </div>
+          <span class="dkd-row-chev">›</span>
+        </a>
+
+        <button class="dkd-row-link" id="fbBtn" type="button" style="width:100%;text-align:left;cursor:pointer;border:1px solid var(--line);">
+          <div class="dkd-row-ico ico-sage">📝</div>
+          <div class="dkd-row-body">
+            <div class="dkd-row-title" id="tFb">फ़ीडबैक भेजें</div>
+            <div class="dkd-row-sub" id="sFb">सुझाव, समस्या या सामग्री प्रतिक्रिया (WhatsApp)</div>
+          </div>
+          <span class="dkd-row-chev">›</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- About & Local Resources -->
+    <section class="dkd-section">
+      <div class="dkd-card dkd-card-sage">
+        <h3 id="aboutTitle">दिल का डॉक्टर® के बारे में</h3>
+        <p class="dkd-muted" id="aboutBody">संस्करण 1.0 (अतिथि मोड)। आपका सारा स्वास्थ्य डायरी डेटा केवल आपके इसी डिवाइस में सुरक्षित रहता है। ऐप डेटा साफ़ करने या डिवाइस बदलने से पहले बैकअप ज़रूर लें।</p>
+        <div class="dkd-btn-row" style="margin-top:10px;">
+          <a class="dkd-btn dkd-btn-soft dkd-btn-sm" id="instLink" href="./install.html">📲 Install Guide</a>
+          <a class="dkd-btn dkd-btn-soft dkd-btn-sm" id="qrLink" href="./qr.html">🖨️ QR Posters</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const cfg = window.DKD_CONFIG;
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'contact', showBack: true });
+
+      function shareText(msg) {
+        if (navigator.share) {
+          navigator.share({ title: cfg.appName, text: msg, url: cfg.liveUrl }).catch(() => {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => {
+            shell.showToast(shell.getLang() === 'hi' ? 'लिंक कॉपी किया गया!' : 'Link copied!');
+          }).catch(() => window.open(cfg.buildWhatsAppUrl(msg, false), '_blank', 'noopener,noreferrer'));
+        } else {
+          window.open(cfg.buildWhatsAppUrl(msg, false), '_blank', 'noopener,noreferrer');
+        }
+      }
+
+      function openApptModal() {
+        const hi = shell.getLang() === 'hi';
+        const m = document.createElement('div');
+        m.className = 'dkd-modal-backdrop open';
+        m.innerHTML = `<div class="dkd-modal">
+          <div class="dkd-modal-head">
+            <h2>${hi ? 'अपॉइंटमेंट अनुरोध (WhatsApp)' : 'Appointment Request (WhatsApp)'}</h2>
+            <button class="dkd-modal-close" type="button">×</button>
+          </div>
+          <div class="dkd-modal-body">
+            <div class="dkd-safety-note" style="margin-bottom:12px;">
+              <span>ℹ️</span>
+              <span>${hi ? 'रिसेप्शन मैन्युअल रूप से समय देखकर पुष्टि करेगा। डायरी डेटा स्वतः संलग्न नहीं किया जाता।' : 'Reception confirms availability manually. Health diary data is never attached automatically.'}</span>
+            </div>
+            <form id="apptF">
+              <div class="dkd-field"><label class="dkd-label">${hi ? 'नाम' : 'Patient Name'}</label><input class="dkd-input" id="apName" type="text" /></div>
+              <div class="dkd-field"><label class="dkd-label">${hi ? 'मोबाइल' : 'Mobile'}</label><input class="dkd-input" id="apMob" type="tel" /></div>
+              <div class="dkd-field"><label class="dkd-label">${hi ? 'पसंदीदा तारीख' : 'Preferred Date'}</label><input class="dkd-input" id="apDate" type="date" /></div>
+              <div class="dkd-field"><label class="dkd-label">${hi ? 'प्रकार' : 'Type'}</label>
+                <select class="dkd-select" id="apType"><option value="${hi ? 'नया' : 'New'}">${hi ? 'नया' : 'New'}</option><option value="${hi ? 'फॉलो-अप' : 'Follow-up'}">${hi ? 'फॉलो-अप' : 'Follow-up'}</option></select>
+              </div>
+              <button class="dkd-btn dkd-btn-wa dkd-btn-block" type="submit">${hi ? 'WhatsApp खोलें' : 'Open WhatsApp Request'}</button>
+            </form>
+          </div>
+        </div>`;
+        document.body.appendChild(m);
+        const close = () => m.remove();
+        m.querySelector('.dkd-modal-close').onclick = close;
+        m.onclick = (e) => { if (e.target === m) close(); };
+        m.querySelector('#apptF').onsubmit = (e) => {
+          e.preventDefault();
+          const msg = cfg.appointmentMessage(shell.getLang(), {
+            name: m.querySelector('#apName').value,
+            mobile: m.querySelector('#apMob').value,
+            date: m.querySelector('#apDate').value,
+            type: m.querySelector('#apType').value
+          });
+          window.open(cfg.buildWhatsAppUrl(msg, true), '_blank', 'noopener,noreferrer');
+          close();
+        };
+      }
+
+      function openFeedbackModal() {
+        const hi = shell.getLang() === 'hi';
+        const m = document.createElement('div');
+        m.className = 'dkd-modal-backdrop open';
+        m.innerHTML = `<div class="dkd-modal">
+          <div class="dkd-modal-head">
+            <h2>${hi ? 'फ़ीडबैक भेजें' : 'Send Feedback'}</h2>
+            <button class="dkd-modal-close" type="button">×</button>
+          </div>
+          <div class="dkd-modal-body">
+            <div class="dkd-safety-note" style="margin-bottom:12px;">
+              <span>ℹ️</span>
+              <span>${hi ? 'कोई भी मेडिकल रिकॉर्ड या डायरी डेटा स्वतः नहीं भेजा जाता।' : 'No health diary data, prescriptions, or reports are attached automatically.'}</span>
+            </div>
+            <form id="fbF">
+              <div class="dkd-field"><label class="dkd-label">${hi ? 'श्रेणी' : 'Category'}</label>
+                <select class="dkd-select" id="fbCat">
+                  <option>${hi ? 'ऐप सुझाव' : 'App Suggestion'}</option>
+                  <option>${hi ? 'समस्या की रिपोर्ट' : 'Report a Problem'}</option>
+                  <option>${hi ? 'सामग्री फ़ीडबैक' : 'Content Feedback'}</option>
+                  <option>${hi ? 'अन्य' : 'Other'}</option>
+                </select>
+              </div>
+              <div class="dkd-field"><label class="dkd-label">${hi ? 'संदेश (वैकल्पिक)' : 'Message (optional)'}</label><textarea class="dkd-textarea" id="fbNote" rows="3"></textarea></div>
+              <button class="dkd-btn dkd-btn-wa dkd-btn-block" type="submit">${hi ? 'WhatsApp द्वारा भेजें' : 'Submit via WhatsApp'}</button>
+            </form>
+          </div>
+        </div>`;
+        document.body.appendChild(m);
+        const close = () => m.remove();
+        m.querySelector('.dkd-modal-close').onclick = close;
+        m.onclick = (e) => { if (e.target === m) close(); };
+        m.querySelector('#fbF').onsubmit = (e) => {
+          e.preventDefault();
+          const msg = cfg.feedbackMessage(shell.getLang(), m.querySelector('#fbCat').value, m.querySelector('#fbNote').value);
+          window.open(cfg.buildWhatsAppUrl(msg, true), '_blank', 'noopener,noreferrer');
+          close();
+        };
+      }
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.title = hi ? 'डॉक्टर से संपर्क • Dil Ka Doctor®' : 'Contact Your Doctor • Dil Ka Doctor®';
+        document.getElementById('docName').textContent = hi ? cfg.doctor.nameHi : cfg.doctor.name;
+        document.getElementById('docReg').textContent = hi ? 'पंजीकरण सं. 22695 • इंटरवेंशनल कार्डियोलॉजिस्ट' : 'Reg. No. 22695 • Interventional Cardiologist';
+        document.getElementById('callBtn').textContent = hi ? '📞 कॉल करें (+91 8901431430)' : '📞 Call (+91 8901431430)';
+        document.getElementById('waApptBtn').textContent = hi ? '💬 WhatsApp अनुरोध' : '💬 WhatsApp Request';
+        document.getElementById('apptNote').textContent = hi
+          ? 'रिसेप्शन उपलब्ध समय देखकर पुष्टि करता है — यह रियल-टाइम बुकिंग नहीं है। डायरी डेटा स्वतः संलग्न नहीं होता।'
+          : 'Reception confirms availability manually — not real-time booking. Health diary data is never attached automatically.';
+        document.getElementById('webBtn').textContent = hi ? '🌐 डॉक्टर की वेबसाइट' : '🌐 Doctor’s Website';
+        document.getElementById('emH').textContent = hi ? '🚨 आपातकाल में इंतज़ार न करें' : '🚨 Do Not Wait in Emergencies';
+        document.getElementById('emP').textContent = hi
+          ? 'सीने में दर्द, तेज़ साँस फूलना, स्ट्रोक के लक्षण या बेहोशी होने पर WhatsApp या नियमित अपॉइंटमेंट का इंतज़ार न करें।'
+          : 'For chest pain, severe breathlessness, stroke signs, or fainting, seek immediate emergency help — do not wait for WhatsApp.';
+        document.getElementById('moreHeading').textContent = hi ? 'साझा करें और फ़ीडबैक' : 'Share & Feedback';
+        document.getElementById('tShare').textContent = hi ? 'ऐप शेयर करें' : 'Share App';
+        document.getElementById('sShare').textContent = hi ? 'WhatsApp, SMS, ईमेल या लिंक कॉपी करें' : 'Share via WhatsApp, SMS, email or copy link';
+        document.getElementById('tRec').textContent = hi ? 'दोस्तों व परिवार को सुझाएँ' : 'Recommend to Friends & Family';
+        document.getElementById('sRec').textContent = hi ? 'हृदय शिक्षा और निजी डायरी साझा करें' : 'Share heart-health education & diary companion';
+        document.getElementById('tRate').textContent = hi ? 'Google पर रेट करें' : 'Rate Us on Google';
+        document.getElementById('tFb').textContent = hi ? 'फ़ीडबैक भेजें' : 'Send Feedback';
+        document.getElementById('sFb').textContent = hi ? 'सुझाव, समस्या या सामग्री प्रतिक्रिया (WhatsApp)' : 'App suggestion, problem, content or other';
+        document.getElementById('aboutTitle').textContent = hi ? 'दिल का डॉक्टर® के बारे में' : 'About Dil Ka Doctor®';
+        document.getElementById('aboutBody').textContent = hi
+          ? 'संस्करण 1.0 (अतिथि मोड)। आपका सारा स्वास्थ्य डायरी डेटा केवल आपके इसी डिवाइस में सुरक्षित रहता है। ऐप डेटा साफ़ करने या डिवाइस बदलने से पहले बैकअप ज़रूर लें।'
+          : 'Version 1.0 (Guest Mode). Your personal health diary stays strictly on this device. Back up before clearing app data or switching devices.';
+        document.getElementById('instLink').href = './install.html?lang=' + lang;
+        document.getElementById('instLink').textContent = hi ? '📲 इंस्टॉल गाइड' : '📲 Install Guide';
+        document.getElementById('qrLink').href = './qr.html?lang=' + lang;
+        document.getElementById('qrLink').textContent = hi ? '🖨️ QR पोस्टर' : '🖨️ QR Posters';
+      }
+
+      document.getElementById('waApptBtn').onclick = openApptModal;
+      document.getElementById('shareBtn').onclick = () => shareText(cfg.shareMessage(shell.getLang()));
+      document.getElementById('recBtn').onclick = () => shareText(cfg.recommendMessage(shell.getLang()));
+      document.getElementById('fbBtn').onclick = openFeedbackModal;
+
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>
