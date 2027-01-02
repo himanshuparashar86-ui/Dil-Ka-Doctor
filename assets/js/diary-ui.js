@@ -394,6 +394,22 @@
     bindDeletes(box, () => renderMeds(box));
   }
 
+  function donutSvg(lowCnt, midCnt, highCnt, total) {
+    if (!total) return '';
+    const r = 36, c = 2 * Math.PI * r;
+    const p1 = (lowCnt / total) * c;
+    const p2 = (midCnt / total) * c;
+    const p3 = (highCnt / total) * c;
+    return `<svg width="96" height="96" viewBox="0 0 100 100" aria-label="Reading distribution">
+      <circle cx="50" cy="50" r="${r}" fill="none" stroke="#EFEAE5" stroke-width="14"/>
+      <circle cx="50" cy="50" r="${r}" fill="none" stroke="#2F855A" stroke-width="14" stroke-dasharray="${p1.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/>
+      <circle cx="50" cy="50" r="${r}" fill="none" stroke="#D69E2E" stroke-width="14" stroke-dasharray="${p2.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="${(-p1).toFixed(1)}" transform="rotate(-90 50 50)"/>
+      <circle cx="50" cy="50" r="${r}" fill="none" stroke="#C53030" stroke-width="14" stroke-dasharray="${p3.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="${(-(p1 + p2)).toFixed(1)}" transform="rotate(-90 50 50)"/>
+      <text x="50" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#292B2C">${total}</text>
+      <text x="50" y="61" text-anchor="middle" font-size="8" font-weight="700" fill="#696969">${hi() ? 'रीडिंग' : 'Readings'}</text>
+    </svg>`;
+  }
+
   async function renderReports(box) {
     const [bps, sugars, hba1cs, meds] = await Promise.all([
       db.getAll('bp'), db.getAll('sugar'), db.getAll('hba1c'), db.getAll('medicines')
@@ -402,6 +418,12 @@
     const latestBp = bps[0];
     const bpRows = filterByRange(bps, activeRange);
     const sgRows = filterByRange(sugars, activeRange);
+    const morn = bpRows.filter((r) => r.period === 'morning');
+    const eve = bpRows.filter((r) => r.period === 'evening');
+
+    const cLow = bpRows.filter((r) => r.sys < 130 && r.dia < 80).length;
+    const cMid = bpRows.filter((r) => !(r.sys < 130 && r.dia < 80) && (r.sys < 140 && r.dia < 90)).length;
+    const cHigh = Math.max(0, bpRows.length - cLow - cMid);
 
     const waSummary = [
       hi() ? 'दिल का डॉक्टर® — स्वास्थ्य रिपोर्ट (स्वयं दर्ज)' : 'Dil Ka Doctor® — Personal Health Report (Self-Reported)',
@@ -417,20 +439,79 @@
         <a class="dkd-btn dkd-btn-wa dkd-btn-sm" href="${cfg.buildWhatsAppUrl(waSummary, true)}" target="_blank" rel="noopener noreferrer">💬 ${hi() ? 'WhatsApp शेयर करें' : 'Share via WhatsApp'}</a>
       </div>
 
+      ${rangeBar()}
+
+      <!-- Infographic BP Report matching Ref 11 -->
       <div class="dkd-card">
-        <h3>${hi() ? 'ब्लड प्रेशर रिपोर्ट (अतिथि डायरी)' : 'Blood Pressure Report (Guest Diary)'}</h3>
-        <div class="dkd-muted">${hi() ? 'ताज़ा:' : 'Latest:'} <strong>${latestBp ? latestBp.sys + '/' + latestBp.dia + ' mmHg (' + esc(latestBp.date) + ')' : (hi() ? 'दर्ज नहीं' : 'Not Recorded')}</strong></div>
-        <table class="dkd-table" style="margin-top:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:8px;">
+          <div>
+            <div style="font-weight:800;font-size:1.06rem;color:var(--berry);">${hi() ? 'मेरी BP स्वास्थ्य रिपोर्ट' : 'My BP Health Report'}</div>
+            <div class="dkd-muted">${hi() ? 'स्वयं दर्ज स्वास्थ्य सारांश • दिल का डॉक्टर®' : 'Self-Recorded Health Summary • Dil Ka Doctor®'}</div>
+          </div>
+          <span class="dkd-badge">${hi() ? 'कुल:' : 'Total:'} ${bpRows.length}</span>
+        </div>
+
+        <span class="dkd-badge" style="background:var(--berry);color:#fff;margin-bottom:8px;">${hi() ? 'वर्तमान BP स्थिति' : 'Current BP Status'}</span>
+        <div class="dkd-grid-2" style="margin-bottom:12px;">
+          <div style="background:#FAF0EE;border-radius:14px;padding:10px 12px;">
+            <div class="dkd-muted">${hi() ? 'ताज़ा BP' : 'Latest BP'}</div>
+            <div style="font-weight:800;font-size:1.08rem;color:var(--berry);">${latestBp ? latestBp.sys + ' / ' + latestBp.dia : (hi() ? 'दर्ज नहीं' : 'Not Recorded')}</div>
+            <div class="dkd-muted" style="font-size:0.7rem;">${latestBp ? esc(latestBp.date + ' ' + (latestBp.time || '')) : ''}</div>
+          </div>
+          <div style="background:#EAF3EF;border-radius:14px;padding:10px 12px;">
+            <div class="dkd-muted">${hi() ? 'ताज़ा पल्स' : 'Latest Pulse'}</div>
+            <div style="font-weight:800;font-size:1.08rem;">${latestBp && latestBp.pulse ? latestBp.pulse + ' bpm' : (hi() ? 'दर्ज नहीं' : 'Not Recorded')}</div>
+          </div>
+          <div style="background:#EFEBF5;border-radius:14px;padding:10px 12px;">
+            <div class="dkd-muted">${hi() ? 'औसत BP' : 'Average BP'}</div>
+            <div style="font-weight:800;font-size:1.08rem;">${bpRows.length ? avg(bpRows.map((r) => r.sys)) + ' / ' + avg(bpRows.map((r) => r.dia)) : '—'}</div>
+          </div>
+          <div style="background:#FBF1E6;border-radius:14px;padding:10px 12px;">
+            <div class="dkd-muted">${hi() ? 'कुल रीडिंग' : 'Readings'}</div>
+            <div style="font-weight:800;font-size:1.08rem;">${bpRows.length}</div>
+          </div>
+        </div>
+
+        ${bpRows.length ? `
+          <span class="dkd-badge" style="background:var(--berry);color:#fff;margin-bottom:6px;">${hi() ? 'BP ट्रेंड' : 'BP Trend'}</span>
+          ${svgLineChart(bpRows.slice(0, 14).reverse().map((r) => r.sys), bpRows.slice(0, 14).reverse().map((r) => r.dia), '#9E2B39', '#0B4F54', 'BP trend')}
+        ` : ''}
+
+        <div class="dkd-grid-2" style="margin-top:10px;">
+          <div style="background:#FBF4E4;border-radius:14px;padding:10px;text-align:center;">
+            <div class="dkd-muted">☀️ ${hi() ? 'सुबह (औसत)' : 'Morning (Avg)'}</div>
+            <div style="font-weight:800;font-size:1rem;color:var(--berry);margin-top:4px;">${morn.length ? avg(morn.map((r) => r.sys)) + ' / ' + avg(morn.map((r) => r.dia)) : '—'}</div>
+          </div>
+          <div style="background:#EFEBF5;border-radius:14px;padding:10px;text-align:center;">
+            <div class="dkd-muted">🌙 ${hi() ? 'शाम (औसत)' : 'Evening (Avg)'}</div>
+            <div style="font-weight:800;font-size:1rem;color:var(--berry);margin-top:4px;">${eve.length ? avg(eve.map((r) => r.sys)) + ' / ' + avg(eve.map((r) => r.dia)) : '—'}</div>
+          </div>
+        </div>
+
+        ${bpRows.length ? `
+          <div style="display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px;background:var(--ivory);border-radius:14px;">
+            ${donutSvg(cLow, cMid, cHigh, bpRows.length)}
+            <div style="font-size:0.78rem;line-height:1.7;">
+              <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#2F855A;margin-right:6px;"></span>&lt; 130/80: <strong>${cLow}</strong></div>
+              <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D69E2E;margin-right:6px;"></span>130–139 / 80–89: <strong>${cMid}</strong></div>
+              <div><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#C53030;margin-right:6px;"></span>≥ 140/90: <strong>${cHigh}</strong></div>
+              <div class="dkd-muted" style="font-size:0.68rem;margin-top:2px;">${hi() ? 'यह केवल वितरण है — निदान नहीं।' : 'Distribution summary only — not a diagnosis.'}</div>
+            </div>
+          </div>
+        ` : ''}
+
+        <span class="dkd-badge" style="background:var(--berry);color:#fff;margin:14px 0 6px;">${hi() ? 'BP इतिहास' : 'BP Reading History'}</span>
+        <table class="dkd-table">
           <thead><tr><th>${hi() ? 'तारीख' : 'Date'}</th><th>BP</th><th>${hi() ? 'पल्स' : 'Pulse'}</th><th>${hi() ? 'समय' : 'Period'}</th></tr></thead>
           <tbody>
-            ${bpRows.slice(0, 15).map((r) => `<tr><td>${esc(r.date)}</td><td>${r.sys}/${r.dia}</td><td>${r.pulse || '—'}</td><td>${r.period === 'morning' ? (hi() ? 'सुबह' : 'AM') : (hi() ? 'शाम' : 'PM')}</td></tr>`).join('') || `<tr><td colspan="4">${hi() ? 'दर्ज नहीं' : 'Not Recorded'}</td></tr>`}
+            ${bpRows.slice(0, 15).map((r) => `<tr><td>${esc(r.date)}</td><td><strong>${r.sys}/${r.dia}</strong></td><td>${r.pulse || '—'}</td><td>${r.period === 'morning' ? (hi() ? 'सुबह' : 'AM') : (hi() ? 'शाम' : 'PM')}</td></tr>`).join('') || `<tr><td colspan="4">${hi() ? 'दर्ज नहीं' : 'Not Recorded'}</td></tr>`}
           </tbody>
         </table>
       </div>
 
       <div class="dkd-card">
-        <h3>${hi() ? 'ब्लड शुगर और HbA1c रिपोर्ट' : 'Blood Sugar & HbA1c Report'}</h3>
-        <table class="dkd-table" style="margin-top:8px;">
+        <span class="dkd-badge" style="background:var(--berry);color:#fff;margin-bottom:6px;">${hi() ? 'ब्लड शुगर और HbA1c' : 'Blood Sugar & HbA1c'}</span>
+        <table class="dkd-table">
           <thead><tr><th>${hi() ? 'तारीख' : 'Date'}</th><th>${hi() ? 'मान' : 'Value'}</th><th>${hi() ? 'प्रकार' : 'Type'}</th></tr></thead>
           <tbody>
             ${sgRows.slice(0, 15).map((r) => `<tr><td>${esc(r.date)}</td><td>${r.value} ${esc(r.unit || 'mg/dL')}</td><td>${esc(r.type)}</td></tr>`).join('') || `<tr><td colspan="3">${hi() ? 'दर्ज नहीं' : 'Not Recorded'}</td></tr>`}
@@ -440,11 +521,16 @@
       </div>
 
       <div class="dkd-card">
-        <h3>${hi() ? 'सक्रिय दवाइयाँ (स्वयं दर्ज)' : 'Active Medicines (Self-Reported)'}</h3>
-        <p class="dkd-muted">${activeMeds.length ? activeMeds.map((m) => esc([m.brand, m.strength, m.dose, m.timing].filter(Boolean).join(' '))).join('<br/>') : (hi() ? 'दर्ज नहीं (बंद/पूर्ण दवाइयाँ डिफ़ॉल्ट रूप से शामिल नहीं हैं)' : 'Not Recorded (stopped/completed medicines excluded by default)')}</p>
+        <span class="dkd-badge" style="background:var(--berry);color:#fff;margin-bottom:6px;">${hi() ? 'सक्रिय दवाइयाँ (स्वयं दर्ज)' : 'Active Medicines (Self-Reported)'}</span>
+        <p class="dkd-muted">${activeMeds.length ? activeMeds.map((m) => esc([m.brand, m.strength, m.dose, m.freq, m.timing, m.food].filter(Boolean).join(' • '))).join('<br/>') : (hi() ? 'दर्ज नहीं (बंद/पूर्ण दवाइयाँ डिफ़ॉल्ट रूप से शामिल नहीं हैं)' : 'Not Recorded (stopped/completed medicines excluded by default)')}</p>
       </div>
 
-      <div class="dkd-card dkd-card-sage no-print">
+      <div class="dkd-safety-note" style="margin-top:12px;">
+        <span>ℹ️</span>
+        <span>${hi() ? 'यह रिपोर्ट स्वयं दर्ज की गई जानकारी पर आधारित है और चिकित्सकीय सलाह का विकल्प नहीं है।' : 'This is a self-recorded report from Dil Ka Doctor® for discussion with your doctor. It does not replace medical advice.'}</span>
+      </div>
+
+      <div class="dkd-card dkd-card-sage no-print" style="margin-top:12px;">
         <h3>${hi() ? 'बैकअप और डेटा नियंत्रण' : 'Backup & Local Data Controls'}</h3>
         <p class="dkd-muted" style="margin-bottom:10px;">${hi() ? 'चेतावनी: ब्राउज़र डेटा साफ़ करने या डिवाइस बदलने पर बैकअप के बिना स्थानीय डेटा खो सकता है।' : 'Warning: Local data can be lost if browser storage is cleared or you change devices without a backup.'}</p>
         <div class="dkd-btn-row">
@@ -461,6 +547,7 @@
       </div>
     `;
 
+    bindRangeChips(box, () => renderReports(box));
     box.querySelector('#expJsonBtn').onclick = async () => {
       const payload = await db.exportBackup();
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dil-ka-doctor-pwa-v1-guest-1';
+const CACHE_NAME = 'dil-ka-doctor-pwa-v1-ref-1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -16,7 +16,11 @@ const APP_SHELL = [
   './qr.html',
   './install.html',
   './assets/css/design-system.css',
+  './assets/fonts/inter.woff2',
   './assets/fonts/noto-sans-devanagari.woff2',
+  './assets/img/female-doctor.jpg',
+  './assets/img/dil-kumar-class.jpg',
+  './assets/img/heart-anatomy.jpg',
   './assets/js/config.js',
   './assets/js/app-shell.js',
   './assets/js/diary-db.js',
