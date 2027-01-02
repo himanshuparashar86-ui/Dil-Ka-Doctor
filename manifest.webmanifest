@@ -1,13 +1,13 @@
 {
-  "name": "दिल का डॉक्टर • Dil Ka Doctor",
+  "name": "दिल का डॉक्टर • Dil Ka Doctor®",
   "short_name": "Dil Ka Doctor",
-  "description": "Simple, lightweight Hindi and English heart health guide by Dr. Himanshu Parashar.",
+  "description": "Aapke Dil Ki Sehat Ka Saathi — offline-first Hindi & English cardiac education and recovery companion for OPD and post-discharge patients.",
   "lang": "hi",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FBF6F0",
-  "theme_color": "#FBF6F0",
+  "background_color": "#FAF6F1",
+  "theme_color": "#0B4F54",
   "orientation": "portrait",
   "categories": ["health", "medical", "education"],
   "icons": [

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0B4F54" />
+  <title>मेरी दवाइयाँ • Medicines — Dil Ka Doctor® 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-hero">
+      <div class="dkd-hero-copy">
+        <span class="dkd-hero-kicker">दवाइयाँ</span>
+        <h1 id="pageTitle">मेरी दवाइयाँ</h1>
+        <p id="pageSub">डिस्चार्ज में बताई गई दवाइयाँ और रिमाइंडर।</p>
+      </div>
+      <div class="dkd-mascot-wrap">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="76" height="76" />
+      </div>
+    </section>
+
+    <div class="dkd-review-note" style="margin-top:14px;">
+      <span>⚠️</span>
+      <span id="medSafety">रिमाइंडर आपके पर्चे को नहीं बदलते। यह ऐप कोई खुराक (dose) नहीं बताता और न ही किसी दवा को बंद करने या बदलने की सलाह देता है।</span>
+    </div>
+
+    <!-- Optional Local Reminders -->
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="remHeading">Optional Local Reminders</h2>
+        <button class="dkd-btn dkd-btn-teal dkd-btn-sm" id="addRemToggle" type="button">+ Add</button>
+      </div>
+      <div class="dkd-card" id="remFormCard" style="display:none;margin-bottom:12px;">
+        <form id="remForm">
+          <div class="dkd-field">
+            <label class="dkd-label" for="remName" id="lblRemName">Medicine Name (as on prescription)</label>
+            <input class="dkd-input" id="remName" type="text" required placeholder="e.g. Morning blood thinner" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="dkd-field">
+              <label class="dkd-label" for="remTime" id="lblRemTime">Time</label>
+              <input class="dkd-input" id="remTime" type="time" value="08:00" required />
+            </div>
+            <div class="dkd-field">
+              <label class="dkd-label" for="remFreq" id="lblRemFreq">Schedule</label>
+              <select class="dkd-select" id="remFreq">
+                <option value="Daily">Daily</option>
+                <option value="Twice Daily">Twice Daily</option>
+                <option value="Weekly">Weekly</option>
+              </select>
+            </div>
+          </div>
+          <div class="dkd-btn-row">
+            <button class="dkd-btn dkd-btn-teal dkd-btn-sm" type="submit" id="saveRemBtn">Save Reminder</button>
+            <button class="dkd-btn dkd-btn-outline dkd-btn-sm" type="button" id="cancelRemBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+      <div id="remList"></div>
+    </section>
+
+    <!-- Adherence & Missed Dose Education -->
+    <section class="dkd-section">
+      <div class="dkd-card dkd-card-teal">
+        <h2 id="adhTitle">Missed Dose, Bleeding &amp; Adherence</h2>
+        <p id="adhText">अगर कोई दवा छूट जाए तो बिना डॉक्टर से पूछे दोगुनी खुराक न लें। किसी भी नई दवा, आयुर्वेदिक या दर्द निवारक दवा शुरू करने से पहले अपने कार्डियोलॉजिस्ट को दिखाएँ।</p>
+        <div class="dkd-btn-row" style="margin-top:8px;">
+          <a class="dkd-btn dkd-btn-outline dkd-btn-sm" id="linkTrackerMed" href="./tracker.html">📊 Daily Medicine Log</a>
+          <a class="dkd-btn dkd-btn-berry dkd-btn-sm" id="linkEmergMed" href="./emergency.html">🚨 Bleeding Signs</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medicine Education Classes -->
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="classesHeading">Medicine Education (7 Key Classes)</h2>
+        <span class="dkd-badge dkd-badge-warn" id="draftBadge">Draft</span>
+      </div>
+      <div id="medClasses"></div>
+    </section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/search-index.js"></script>
+  <script src="./content/medicines.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const store = window.DKD_STORAGE;
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'medicines', showBack: true });
+
+      const todayKey = () => new Date().toISOString().slice(0, 10);
+
+      function loadRems() {
+        return store.get(store.KEYS.MED_REMINDERS, []);
+      }
+      function saveRems(list) {
+        store.set(store.KEYS.MED_REMINDERS, list);
+      }
+
+      function renderReminders() {
+        const hi = shell.getLang() === 'hi';
+        const list = loadRems();
+        const box = document.getElementById('remList');
+        if (!list.length) {
+          box.innerHTML = `<div class="dkd-card dkd-empty">${hi ? 'अभी कोई स्थानीय रिमाइंडर नहीं जोड़ा गया है। “+ Add” दबाकर अपना समय सेव करें।' : 'No local reminders yet. Tap “+ Add” to save your prescription schedule on this device.'}</div>`;
+          return;
+        }
+        const t = todayKey();
+        box.innerHTML = list.map((r, i) => {
+          const st = (r.statusByDay && r.statusByDay[t]) || '';
+          const badge = st === 'taken'
+            ? `<span class="dkd-badge dkd-badge-safe">${hi ? 'ले ली गई' : 'Taken'}</span>`
+            : st === 'missed'
+              ? `<span class="dkd-badge dkd-badge-berry">${hi ? 'छूट गई' : 'Missed'}</span>`
+              : `<span class="dkd-badge">${hi ? 'लंबित' : 'Pending'}</span>`;
+          return `<div class="dkd-card" style="padding:12px 14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <div style="font-weight:800;font-size:0.94rem;">${shell.escapeHtml(r.name)}</div>
+                <div class="dkd-muted">${shell.escapeHtml(r.time)} • ${shell.escapeHtml(r.freq)}</div>
+              </div>
+              ${badge}
+            </div>
+            <div class="dkd-btn-row" style="margin-top:10px;">
+              <button class="dkd-btn dkd-btn-teal dkd-btn-sm" type="button" data-act="taken" data-idx="${i}">✓ ${hi ? 'ली गई' : 'Taken'}</button>
+              <button class="dkd-btn dkd-btn-outline dkd-btn-sm" type="button" data-act="missed" data-idx="${i}">${hi ? 'छूटी' : 'Missed'}</button>
+              <button class="dkd-btn dkd-btn-berry dkd-btn-sm" type="button" data-act="del" data-idx="${i}">${hi ? 'हटाएँ' : 'Delete'}</button>
+            </div>
+          </div>`;
+        }).join('');
+
+        box.querySelectorAll('button[data-act]').forEach((btn) => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.idx);
+            const act = btn.dataset.act;
+            const cur = loadRems();
+            if (!cur[idx]) return;
+            if (act === 'del') {
+              cur.splice(idx, 1);
+            } else {
+              cur[idx].statusByDay = cur[idx].statusByDay || {};
+              cur[idx].statusByDay[todayKey()] = act;
+            }
+            saveRems(cur);
+            renderReminders();
+          };
+        });
+      }
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('pageTitle').textContent = hi ? 'मेरी दवाइयाँ' : 'My Medicines';
+        document.getElementById('pageSub').textContent = hi
+          ? 'दवाइयों की सही समझ और वैकल्पिक रिमाइंडर — सिर्फ़ आपके फ़ोन में।'
+          : 'Medicine education and optional private reminders stored only on your device.';
+        document.getElementById('medSafety').textContent = hi
+          ? 'रिमाइंडर आपके पर्चे को नहीं बदलते। यह ऐप कोई खुराक (dose) नहीं बताता और न ही किसी दवा को बंद करने या बदलने की सलाह देता है।'
+          : 'Reminders do not modify prescriptions. This app never generates doses or advises stopping/changing medication.';
+        document.getElementById('remHeading').textContent = hi ? 'वैकल्पिक स्थानीय रिमाइंडर' : 'Optional Local Reminders';
+        document.getElementById('addRemToggle').textContent = hi ? '+ जोड़ें' : '+ Add';
+        document.getElementById('adhTitle').textContent = hi ? 'छूटी खुराक, ब्लीडिंग व नियमितता' : 'Missed Doses, Bleeding & Adherence';
+        document.getElementById('adhText').textContent = hi
+          ? 'अगर कोई दवा छूट जाए तो बिना डॉक्टर से पूछे दोगुनी खुराक न लें। किसी भी नई दवा या दर्द निवारक दवा से पहले अपने कार्डियोलॉजिस्ट को दिखाएँ।'
+          : 'If you miss a dose, do not double up without asking your doctor. Always consult before starting new painkillers or herbal supplements.';
+        document.getElementById('classesHeading').textContent = hi ? 'दवा वर्गों की जानकारी' : 'Medicine Education Classes';
+        document.getElementById('draftBadge').textContent = hi ? 'समीक्षा लंबित' : 'Pending Review';
+        document.getElementById('linkTrackerMed').href = './tracker.html?lang=' + lang;
+        document.getElementById('linkEmergMed').href = './emergency.html?lang=' + lang;
+
+        const meds = window.DKD_MEDICINES || [];
+        document.getElementById('medClasses').innerHTML = meds.map((m) => `
+          <article class="dkd-card" id="${shell.escapeHtml(m.id)}">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+              <div class="dkd-row-ico bg-sky" style="width:38px;height:38px;font-size:1.1rem;">${m.icon}</div>
+              <div>
+                <h3 style="margin:0;">${shell.escapeHtml(hi ? m.titleHi : m.titleEn)}</h3>
+                <div class="dkd-muted" style="font-size:0.74rem;">${shell.escapeHtml(m.examples)}</div>
+              </div>
+            </div>
+            <p>${shell.escapeHtml(hi ? m.purposeHi : m.purposeEn)}</p>
+            <ul style="margin:6px 0 0;padding-left:18px;font-size:0.84rem;color:var(--dkd-ink);">
+              ${(hi ? m.tipsHi : m.tipsEn).map((t) => `<li style="margin-bottom:4px;">${shell.escapeHtml(t)}</li>`).join('')}
+            </ul>
+          </article>
+        `).join('');
+
+        renderReminders();
+      }
+
+      const formCard = document.getElementById('remFormCard');
+      document.getElementById('addRemToggle').onclick = () => {
+        formCard.style.display = formCard.style.display === 'none' ? '' : 'none';
+      };
+      document.getElementById('cancelRemBtn').onclick = () => {
+        formCard.style.display = 'none';
+      };
+      document.getElementById('remForm').onsubmit = (e) => {
+        e.preventDefault();
+        const name = document.getElementById('remName').value.trim();
+        const time = document.getElementById('remTime').value;
+        const freq = document.getElementById('remFreq').value;
+        if (!name) return;
+        const list = loadRems();
+        list.push({ name, time, freq, statusByDay: {} });
+        saveRems(list);
+        e.target.reset();
+        formCard.style.display = 'none';
+        renderReminders();
+        shell.showToast(shell.getLang() === 'hi' ? 'रिमाइंडर सेव हो गया' : 'Reminder saved locally');
+      };
+
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>

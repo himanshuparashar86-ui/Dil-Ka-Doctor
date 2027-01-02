@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0B4F54" />
+  <title>मेरा रिकवरी प्लान • My Recovery — Dil Ka Doctor® 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-hero">
+      <div class="dkd-hero-copy">
+        <span class="dkd-hero-kicker" id="kicker">देखभाल</span>
+        <h1 id="pageTitle">ध्यान रखने वाली बातें</h1>
+        <p id="pageSub">आज से किन बातों का ध्यान रखना है — OPD और डिस्चार्ज गाइड।</p>
+      </div>
+      <div class="dkd-mascot-wrap">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="76" height="76" />
+      </div>
+    </section>
+
+    <section class="dkd-section">
+      <div class="dkd-tabs" role="tablist" aria-label="Care track">
+        <button class="dkd-tab active" id="tabOpd" type="button" role="tab" aria-selected="true">OPD देखभाल</button>
+        <button class="dkd-tab" id="tabDischarge" type="button" role="tab" aria-selected="false">डिस्चार्ज के बाद</button>
+      </div>
+    </section>
+
+    <section class="dkd-section" id="panelOpd"></section>
+    <section class="dkd-section" id="panelDischarge" style="display:none;"></section>
+
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="guidesTitle">प्रोसीज़र और बीमारी गाइड</h2>
+      </div>
+      <div class="dkd-list-grid cols-2" id="procedureGrid"></div>
+    </section>
+
+    <div class="dkd-review-note" style="margin-top:16px;">
+      <span>⚠️</span>
+      <span id="safetyNote">यह सामान्य शैक्षिक जानकारी है। अपनी व्यक्तिगत डिस्चार्ज सलाह और दवाइयों के लिए हमेशा अपने डॉक्टर के पर्चे का पालन करें।</span>
+    </div>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/search-index.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'recovery', showBack: true });
+
+      function row(href, ico, cls, title, sub, lang) {
+        return `<a class="dkd-row-link" href="${href}?lang=${lang}">
+          <div class="dkd-row-ico ${cls}">${ico}</div>
+          <div class="dkd-row-body">
+            <div class="dkd-row-title">${shell.escapeHtml(title)}</div>
+            <div class="dkd-row-sub">${shell.escapeHtml(sub)}</div>
+          </div>
+          <span class="dkd-row-chev">›</span>
+        </a>`;
+      }
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('kicker').textContent = hi ? 'देखभाल' : 'RECOVERY HUB';
+        document.getElementById('pageTitle').textContent = hi ? 'ध्यान रखने वाली बातें' : 'Things to Keep in Mind';
+        document.getElementById('pageSub').textContent = hi
+          ? 'आज से किन बातों का ध्यान रखना है — OPD और डिस्चार्ज गाइड।'
+          : 'Simple guides for routine OPD care and post-discharge recovery in one place.';
+        document.getElementById('tabOpd').textContent = hi ? 'OPD देखभाल' : 'OPD Care';
+        document.getElementById('tabDischarge').textContent = hi ? 'डिस्चार्ज के बाद' : 'After Discharge';
+        document.getElementById('guidesTitle').textContent = hi ? 'प्रोसीज़र और बीमारी गाइड' : 'Procedure & Condition Guides';
+        document.getElementById('safetyNote').textContent = hi
+          ? 'यह सामान्य शैक्षिक जानकारी है। अपनी व्यक्तिगत डिस्चार्ज सलाह और दवाइयों के लिए हमेशा अपने डॉक्टर के पर्चे का पालन करें।'
+          : 'General educational guidance only. Always follow your doctor’s individualised discharge summary and prescription.';
+
+        document.getElementById('panelOpd').innerHTML = `<div class="dkd-list-grid">
+          ${row('./learn.html', '🫀', 'bg-teal', hi ? 'अपनी बीमारी को समझें' : 'Understanding My Diagnosis', hi ? 'CAD, BP, शुगर और कोलेस्ट्रॉल की सरल समझ' : 'CAD, BP, diabetes & cholesterol basics', lang)}
+          ${row('./bp.html', '🩺', 'bg-sky', hi ? 'ब्लड प्रेशर देखभाल' : 'Blood Pressure Care', hi ? 'घर पर सही BP माप और ज़ोन चेकर' : 'Home BP checklist & zone checker', lang)}
+          ${row('./diet.html', '🥗', 'bg-mint', hi ? 'लाइफ़स्टाइल और डाइट' : 'Lifestyle & Diet', hi ? 'कम नमक, कम तेल, 7-दिन भारतीय चार्ट' : 'Low-salt, heart-friendly Indian charts', lang)}
+          ${row('./medicines.html', '💊', 'bg-sand', hi ? 'दवाइयाँ और सावधानियाँ' : 'Medicines & Adherence', hi ? 'दवा वर्गों की जानकारी व रिमाइंडर' : 'Medicine classes & optional reminders', lang)}
+          ${row('./followup.html', '📋', 'bg-amber', hi ? 'OPD विज़िट और जाँच तैयारी' : 'Recommended Tests & OPD Prep', hi ? 'अगली विज़िट चेकलिस्ट और रिपोर्ट तैयारी' : 'Next visit checklist & investigation guide', lang)}
+          ${row('./check.html', '✅', 'bg-rose', hi ? 'दिल जोखिम जाँच' : 'Heart Risk Check', hi ? '3-स्टेप लक्षण और जोखिम मूल्यांकन' : '3-step symptom & risk screening', lang)}
+        </div>`;
+
+        document.getElementById('panelDischarge').innerHTML = `<div class="dkd-list-grid">
+          ${row('./care.html', '🏥', 'bg-teal', hi ? 'एंजियोप्लास्टी / स्टेंट डिस्चार्ज गाइड' : 'Angioplasty / Stent Discharge Guide', hi ? 'कलाई/जांघ देखभाल और रिकवरी कैलेंडर' : 'Radial/femoral care & milestone calculator', lang)}
+          ${row('./medicines.html', '💊', 'bg-sky', hi ? 'डिस्चार्ज दवाइयाँ (कभी बंद न करें)' : 'Prescribed Medicines', hi ? 'खून पतला करने की दवा व ब्लीडिंग सावधानी' : 'Antiplatelets & bleeding precautions', lang)}
+          ${row('./diet.html', '🍲', 'bg-mint', hi ? 'डिस्चार्ज के बाद डाइट' : 'Diet After Discharge', hi ? 'हल्का घर का भोजन व कम नमक विकल्प' : 'Light home-cooked meals & low-salt swaps', lang)}
+          ${row('./activity.html', '🚶', 'bg-amber', hi ? 'एक्टिविटी सावधानियाँ' : 'Activity Precautions', hi ? 'कब और कितना चलें — डॉक्टर से पूछकर' : 'Safe walking & cardiac rehab pacing', lang)}
+          ${row('./followup.html', '📅', 'bg-sand', hi ? 'फ़ॉलो-अप विज़िट' : 'Follow-up Plan', hi ? 'तारीख, टेस्ट और सवालों के नोट्स' : 'Visit checklist, tests & notes', lang)}
+          ${row('./emergency.html', '🚨', 'bg-rose', hi ? 'खतरे के संकेत (112)' : 'Warning Signs (112)', hi ? 'सीने में दर्द, ब्लीडिंग या सांस फूलने पर तुरंत मदद' : 'Chest pain, bleeding or severe breathlessness', lang)}
+        </div>`;
+
+        document.getElementById('procedureGrid').innerHTML = [
+          row('./care.html', '🩺', 'bg-teal', hi ? 'Angioplasty / Stent' : 'Angioplasty / Stent', hi ? 'पूरी डिस्चार्ज गाइड' : 'Full PTCA guide', lang),
+          row('./book.html', '❤️', 'bg-rose', hi ? 'Heart Attack Recovery' : 'Heart Attack Recovery', hi ? 'दिल की बातें पुस्तिका' : 'Dil Ki Baatein booklet', lang),
+          row('./hf.html', '💧', 'bg-sky', hi ? 'Heart Failure Care' : 'Heart Failure Care', hi ? 'रोज़ वज़न व ज़ोन चेकर' : 'Daily weight & zones', lang),
+          row('./learn.html', '⚡', 'bg-amber', hi ? 'Pacemaker & Devices' : 'Pacemaker & Devices', hi ? 'सावधानियाँ व फ़ॉलो-अप' : 'Precautions & follow-up', lang)
+        ].join('');
+      }
+
+      const tabOpd = document.getElementById('tabOpd');
+      const tabDis = document.getElementById('tabDischarge');
+      tabOpd.onclick = () => {
+        tabOpd.classList.add('active'); tabDis.classList.remove('active');
+        tabOpd.setAttribute('aria-selected', 'true'); tabDis.setAttribute('aria-selected', 'false');
+        document.getElementById('panelOpd').style.display = '';
+        document.getElementById('panelDischarge').style.display = 'none';
+      };
+      tabDis.onclick = () => {
+        tabDis.classList.add('active'); tabOpd.classList.remove('active');
+        tabDis.setAttribute('aria-selected', 'true'); tabOpd.setAttribute('aria-selected', 'false');
+        document.getElementById('panelDischarge').style.display = '';
+        document.getElementById('panelOpd').style.display = 'none';
+      };
+
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>
