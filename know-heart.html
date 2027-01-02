@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF6F0" />
+  <title>अपने दिल को जानें • Know Your Heart — Dil Ka Doctor®</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-hero dkd-hero-lavender">
+      <div class="dkd-hero-copy">
+        <span class="dkd-hero-kicker" id="kicker">सरल हृदय विज्ञान</span>
+        <h1 id="pageTitle">अपने दिल को जानें</h1>
+        <p id="pageSub">दिल कैसे काम करता है, सामान्य बीमारियाँ, जाँचें और इलाज — सरल चित्रों सहित।</p>
+      </div>
+      <div class="dkd-mascot-wrap" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 100 100">
+          <path d="M50 82S18 62 18 39a19 19 0 0132-13 19 19 0 0132 13c0 23-32 43-32 43z" fill="#9E2B39"/>
+          <path d="M24 48h16l6-12 8 24 6-12h16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="dkd-section" id="topicsContainer"></section>
+
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="deepHeading">विस्तृत इंटरैक्टिव गाइड</h2>
+      </div>
+      <div class="dkd-list-grid cols-2" id="deepLinks"></div>
+    </section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'know', showBack: true });
+
+      const TOPICS = [
+        { ico: '❤️', cls: 'ico-blush', tHi: 'दिल कैसे काम करता है?', tEn: 'How the Heart Works', bHi: 'दिल एक मज़बूत मांसपेशी पंप है जो हर धड़कन के साथ पूरे शरीर में ऑक्सीजन और पोषण से भरा खून भेजता है।', bEn: 'The heart is a muscular pump that pushes oxygen-rich blood throughout the body with every beat.' },
+        { ico: '🏛️', cls: 'ico-sage', tHi: 'हृदय के कक्ष और वाल्व', tEn: 'Heart Chambers and Valves', bHi: 'दिल में 4 कक्ष (2 ऊपरी Atria, 2 निचले Ventricles) और 4 वाल्व होते हैं जो खून को सही दिशा में बहने देते हैं।', bEn: 'Four chambers (two upper atria, two lower ventricles) and four one-way valves keep blood flowing forward.' },
+        { ico: '🩸', cls: 'ico-blush', tHi: 'कोरोनरी धमनियाँ', tEn: 'Coronary Arteries', bHi: 'ये दिल की सतह पर स्थित वे बारीक नसें हैं जो खुद दिल की मांसपेशी को ऑक्सीजन पहुँचाती हैं। इनमें रुकावट से हार्ट अटैक हो सकता है।', bEn: 'These surface vessels supply oxygen directly to the heart muscle. Blockages can reduce blood flow or trigger a heart attack.' },
+        { ico: '🔄', cls: 'ico-lavender', tHi: 'रक्त संचार (Blood Circulation)', tEn: 'Blood Circulation', bHi: 'दिल का दायाँ भाग खून को फेफड़ों में ऑक्सीजन लेने भेजता है और बायाँ भाग उस शुद्ध खून को पूरे शरीर में पंप करता है।', bEn: 'The right side sends blood to the lungs for oxygen; the left side pumps oxygen-rich blood to the entire body.' },
+        { ico: '⚡', cls: 'ico-lavender', tHi: 'दिल की विद्युत प्रणाली', tEn: 'Electrical System of the Heart', bHi: 'एक प्राकृतिक पेसमेकर (SA node) हर धड़कन की लय बनाता है। इसमें गड़बड़ी से धड़कन बहुत तेज़, धीमी या अनियमित हो सकती है।', bEn: 'A natural pacemaker (SA node) coordinates every heartbeat. Disturbances can cause fast, slow, or irregular rhythms.' },
+        { ico: '📋', cls: 'ico-sage', tHi: 'सामान्य हृदय स्थितियाँ', tEn: 'Common Heart Conditions', bHi: 'कोरोनरी धमनी रोग (CAD), हार्ट अटैक, हार्ट फ़ेल्योर, हाई BP, वाल्व रोग और अनियमित धड़कन (Arrhythmias)।', bEn: 'Coronary artery disease (CAD), heart attack, heart failure, hypertension, valve disease, and arrhythmias.' },
+        { ico: '🔬', cls: 'ico-blush', tHi: 'सामान्य हृदय जाँचें', tEn: 'Common Cardiac Investigations', bHi: 'ECG (धड़कन), Echo (पंप व वाल्व), TMT (तनाव परीक्षण), Holter (24–48 घंटे की रिकॉर्डिंग) और Coronary Angiography।', bEn: 'ECG (rhythm), Echo (pumping & valves), TMT (stress test), Holter (24–48 hr rhythm), and Coronary Angiography.' },
+        { ico: '🏥', cls: 'ico-sage', tHi: 'हृदय प्रक्रियाओं को समझें', tEn: 'Understanding Heart Procedures', bHi: 'एंजियोप्लास्टी/स्टेंट (बंद नस खोलना), पेसमेकर/ICD (धड़कन स्थिर रखना) और बाईपास सर्जरी (रक्त का नया रास्ता)।', bEn: 'Angioplasty/stent (opening blocked arteries), pacemaker/ICD (rhythm support), and bypass surgery (rerouting blood flow).' }
+      ];
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.title = hi ? 'अपने दिल को जानें • Dil Ka Doctor®' : 'Know Your Heart • Dil Ka Doctor®';
+        document.getElementById('kicker').textContent = hi ? 'सरल हृदय विज्ञान' : 'VISUAL HEART GUIDE';
+        document.getElementById('pageTitle').textContent = hi ? 'अपने दिल को जानें' : 'Know Your Heart';
+        document.getElementById('pageSub').textContent = hi
+          ? 'दिल कैसे काम करता है, सामान्य बीमारियाँ, जाँचें और इलाज।'
+          : 'Clear, patient-friendly explanations of heart anatomy, conditions, tests, and procedures.';
+        document.getElementById('deepHeading').textContent = hi ? 'विस्तृत गाइड' : 'Deep-Dive Guides';
+
+        document.getElementById('topicsContainer').innerHTML = TOPICS.map((t) => `
+          <article class="dkd-card">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+              <div class="dkd-row-ico ${t.cls}" style="width:40px;height:40px;">${t.ico}</div>
+              <h3 style="margin:0;">${shell.escapeHtml(hi ? t.tHi : t.tEn)}</h3>
+            </div>
+            <p>${shell.escapeHtml(hi ? t.bHi : t.bEn)}</p>
+          </article>
+        `).join('');
+
+        const guides = [
+          { href: './book.html', ico: '📖', cls: 'ico-blush', t: hi ? 'दिल की बातें पुस्तिका' : 'Dil Ki Baatein Booklet', s: hi ? '8 अध्याय व आर्टरी एनीमेशन' : '8 chapters & artery view' },
+          { href: './care.html', ico: '🩺', cls: 'ico-sage', t: hi ? 'स्टेंट के बाद देखभाल' : 'After Stent / PTCA', s: hi ? 'डिस्चार्ज व रिकवरी गाइड' : 'Discharge & recovery' },
+          { href: './hf.html', ico: '💧', cls: 'ico-lavender', t: hi ? 'हार्ट फ़ेल्योर देखभाल' : 'Heart Failure Care', s: hi ? 'सूजन व ज़ोन चेकर' : 'Weight & zone guide' },
+          { href: './bp.html', ico: '❤️', cls: 'ico-blush', t: hi ? 'ब्लड प्रेशर देखभाल' : 'Blood Pressure Care', s: hi ? 'विस्तृत BP गाइड' : 'Full BP guide' }
+        ];
+        document.getElementById('deepLinks').innerHTML = guides.map((g) => `
+          <a class="dkd-row-link" href="${g.href}?lang=${lang}">
+            <div class="dkd-row-ico ${g.cls}">${g.ico}</div>
+            <div class="dkd-row-body">
+              <div class="dkd-row-title">${shell.escapeHtml(g.t)}</div>
+              <div class="dkd-row-sub">${shell.escapeHtml(g.s)}</div>
+            </div>
+            <span class="dkd-row-chev">›</span>
+          </a>
+        `).join('');
+      }
+
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>

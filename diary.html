@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF6F0" />
+  <title>मेरी स्वास्थ्य डायरी • My Health Diary — Dil Ka Doctor®</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-hero no-print">
+      <div class="dkd-hero-copy">
+        <span class="dkd-hero-kicker">GUEST MODE • LOCAL</span>
+        <h1 id="dTitle">मेरी स्वास्थ्य डायरी</h1>
+        <p id="dSub">आपकी सभी रीडिंग केवल आपके इस डिवाइस में सुरक्षित रहती हैं।</p>
+      </div>
+      <div class="dkd-mascot-wrap">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar" width="64" height="64" />
+      </div>
+    </section>
+
+    <section class="dkd-section no-print">
+      <div class="dkd-tabs" id="diaryTabs" role="tablist"></div>
+    </section>
+
+    <section class="dkd-section" id="diaryContent"></section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/diary-db.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script src="./assets/js/diary-ui.js"></script>
+  <script>window.DKD_DIARY_UI.init();</script>
+</body>
+</html>
