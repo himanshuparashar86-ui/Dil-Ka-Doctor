@@ -163,6 +163,14 @@
             <div class="dkd-row-ico ico-sage">⭐</div>
             <div class="dkd-row-body"><div class="dkd-row-title">${hi ? 'Google पर रेट करें' : 'Rate Us on Google'}</div><div class="dkd-row-sub">Gajraj Hospital, managed by Syros Healthcare.</div></div>
           </a>
+          <a class="dkd-row-link" href="./check.html?lang=${currentLang}">
+            <div class="dkd-row-ico ico-blush">🩺</div>
+            <div class="dkd-row-body"><div class="dkd-row-title">${hi ? 'दिल के स्वास्थ्य की जाँच' : 'Check Your Heart Health'}</div><div class="dkd-row-sub">${hi ? 'मूल 3-स्टेप लक्षण और जोखिम जाँच' : 'Original 3-step risk & OPD checklist'}</div></div>
+          </a>
+          <a class="dkd-row-link" href="./tracker.html?lang=${currentLang}">
+            <div class="dkd-row-ico ico-sage">📊</div>
+            <div class="dkd-row-body"><div class="dkd-row-title">${hi ? 'पुराना दैनिक ट्रैकर (CSV)' : 'Classic Daily Tracker (CSV)'}</div><div class="dkd-row-sub">${hi ? '7-दिन स्ट्रिप और CSV एक्सपोर्ट' : '7-day strip & CSV export'}</div></div>
+          </a>
           <a class="dkd-row-link" href="./install.html?lang=${currentLang}">
             <div class="dkd-row-ico ico-lavender">📲</div>
             <div class="dkd-row-body"><div class="dkd-row-title">${hi ? 'ऐप इंस्टॉल गाइड' : 'Install App Guide'}</div></div>

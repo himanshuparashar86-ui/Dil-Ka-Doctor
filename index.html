@@ -73,6 +73,23 @@
       <div class="dkd-snap-row" id="snapGrid"></div>
     </section>
 
+    <!-- Restored Prominent Entry Point: Check Your Heart Health (Original check.html) -->
+    <section class="dkd-section" style="margin-top:16px;">
+      <a class="dkd-card dkd-card-blush" id="heartCheckCard" href="./check.html" style="display:flex;align-items:center;gap:13px;text-decoration:none;border:1.5px solid rgba(158,43,57,0.22);padding:14px 15px;">
+        <div class="dkd-row-ico" style="background:#FFFFFF;width:46px;height:46px;border-radius:14px;flex-shrink:0;box-shadow:0 2px 6px rgba(158,43,57,0.12);" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9E2B39" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-7-4.5-9.2-8.7C.9 8.7 2.8 5 6.4 5c2 0 3.5 1 4.4 2.4h2.4C14.1 6 15.6 5 17.6 5c3.6 0 5.5 3.7 3.6 7.3C19 16.5 12 21 12 21z" fill="#F4DFDC"/>
+            <path d="M8.5 12.2l2.3 2.3 4.8-4.8"/>
+          </svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:0.95rem;font-weight:800;color:#9E2B39;line-height:1.26;" id="hcTitle">अपने दिल के स्वास्थ्य की जाँच करें</div>
+          <div class="dkd-muted" id="hcSub" style="margin-top:2px;">3-चरणीय लक्षण व जोखिम जाँच और OPD चेकलिस्ट (निदान नहीं)</div>
+        </div>
+        <span class="dkd-btn dkd-btn-berry dkd-btn-sm" id="hcCta" style="flex-shrink:0;">जाँचें →</span>
+      </a>
+    </section>
+
     <!-- Explore Your Heart (4 Pastel Vertical Cards) -->
     <section class="dkd-section" aria-labelledby="expHeading">
       <div class="dkd-panel-head">
@@ -216,6 +233,12 @@
         `).join('');
 
         document.getElementById('classBanner').href = './lifestyle.html?lang=' + lang;
+        document.getElementById('heartCheckCard').href = './check.html?lang=' + lang;
+        document.getElementById('hcTitle').textContent = hi ? 'अपने दिल के स्वास्थ्य की जाँच करें' : 'Check Your Heart Health';
+        document.getElementById('hcSub').textContent = hi
+          ? '3-चरणीय लक्षण व जोखिम जाँच और OPD चेकलिस्ट (निदान नहीं)'
+          : '3-step symptom & risk check with OPD checklist (not a diagnosis)';
+        document.getElementById('hcCta').textContent = hi ? 'जाँचें →' : 'Start →';
         document.getElementById('classTitle').textContent = hi ? 'दिल कुमार की हार्ट क्लास' : 'Dil Kumar’s Heart Class';
         document.getElementById('classSub').textContent = hi
           ? 'छोटे-छोटे आसान पाठों में जानें दिल की सेहत से जुड़ी ज़रूरी बातें।'
