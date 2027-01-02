@@ -10,25 +10,32 @@
   <link rel="stylesheet" href="./assets/css/design-system.css" />
   <style>
     .bk-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
-    .bk-topic-pill { background:#0B4F54; color:#fff; font-size:0.74rem; font-weight:800; padding:5px 12px; border-radius:99px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:65%; }
+    .bk-topic-pill { background:#9E2B39; color:#fff; font-size:0.74rem; font-weight:800; padding:5px 12px; border-radius:99px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:72%; }
+    .bk-hero-img-wrap { position:relative; border-radius:18px; overflow:hidden; border:1px solid rgba(158,43,57,0.14); background:#FFFFFF; margin:10px 0 12px; box-shadow:0 4px 16px rgba(41,43,44,0.08); cursor:zoom-in; }
+    .bk-hero-img { width:100%; height:auto; display:block; }
+    .bk-zoom-hint { position:absolute; right:10px; bottom:10px; background:rgba(41,43,44,0.72); color:#fff; font-size:0.68rem; font-weight:700; padding:4px 9px; border-radius:99px; pointer-events:none; }
     .bk-doc-row { display:flex; align-items:center; gap:12px; margin:12px 0 14px; }
-    .bk-doc-img { width:92px; height:92px; border-radius:20px; object-fit:cover; background:#FBF6F0; border:1.5px solid rgba(158,43,57,0.14); flex-shrink:0; box-shadow:0 4px 12px rgba(41,43,44,0.06); }
+    .bk-doc-img { width:88px; height:88px; border-radius:20px; object-fit:cover; background:#FBF6F0; border:1.5px solid rgba(158,43,57,0.14); flex-shrink:0; box-shadow:0 4px 12px rgba(41,43,44,0.06); }
     .bk-bubble { position:relative; flex:1; background:#FFFFFF; border:1px solid rgba(158,43,57,0.14); border-radius:18px; padding:12px 14px; font-size:0.88rem; line-height:1.48; color:#292B2C; box-shadow:0 2px 10px rgba(41,43,44,0.05); }
     .bk-bubble::before { content:""; position:absolute; left:-7px; top:28px; width:12px; height:12px; background:#fff; border-left:1px solid rgba(158,43,57,0.14); border-bottom:1px solid rgba(158,43,57,0.14); transform:rotate(45deg); }
     .bk-tile-grid { display:grid; grid-template-columns:1fr; gap:9px; margin-top:10px; }
-    .bk-tile { display:flex; align-items:flex-start; gap:10px; padding:12px 13px; border-radius:16px; border:1px solid rgba(41,43,44,0.06); font-size:0.88rem; line-height:1.48; }
+    .bk-tile { display:flex; align-items:flex-start; gap:10px; padding:12px 13px; border-radius:16px; border:1px solid rgba(41,43,44,0.06); font-size:0.86rem; line-height:1.48; }
     .bk-tile.c0 { background:#EAF3EF; }
     .bk-tile.c1 { background:#F9ECEA; }
     .bk-tile.c2 { background:#EFEBF5; }
-    .bk-tile-num { width:26px; height:26px; border-radius:50%; background:#9E2B39; color:#fff; font-size:0.76rem; font-weight:800; display:grid; place-items:center; flex-shrink:0; margin-top:1px; }
+    .bk-tile-num { width:24px; height:24px; border-radius:50%; background:#9E2B39; color:#fff; font-size:0.74rem; font-weight:800; display:grid; place-items:center; flex-shrink:0; margin-top:1px; }
     .bk-takeaway { display:flex; align-items:center; gap:10px; margin-top:14px; padding:11px 13px; background:#FBF4E4; border:1px solid rgba(125,74,10,0.16); border-radius:16px; font-size:0.8rem; line-height:1.44; color:#292B2C; }
     .bk-takeaway img { width:44px; height:44px; object-fit:contain; flex-shrink:0; }
     .bk-dots { display:flex; align-items:center; justify-content:center; gap:6px; margin:12px 0; }
-    .bk-dot { width:8px; height:8px; border-radius:99px; background:#E6D7D5; transition:all 0.2s ease; }
+    .bk-dot { width:8px; height:8px; border-radius:99px; background:#E6D7D5; transition:all 0.2s ease; cursor:pointer; border:none; padding:0; }
     .bk-dot.active { width:22px; background:#9E2B39; }
     .bk-finish { background:#1F6E4A !important; box-shadow:0 4px 12px rgba(31,110,74,0.24) !important; }
     .bk-subnav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:10px; }
     .bk-subnav a { font-size:0.72rem; text-align:center; padding:8px 6px; }
+    .bk-lightbox { position:fixed; inset:0; z-index:700; background:rgba(15,15,18,0.9); display:none; align-items:center; justify-content:center; padding:14px; }
+    .bk-lightbox.open { display:flex; }
+    .bk-lightbox img { max-width:100%; max-height:90vh; border-radius:14px; box-shadow:0 12px 40px rgba(0,0,0,0.5); }
+    .bk-lightbox-close { position:fixed; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:none; background:#fff; color:#292B2C; font-size:1.3rem; font-weight:800; cursor:pointer; }
   </style>
 </head>
 <body>
@@ -40,25 +47,16 @@
     <div class="dkd-progress-track"><div class="dkd-progress-fill" id="progressFill" style="width:16.6%;"></div></div>
 
     <article class="dkd-booklet-stage" id="bookletStage">
-      <h1 id="slideTitle" style="margin:0;font-size:1.26rem;color:#9E2B39;line-height:1.3;"></h1>
-
-      <!-- Consistent Female Doctor Educator with Speech Bubble -->
-      <div class="bk-doc-row">
-        <img class="bk-doc-img" src="./assets/img/female-doctor.jpg" alt="Doctor guide" width="92" height="92" />
-        <div class="bk-bubble" id="docSpeech"></div>
-      </div>
-
-      <!-- Pastel Infographic Key Point Cards -->
+      <h1 id="slideTitle" style="margin:0;font-size:1.22rem;color:#9E2B39;line-height:1.3;"></h1>
+      <div id="visualSlot"></div>
       <div class="bk-tile-grid" id="slideTiles"></div>
-
-      <!-- Dil Kumar Takeaway Strip -->
       <div class="bk-takeaway">
         <img src="./dil-kumar-mascot.png" alt="Dil Kumar" width="44" height="44" />
         <span id="reviewFlag"></span>
       </div>
     </article>
 
-    <div class="bk-dots" id="bkDots" aria-hidden="true"></div>
+    <div class="bk-dots" id="bkDots" role="tablist" aria-label="Guide pages"></div>
 
     <div class="dkd-btn-row" style="justify-content:space-between;">
       <button class="dkd-btn dkd-btn-outline" id="prevBtn" type="button" style="flex:1;">← पिछला</button>
@@ -71,6 +69,12 @@
       <a class="dkd-btn dkd-btn-soft dkd-btn-sm" id="otherBtn" href="./lifestyle.html">अन्य पुस्तिकाएँ</a>
     </div>
   </main>
+
+  <!-- Tap-to-zoom Lightbox -->
+  <div class="bk-lightbox" id="bkLightbox" role="dialog" aria-modal="true" aria-label="Illustration zoom">
+    <button class="bk-lightbox-close" id="bkLbClose" type="button" aria-label="Close">×</button>
+    <img id="bkLbImg" src="" alt="" />
+  </div>
 
   <script src="./assets/js/config.js"></script>
   <script src="./assets/js/app-shell.js"></script>
@@ -86,31 +90,95 @@
       const booklet = (window.DKD_BOOKLETS && window.DKD_BOOKLETS[slug]) || window.DKD_BOOKLETS['bp-basics'];
       let idx = 0;
 
+      // Exact mapping of supplied illustrated panels from the owner's uploaded sheets
+      function getSuppliedGraphic(topic, pageIdx, lang) {
+        const p = pageIdx + 1; // 1..6
+        if (topic === 'heart-attack-prevention') return `./assets/guides/heart-attack-hi-${p}.jpg`;
+        if (topic === 'alcohol-smoking') return `./assets/guides/alcohol-smoking-hi-${p}.jpg`;
+        if (topic === 'bp-measure') return `./assets/guides/bp-measure-${p}.jpg`;
+        if (topic === 'diabetes-heart') {
+          return lang === 'en'
+            ? `./assets/guides/diabetes-heart-en-${p}.jpg`
+            : `./assets/guides/diabetes-heart-hi-${p}.jpg`;
+        }
+        if (topic === 'warning-signs') {
+          const map = {
+            1: './assets/guides/heart-attack-hi-5.jpg',
+            5: './assets/guides/heart-attack-hi-6.jpg',
+            6: './assets/guides/heart-attack-hi-6.jpg'
+          };
+          return map[p] || null;
+        }
+        if (topic === 'bp-basics') {
+          if (p === 1 || p === 4) return './assets/img/heart-anatomy.jpg';
+          if (p === 2) return './assets/guides/bp-measure-4.jpg';
+          if (p === 6) return './assets/guides/bp-measure-6.jpg';
+        }
+        return null;
+      }
+
+      const lb = document.getElementById('bkLightbox');
+      const lbImg = document.getElementById('bkLbImg');
+      document.getElementById('bkLbClose').onclick = () => lb.classList.remove('open');
+      lb.onclick = (e) => { if (e.target === lb) lb.classList.remove('open'); };
+
       function render() {
         const lang = shell.getLang();
         const hi = lang === 'hi';
         const total = booklet.pages.length;
         const page = booklet.pages[idx];
         const pts = hi ? page.pHi : page.pEn;
+        const imgUrl = getSuppliedGraphic(slug, idx, lang);
 
         document.getElementById('bookletTitle').textContent = hi ? booklet.titleHi : booklet.titleEn;
         document.getElementById('pageCounter').textContent = (idx + 1) + ' / ' + total;
         document.getElementById('progressFill').style.width = ((idx + 1) / total * 100) + '%';
         document.getElementById('slideTitle').textContent = hi ? page.tHi : page.tEn;
-        document.getElementById('docSpeech').textContent = pts[0] || '';
-        document.getElementById('slideTiles').innerHTML = pts.slice(1).map((pt, i) => `
-          <div class="bk-tile c${i % 3}">
-            <span class="bk-tile-num">${i + 1}</span>
-            <span>${shell.escapeHtml(pt)}</span>
-          </div>
-        `).join('');
+
+        const visualSlot = document.getElementById('visualSlot');
+        if (imgUrl) {
+          visualSlot.innerHTML = `
+            <div class="bk-hero-img-wrap" id="bkZoomWrap" title="${hi ? 'बड़ा देखने के लिए टैप करें' : 'Tap to zoom'}">
+              <img class="bk-hero-img" src="${imgUrl}" alt="${shell.escapeHtml(hi ? page.tHi : page.tEn)}" />
+              <span class="bk-zoom-hint">🔍 ${hi ? 'ज़ूम' : 'Zoom'}</span>
+            </div>
+          `;
+          document.getElementById('bkZoomWrap').onclick = () => {
+            lbImg.src = imgUrl;
+            lbImg.alt = hi ? page.tHi : page.tEn;
+            lb.classList.add('open');
+          };
+          document.getElementById('slideTiles').innerHTML = pts.map((pt, i) => `
+            <div class="bk-tile c${i % 3}">
+              <span class="bk-tile-num">${i + 1}</span>
+              <span>${shell.escapeHtml(pt)}</span>
+            </div>
+          `).join('');
+        } else {
+          visualSlot.innerHTML = `
+            <div class="bk-doc-row">
+              <img class="bk-doc-img" src="./assets/img/female-doctor.jpg" alt="Doctor guide" width="88" height="88" />
+              <div class="bk-bubble">${shell.escapeHtml(pts[0] || '')}</div>
+            </div>
+          `;
+          document.getElementById('slideTiles').innerHTML = pts.slice(1).map((pt, i) => `
+            <div class="bk-tile c${i % 3}">
+              <span class="bk-tile-num">${i + 1}</span>
+              <span>${shell.escapeHtml(pt)}</span>
+            </div>
+          `).join('');
+        }
+
         document.getElementById('reviewFlag').textContent = hi
           ? 'दिल कुमार की सलाह: यह शैक्षिक जानकारी है — अपना व्यक्तिगत लक्ष्य हमेशा डॉक्टर से पूछें।'
           : 'Dil Kumar’s Tip: This is educational guidance — confirm your personal targets with your doctor.';
 
         document.getElementById('bkDots').innerHTML = Array.from({ length: total }).map((_, i) =>
-          `<span class="bk-dot ${i === idx ? 'active' : ''}"></span>`
+          `<button class="bk-dot ${i === idx ? 'active' : ''}" type="button" data-p="${i}" aria-label="Page ${i + 1}"></button>`
         ).join('');
+        document.querySelectorAll('.bk-dot').forEach((d) => {
+          d.onclick = () => { idx = Number(d.dataset.p); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        });
 
         document.getElementById('homeNavBtn').href = './index.html?lang=' + lang;
         document.getElementById('homeNavBtn').textContent = hi ? '🏠 होम' : '🏠 Home';
