@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#00646B" />
+  <title>और • More — Dil Ka Doctor® 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <!-- About Dr. Himanshu Parashar (lives in More, not dominant on Home) -->
+    <section class="dkd-card dkd-card-teal">
+      <div style="display:flex;gap:12px;align-items:center;">
+        <div class="dkd-mascot-wrap" style="width:64px;height:64px;border-radius:18px;">
+          <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="56" height="56" />
+        </div>
+        <div style="min-width:0;">
+          <div class="dkd-badge" style="margin-bottom:4px;">About the Cardiologist</div>
+          <h2 style="margin:0;color:var(--dkd-teal);" id="docName">Dr. Himanshu Parashar</h2>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--dkd-ink);" id="docCred">MBBS, MD (Medicine), DrNB (Cardiology)</div>
+          <div class="dkd-muted" style="font-size:0.76rem;" id="docTitle">Sr. Consultant &amp; Interventional Cardiologist</div>
+          <div class="dkd-muted" style="font-size:0.76rem;margin-top:2px;" id="docHosp">Gajraj Hospital, managed by Syros Healthcare</div>
+        </div>
+      </div>
+      <div class="dkd-btn-row" style="margin-top:12px;">
+        <button class="dkd-btn dkd-btn-wa dkd-btn-sm" id="moreBookBtn" type="button">💬 Book Appointment</button>
+        <a class="dkd-btn dkd-btn-outline dkd-btn-sm" id="docWebLink" href="https://drhimanshucardiocare.in/" target="_blank" rel="noopener noreferrer">🌐 Website</a>
+      </div>
+    </section>
+
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="resHeading">Tools, Resources &amp; Downloads</h2>
+      </div>
+      <div class="dkd-list-grid">
+        <a class="dkd-row-link" id="lTracker" href="./tracker.html">
+          <div class="dkd-row-ico bg-mint">📊</div>
+          <div class="dkd-row-body"><div class="dkd-row-title">Daily BP / Sugar Tracker</div><div class="dkd-row-sub">Log, Print/PDF &amp; CSV export</div></div>
+          <span class="dkd-row-chev">›</span>
+        </a>
+        <a class="dkd-row-link" id="lCheck" href="./check.html">
+          <div class="dkd-row-ico bg-sky">🧮</div>
+          <div class="dkd-row-body"><div class="dkd-row-title">Heart Risk Check &amp; Calculators</div><div class="dkd-row-sub">3-step screening + OPD checklist</div></div>
+          <span class="dkd-row-chev">›</span>
+        </a>
+        <a class="dkd-row-link" id="lCare" href="./care.html">
+          <div class="dkd-row-ico bg-sand">📅</div>
+          <div class="dkd-row-body"><div class="dkd-row-title">Post-PTCA Milestone Calculator</div><div class="dkd-row-sub">Recovery dates &amp; .ics calendar export</div></div>
+          <span class="dkd-row-chev">›</span>
+        </a>
+        <a class="dkd-row-link" id="lInstall" href="./install.html">
+          <div class="dkd-row-ico bg-teal">📲</div>
+          <div class="dkd-row-body"><div class="dkd-row-title">Install App Guide</div><div class="dkd-row-sub">Android &amp; iPhone Add to Home Screen</div></div>
+          <span class="dkd-row-chev">›</span>
+        </a>
+        <a class="dkd-row-link" id="lQr" href="./qr.html">
+          <div class="dkd-row-ico bg-amber">🖨️</div>
+          <div class="dkd-row-body"><div class="dkd-row-title">Downloads &amp; Clinic QR Posters</div><div class="dkd-row-sub">Printable QR codes for waiting room</div></div>
+          <span class="dkd-row-chev">›</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="setHeading">App Settings &amp; Privacy</h2>
+      </div>
+      <div class="dkd-card">
+        <div class="dkd-btn-row">
+          <button class="dkd-btn dkd-btn-outline dkd-btn-sm" id="setLangBtn" type="button">Switch Language (HI / EN)</button>
+          <button class="dkd-btn dkd-btn-outline dkd-btn-sm" id="setOnboardBtn" type="button">Replay Onboarding</button>
+          <button class="dkd-btn dkd-btn-wa dkd-btn-sm" id="shareAppBtn" type="button">📤 Share Dil Ka Doctor</button>
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--dkd-line);">
+          <div style="font-size:0.86rem;font-weight:800;color:var(--dkd-berry);" id="privTitle">Local Data Controls</div>
+          <p class="dkd-muted" id="privDesc" style="margin:4px 0 8px;">Your tracker logs, reminders, and notes stay only on this device. No central patient database is used.</p>
+          <button class="dkd-btn dkd-btn-berry dkd-btn-sm" id="clearDataBtn" type="button">🗑️ Delete All Local Data</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dkd-section">
+      <div class="dkd-card dkd-card-sand">
+        <h3>About Dil Ka Doctor® 2.0</h3>
+        <p class="dkd-muted" id="aboutTxt">Aapke Dil Ki Sehat Ka Saathi. Offline-first educational PWA for OPD and post-discharge cardiac patients. Version 2.0.0</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/search-index.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const cfg = window.DKD_CONFIG;
+      const store = window.DKD_STORAGE;
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'more', showBack: true });
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('docName').textContent = cfg.doctor.name;
+        document.getElementById('docCred').textContent = cfg.doctor.credentials;
+        document.getElementById('docTitle').textContent = cfg.doctor.title;
+        document.getElementById('docHosp').textContent = cfg.doctor.hospital;
+        document.getElementById('docWebLink').href = cfg.doctor.website;
+        ['lTracker', 'lCheck', 'lCare', 'lInstall', 'lQr'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = el.getAttribute('href').split('?')[0] + '?lang=' + lang;
+        });
+        document.getElementById('resHeading').textContent = hi ? 'टूल्स, संसाधन और डाउनलोड' : 'Tools, Resources & Downloads';
+        document.getElementById('setHeading').textContent = hi ? 'ऐप सेटिंग्स और प्राइवेसी' : 'App Settings & Privacy';
+        document.getElementById('privTitle').textContent = hi ? 'लोकल डेटा नियंत्रण' : 'Local Data Controls';
+        document.getElementById('privDesc').textContent = hi
+          ? 'आपका सारा ट्रैकर, रिमाइंडर और नोट्स डेटा केवल इसी फ़ोन में सेव रहता है। कोई सेंट्रल मरीज़ डेटाबेस नहीं है।'
+          : 'Your tracker logs, reminders, and notes stay only on this device. No central patient database is used.';
+        document.getElementById('clearDataBtn').textContent = hi ? '🗑️ सारा लोकल डेटा डिलीट करें' : '🗑️ Delete All Local Data';
+      }
+
+      document.getElementById('moreBookBtn').onclick = shell.openAppointment;
+      document.getElementById('setLangBtn').onclick = shell.toggleLang;
+      document.getElementById('setOnboardBtn').onclick = () => {
+        store.remove(store.KEYS.ONBOARD);
+        window.location.href = './index.html?lang=' + shell.getLang();
+      };
+      document.getElementById('shareAppBtn').onclick = () => {
+        const msg = 'Dil Ka Doctor® — Aapke Dil Ki Sehat Ka Saathi: ' + cfg.liveUrl;
+        if (navigator.share) {
+          navigator.share({ title: cfg.appName, text: msg, url: cfg.liveUrl }).catch(() => {});
+        } else {
+          window.open(cfg.buildWhatsAppUrl(msg, false), '_blank', 'noopener,noreferrer');
+        }
+      };
+      document.getElementById('clearDataBtn').onclick = () => {
+        const hi = shell.getLang() === 'hi';
+        shell.confirmDialog({
+          title: hi ? 'सारा लोकल डेटा हटाएँ?' : 'Delete All Local Data?',
+          message: hi
+            ? 'इससे आपके ट्रैकर लॉग, रिमाइंडर, नोट्स और सेव प्राथमिकताएँ इस फ़ोन से हमेशा के लिए हट जाएँगी।'
+            : 'This will permanently delete your tracker logs, reminders, notes, and preferences from this device.',
+          confirmText: hi ? 'हाँ, डिलीट करें' : 'Delete All',
+          onConfirm: () => {
+            store.deleteAllLocalData();
+            shell.showToast(hi ? 'सारा लोकल डेटा हटा दिया गया' : 'All local data deleted');
+          }
+        });
+      };
+
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>

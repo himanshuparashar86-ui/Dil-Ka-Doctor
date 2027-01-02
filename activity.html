@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#00646B" />
+  <title>मेरी एक्टिविटी • My Activity — Dil Ka Doctor® 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-hero">
+      <div class="dkd-hero-copy">
+        <span class="dkd-hero-kicker">MERI ACTIVITY</span>
+        <h1 id="pageTitle">Meri Activity &amp; Lifestyle</h1>
+        <p id="pageSub">Surakshit walking, cardiac rehab, stress management aur achhi neend.</p>
+      </div>
+      <div class="dkd-mascot-wrap">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="76" height="76" />
+      </div>
+    </section>
+
+    <div class="dkd-review-note" style="margin-top:14px;">
+      <span>⚠️</span>
+      <span id="actSafety">यह सामान्य शिक्षा है — व्यक्तिगत एक्सरसाइज प्रिस्क्रिप्शन नहीं। सीने में दर्द, चक्कर, बहुत साँस फूलना, या डॉक्टर की मनाही होने पर एक्सरसाइज न करें।</span>
+    </div>
+
+    <section class="dkd-section" id="actCards"></section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/search-index.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'home', showBack: true });
+
+      const ITEMS = [
+        { ico: '🚶', cls: 'bg-mint', tHi: 'टहलना (Walking)', tEn: 'Walking', bHi: 'समतल रास्ते पर हल्की गति से शुरुआत करें। यदि बात करने में साँस फूले तो रुककर आराम करें। डिस्चार्ज के बाद चलने की अवधि अपने डॉक्टर से पूछकर बढ़ाएँ।', bEn: 'Start gently on flat ground. Use the “talk test” — slow down or stop if breathless. Progress duration only as cleared by your cardiologist.' },
+        { ico: '🧘', cls: 'bg-teal', tHi: 'हल्के घरेलू व्यायाम', tEn: 'Home Exercise & Stretching', bHi: 'अचानक भारी वज़न उठाने या झटके वाले व्यायाम से बचें, खासकर स्टेंट या सर्जरी के शुरुआती हफ़्तों में।', bEn: 'Avoid sudden heavy lifting or straining, especially during the early weeks after a cardiac procedure.' },
+        { ico: '❤️‍🩹', cls: 'bg-sky', tHi: 'कार्डियक रिहैबिलिटेशन', tEn: 'Cardiac Rehabilitation', bHi: 'हार्ट अटैक, स्टेंट या हार्ट फ़ेल्योर के बाद निगरानी में किया जाने वाला रिहैब प्रोग्राम दिल की ताकत और आत्मविश्वास बढ़ाने में मदद करता है।', bEn: 'Supervised cardiac rehab helps rebuild stamina safely and lowers future cardiac risk after heart attack, stent, or heart failure.' },
+        { ico: '😌', cls: 'bg-sand', tHi: 'तनाव प्रबंधन (Stress)', tEn: 'Stress Management', bHi: 'गहरी साँस (breathing exercises), परिवार के साथ समय और शांत दिनचर्या दिल की सेहत को बेहतर बनाते हैं।', bEn: 'Calm breathing, relaxation habits, and supportive routines help reduce daily stress on the heart.' },
+        { ico: '😴', cls: 'bg-amber', tHi: 'नींद और दिनचर्या', tEn: 'Sleep & Daily Routine', bHi: 'रोज़ एक समय पर सोने की कोशिश करें। यदि बहुत ज़्यादा खर्राटे या रात में साँस रुकने की समस्या हो तो डॉक्टर से बात करें।', bEn: 'Aim for a consistent sleep schedule. Mention loud snoring or pauses in breathing during sleep to your doctor.' }
+      ];
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('pageTitle').textContent = hi ? 'Meri Activity & Lifestyle' : 'My Activity & Lifestyle';
+        document.getElementById('pageSub').textContent = hi
+          ? 'Surakshit walking, cardiac rehab, stress management aur achhi neend.'
+          : 'Safe walking, cardiac rehab, stress management and sleep habits.';
+        document.getElementById('actSafety').textContent = hi
+          ? 'यह सामान्य शिक्षा है — व्यक्तिगत एक्सरसाइज प्रिस्क्रिप्शन नहीं। सीने में दर्द, चक्कर, बहुत साँस फूलना, या डॉक्टर की मनाही होने पर एक्सरसाइज न करें।'
+          : 'General education only — not an individualised exercise prescription. Do not exercise with unstable symptoms or against clinician restrictions.';
+
+        document.getElementById('actCards').innerHTML = ITEMS.map((it) => `
+          <div class="dkd-card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+              <div class="dkd-row-ico ${it.cls}" style="width:40px;height:40px;">${it.ico}</div>
+              <h3 style="margin:0;">${shell.escapeHtml(hi ? it.tHi : it.tEn)}</h3>
+            </div>
+            <p>${shell.escapeHtml(hi ? it.bHi : it.bEn)}</p>
+          </div>
+        `).join('');
+      }
+
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>

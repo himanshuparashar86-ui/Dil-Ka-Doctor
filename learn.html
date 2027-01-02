@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#00646B" />
+  <title>हार्ट स्कूल • Heart School — Dil Ka Doctor® 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-hero dkd-hero-berry">
+      <div class="dkd-hero-copy">
+        <span class="dkd-hero-kicker">HEART SCHOOL</span>
+        <h1 id="pageTitle">Heart School — Seekhein</h1>
+        <p id="pageSub">Bimariyan, Stent, Pacemaker, Dhadkan aur Jaanchon ki saral Hindi/English samajh.</p>
+      </div>
+      <div class="dkd-mascot-wrap">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="76" height="76" />
+      </div>
+    </section>
+
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="featHeading">Dil Ki Baatein (Featured Booklet)</h2>
+      </div>
+      <a class="dkd-featured-article" id="bookLink" href="./book.html">
+        <div class="dkd-fa-badge">📖</div>
+        <div style="flex:1;min-width:0;">
+          <div class="dkd-badge dkd-badge-berry">8 Chapters • Interactive</div>
+          <div style="font-weight:800;font-size:0.95rem;margin-top:4px;" id="bookTitle">Dil Ki Baatein Booklet</div>
+          <div class="dkd-muted" id="bookSub">Artery simulator, Gas vs Heart Attack, 6 Myths, Indian Thali, Quiz &amp; CPR</div>
+        </div>
+        <span style="color:#9E2B39;font-weight:800;">›</span>
+      </a>
+    </section>
+
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="topicsHeading">Topics</h2>
+      </div>
+      <div class="dkd-list-grid cols-2" id="topicGrid"></div>
+    </section>
+
+    <section class="dkd-section" id="pacemaker">
+      <div class="dkd-card dkd-card-sand">
+        <h3 id="pmTitle">⚡ Pacemaker &amp; Cardiac Devices</h3>
+        <p id="pmText">पेसमेकर दिल की धीमी धड़कन को स्थिर रखने में मदद करता है। हमेशा अपना डिवाइस आईडी कार्ड साथ रखें, नियमित बैटरी चेक-अप करवाएँ, और MRI या सर्जरी से पहले डॉक्टर को डिवाइस की जानकारी दें।</p>
+        <div class="dkd-badge dkd-badge-warn" style="margin-top:4px;">Draft — Pending Clinical Review</div>
+      </div>
+    </section>
+
+    <section class="dkd-section" id="rhythm">
+      <div class="dkd-card">
+        <h3 id="rhTitle">💓 Heart Rhythm (Palpitations, AF, Bradycardia)</h3>
+        <p id="rhText">तेज़, अनियमित या बहुत धीमी धड़कन (जैसे AF या Bradycardia) के कई कारण हो सकते हैं। यदि धड़कन के साथ चक्कर, बेहोशी, साँस फूलना या सीने में दर्द हो तो तुरंत आपातकाल (112) में जाएँ।</p>
+        <div class="dkd-btn-row" style="margin-top:8px;">
+          <a class="dkd-btn dkd-btn-berry dkd-btn-sm" id="rhEmerg" href="./emergency.html">🚨 Warning Signs</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dkd-section" id="investigations">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="invHeading">Investigations Guide</h2>
+      </div>
+      <div id="invList"></div>
+    </section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/search-index.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'learn', showBack: true });
+
+      const TESTS = [
+        { name: 'ECG', hi: 'दिल की विद्युत गतिविधि (धड़कन) का तेज़ और दर्द-रहित टेस्ट।', en: 'Quick, painless test checking the heart’s electrical rhythm.' },
+        { name: 'Echo (Echocardiogram)', hi: 'अल्ट्रासाउंड द्वारा दिल के पंप (EF) और वाल्व की जाँच।', en: 'Ultrasound scan to evaluate heart pumping strength (EF) and valves.' },
+        { name: 'TMT (Treadmill Test)', hi: 'चलते समय दिल पर तनाव पड़ने पर ECG में बदलाव देखता है।', en: 'Exercise ECG test assessing heart response under controlled exertion.' },
+        { name: 'Holter Monitor', hi: '24–48 घंटे की लगातार धड़कन रिकॉर्डिंग के लिए छोटा पोर्टेबल उपकरण।', en: 'Portable 24–48 hr monitor recording continuous heart rhythm.' },
+        { name: 'Coronary Angiography', hi: 'डाई और X-ray द्वारा दिल की नसों में रुकावट देखने की जाँच।', en: 'Dye-based imaging test to visualize blockages inside coronary arteries.' }
+      ];
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('pageTitle').textContent = hi ? 'Heart School — Seekhein' : 'Heart School — Learn';
+        document.getElementById('pageSub').textContent = hi
+          ? 'Bimariyan, Stent, Pacemaker, Dhadkan aur Jaanchon ki saral Hindi/English samajh.'
+          : 'Simple guides on heart diseases, stents, pacemakers, rhythms and tests.';
+        document.getElementById('bookLink').href = './book.html?lang=' + lang;
+        document.getElementById('rhEmerg').href = './emergency.html?lang=' + lang;
+        document.getElementById('topicsHeading').textContent = hi ? 'मुख्य विषय' : 'Core Topics';
+        document.getElementById('invHeading').textContent = hi ? 'दिल की जाँचों की जानकारी' : 'Investigations Guide';
+
+        document.getElementById('pmText').textContent = hi
+          ? 'पेसमेकर दिल की धीमी धड़कन को स्थिर रखने में मदद करता है। हमेशा अपना डिवाइस आईडी कार्ड साथ रखें, नियमित बैटरी चेक-अप करवाएँ, और MRI या सर्जरी से पहले डॉक्टर को डिवाइस की जानकारी दें।'
+          : 'A pacemaker helps stabilize a slow heart rhythm. Always carry your device ID card, attend regular device checks, and inform doctors before MRI scans or surgery.';
+
+        document.getElementById('rhText').textContent = hi
+          ? 'तेज़, अनियमित या बहुत धीमी धड़कन (जैसे AF या Bradycardia) के कई कारण हो सकते हैं। यदि धड़कन के साथ चक्कर, बेहोशी, साँस फूलना या सीने में दर्द हो तो तुरंत आपातकाल (112) में जाएँ।'
+          : 'Fast, irregular, or slow rhythms (e.g. AF, bradycardia) have multiple causes. Seek urgent care (112) if palpitations occur with dizziness, fainting, chest pain, or breathlessness.';
+
+        const topics = [
+          { href: './book.html', ico: '❤️', cls: 'bg-rose', t: hi ? 'CAD & Heart Attack' : 'CAD & Heart Attack', s: hi ? 'ब्लॉकेज और लक्षण' : 'Blockage & symptoms' },
+          { href: './care.html', ico: '🫀', cls: 'bg-teal', t: hi ? 'Stent / Angioplasty' : 'Stent / Angioplasty', s: hi ? 'प्रोसीज़र और देखभाल' : 'Before, after & care' },
+          { href: './hf.html', ico: '💧', cls: 'bg-sky', t: hi ? 'Heart Failure' : 'Heart Failure', s: hi ? 'लक्षण, वज़न व GDMT' : 'Weight, zones & GDMT' },
+          { href: './bp.html', ico: '🩺', cls: 'bg-mint', t: hi ? 'Hypertension (BP)' : 'Hypertension (BP)', s: hi ? 'नियंत्रण व रोकथाम' : 'Control & prevention' },
+          { href: './diet.html', ico: '🥑', cls: 'bg-amber', t: hi ? 'Dyslipidaemia' : 'Cholesterol Guide', s: hi ? 'डाइट व लाइफस्टाइल' : 'Diet & lifestyle' },
+          { href: './check.html', ico: '✅', cls: 'bg-sand', t: hi ? 'Heart Risk Check' : 'Heart Risk Check', s: hi ? '3-स्टेप जाँच' : '3-step risk check' }
+        ];
+        document.getElementById('topicGrid').innerHTML = topics.map((t) => `
+          <a class="dkd-row-link" href="${t.href}?lang=${lang}">
+            <div class="dkd-row-ico ${t.cls}">${t.ico}</div>
+            <div class="dkd-row-body">
+              <div class="dkd-row-title">${shell.escapeHtml(t.t)}</div>
+              <div class="dkd-row-sub">${shell.escapeHtml(t.s)}</div>
+            </div>
+            <span class="dkd-row-chev">›</span>
+          </a>
+        `).join('');
+
+        document.getElementById('invList').innerHTML = TESTS.map((x) => `
+          <div class="dkd-card" style="padding:12px 14px;">
+            <div style="font-weight:800;color:var(--dkd-teal);font-size:0.94rem;">🔬 ${shell.escapeHtml(x.name)}</div>
+            <p style="margin-top:4px;font-size:0.86rem;">${shell.escapeHtml(hi ? x.hi : x.en)}</p>
+          </div>
+        `).join('');
+      }
+
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>

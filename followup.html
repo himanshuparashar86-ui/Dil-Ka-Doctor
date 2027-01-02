@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#00646B" />
+  <title>मेरी फ़ॉलो-अप • Follow-up — Dil Ka Doctor® 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-hero">
+      <div class="dkd-hero-copy">
+        <span class="dkd-hero-kicker">FOLLOW-UP</span>
+        <h1 id="pageTitle">Meri Follow-up</h1>
+        <p id="pageSub">Agli visit ki taiyari, zaroori jaanch aur local notes.</p>
+      </div>
+      <div class="dkd-mascot-wrap">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="76" height="76" />
+      </div>
+    </section>
+
+    <div class="dkd-review-note" style="margin-top:14px;">
+      <span>ℹ️</span>
+      <span id="fuNotice">यह ऐप अस्पताल के लाइव अपॉइंटमेंट सिस्टम से जुड़ा नहीं है। समय की पुष्टि हमेशा रिसेप्शन (WhatsApp) द्वारा मैन्युअल रूप से की जाती है।</span>
+    </div>
+
+    <section class="dkd-section">
+      <button class="dkd-btn dkd-btn-wa dkd-btn-block" id="fuBookBtn" type="button">💬 Appointment Request (WhatsApp)</button>
+    </section>
+
+    <!-- Visit Checklist -->
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="chkHeading">Follow-up Visit Checklist</h2>
+      </div>
+      <div id="fuChecklist"></div>
+    </section>
+
+    <!-- Optional Local Notes -->
+    <section class="dkd-section">
+      <div class="dkd-card">
+        <h3 id="notesHeading">Mere Local Notes (Doctor Se Poochhne Ke Sawal)</h3>
+        <p class="dkd-muted" id="notesSub">Sirf aapke phone mein save hota hai — kahin upload nahi hota.</p>
+        <textarea class="dkd-textarea" id="fuNotes" rows="4" placeholder="e.g. Subah ki dawai ke baad halki chakar..."></textarea>
+        <div class="dkd-btn-row" style="margin-top:10px;">
+          <button class="dkd-btn dkd-btn-teal dkd-btn-sm" id="saveNotesBtn" type="button">Save Notes</button>
+          <a class="dkd-btn dkd-btn-outline dkd-btn-sm" id="fuTrackerLink" href="./tracker.html">📊 Open BP/Sugar Tracker</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Common Investigations -->
+    <section class="dkd-section">
+      <div class="dkd-card dkd-card-teal">
+        <h3 id="invTitle">Common Follow-up Tests</h3>
+        <p id="invBody">ब्लड टेस्ट (Lipid, HbA1c, KFT/Electrolytes), Echo, TMT, और Holter की तैयारी के बारे में हार्ट स्कूल में विस्तार से पढ़ें।</p>
+        <a class="dkd-btn dkd-btn-outline dkd-btn-sm" id="fuLearnLink" href="./learn.html#investigations">🔬 Read Test Guide</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/search-index.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const store = window.DKD_STORAGE;
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'home', showBack: true });
+
+      const ITEMS = [
+        { k: 'rx', hi: 'पिछली सभी पर्चियाँ और डिस्चार्ज समरी साथ रखें।', en: 'Bring previous prescriptions and discharge summary.' },
+        { k: 'meds', hi: 'सारी चल रही दवाइयों के पत्ते/फ़ोटो साथ रखें।', en: 'Bring all current medicine strips or clear photos.' },
+        { k: 'labs', hi: 'ताज़ा ब्लड टेस्ट, ECG और Echo रिपोर्ट साथ लाएँ।', en: 'Bring recent blood tests, ECG, and Echo reports.' },
+        { k: 'log', hi: 'घर के BP / शुगर / वज़न का लॉग दिखाएँ।', en: 'Bring your home BP, sugar, or weight log.' },
+        { k: 'qs', hi: 'कोई नए लक्षण या साइड-इफेक्ट लिखकर लाएँ।', en: 'Write down any new symptoms or side effects.' }
+      ];
+
+      function renderChecklist() {
+        const hi = shell.getLang() === 'hi';
+        const state = store.get(store.KEYS.FOLLOWUP_CHK, {});
+        const box = document.getElementById('fuChecklist');
+        box.innerHTML = ITEMS.map((it) => {
+          const checked = Boolean(state[it.k]);
+          return `<label class="dkd-check-item ${checked ? 'done' : ''}">
+            <input type="checkbox" data-k="${it.k}" ${checked ? 'checked' : ''} />
+            <span>${shell.escapeHtml(hi ? it.hi : it.en)}</span>
+          </label>`;
+        }).join('');
+        box.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.onchange = () => {
+            const cur = store.get(store.KEYS.FOLLOWUP_CHK, {});
+            cur[cb.dataset.k] = cb.checked;
+            store.set(store.KEYS.FOLLOWUP_CHK, cur);
+            cb.closest('.dkd-check-item').classList.toggle('done', cb.checked);
+          };
+        });
+      }
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('pageTitle').textContent = hi ? 'Meri Follow-up' : 'My Follow-up';
+        document.getElementById('pageSub').textContent = hi
+          ? 'Agli visit ki taiyari, zaroori jaanch aur local notes.'
+          : 'Next visit checklist, test education and private local notes.';
+        document.getElementById('chkHeading').textContent = hi ? 'फ़ॉलो-अप विज़िट चेकलिस्ट' : 'Follow-up Visit Checklist';
+        document.getElementById('notesHeading').textContent = hi ? 'मेरे लोकल नोट्स (डॉक्टर से पूछने के सवाल)' : 'Private Local Notes (Questions for Doctor)';
+        document.getElementById('notesSub').textContent = hi ? 'सिर्फ आपके फ़ोन में सेव होता है — कहीं अपलोड नहीं होता।' : 'Stored only on your device — never uploaded.';
+        document.getElementById('saveNotesBtn').textContent = hi ? 'नोट्स सेव करें' : 'Save Notes';
+        document.getElementById('fuTrackerLink').href = './tracker.html?lang=' + lang;
+        document.getElementById('fuLearnLink').href = './learn.html?lang=' + lang + '#investigations';
+        renderChecklist();
+      }
+
+      const notesEl = document.getElementById('fuNotes');
+      notesEl.value = store.get(store.KEYS.FOLLOWUP_NOTES, '');
+      document.getElementById('saveNotesBtn').onclick = () => {
+        store.set(store.KEYS.FOLLOWUP_NOTES, notesEl.value);
+        shell.showToast(shell.getLang() === 'hi' ? 'नोट्स सेव हो गए' : 'Notes saved locally');
+      };
+      document.getElementById('fuBookBtn').onclick = shell.openAppointment;
+
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>

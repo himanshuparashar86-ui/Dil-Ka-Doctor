@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#00646B" />
+  <title>मेरी डाइट • My Diet — Dil Ka Doctor® 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-hero">
+      <div class="dkd-hero-copy">
+        <span class="dkd-hero-kicker">MERI DIET</span>
+        <h1 id="pageTitle">Meri Diet — Indian Meal Charts</h1>
+        <p id="pageSub">7-din ke saral ghar ke khaane ke vikalp — Veg aur Non-Veg dono.</p>
+      </div>
+      <div class="dkd-mascot-wrap">
+        <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="76" height="76" />
+      </div>
+    </section>
+
+    <div class="dkd-review-note" style="margin-top:14px;">
+      <span>⚠️</span>
+      <span id="dietDisclaimer"><strong>Draft — Clinical Review Required:</strong> ये सामान्य शैक्षिक उदाहरण हैं। CKD या Heart Failure में पोटैशियम, फॉस्फेट, प्रोटीन, सोडियम या पानी की मात्रा हमेशा अपने डॉक्टर/डाइटीशियन से व्यक्तिगत रूप से तय करवाएँ।</span>
+    </div>
+
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="catHeading">Diet Topics</h2>
+      </div>
+      <div class="dkd-chips" id="catChips"></div>
+      <div class="dkd-card dkd-card-sand" id="catNoteCard" style="margin-top:12px;">
+        <h3 id="catNoteTitle">Daily Heart Diet</h3>
+        <p id="catNoteBody"></p>
+      </div>
+    </section>
+
+    <section class="dkd-section">
+      <div class="dkd-section-head">
+        <h2 class="dkd-section-title" id="chartHeading">7-Day Indian Meal Chart</h2>
+        <button class="dkd-btn dkd-btn-outline dkd-btn-sm no-print" type="button" onclick="window.print()">🖨️ Print / PDF</button>
+      </div>
+      <div class="dkd-tabs no-print" style="margin-bottom:12px;">
+        <button class="dkd-tab active" id="tabVeg" type="button">Vegetarian</button>
+        <button class="dkd-tab" id="tabNonVeg" type="button">Non-Vegetarian</button>
+      </div>
+      <div id="mealChartBox"></div>
+    </section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/search-index.js"></script>
+  <script src="./content/diet-charts.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'home', showBack: true });
+
+      let activeCat = 'daily';
+      let activeType = 'veg';
+
+      function renderCats() {
+        const hi = shell.getLang() === 'hi';
+        const cats = window.DKD_DIET_CATEGORIES || [];
+        const notes = window.DKD_DIET_NOTES || {};
+        const box = document.getElementById('catChips');
+        box.innerHTML = cats.map((c) => `
+          <button class="dkd-chip ${c.id === activeCat ? 'active' : ''}" type="button" data-cat="${c.id}">
+            ${c.icon} ${shell.escapeHtml(hi ? c.labelHi : c.labelEn)}
+          </button>
+        `).join('');
+        box.querySelectorAll('.dkd-chip').forEach((btn) => {
+          btn.onclick = () => {
+            activeCat = btn.dataset.cat;
+            renderCats();
+          };
+        });
+        const curCat = cats.find((c) => c.id === activeCat) || cats[0];
+        const curNote = notes[activeCat] || { hi: '', en: '' };
+        const card = document.getElementById('catNoteCard');
+        card.className = 'dkd-card ' + ((activeCat === 'hf' || activeCat === 'ckd') ? 'dkd-card-warn' : 'dkd-card-sand');
+        document.getElementById('catNoteTitle').textContent = (curCat ? curCat.icon + ' ' + (hi ? curCat.labelHi : curCat.labelEn) : '');
+        document.getElementById('catNoteBody').textContent = hi ? curNote.hi : curNote.en;
+      }
+
+      function renderChart() {
+        const hi = shell.getLang() === 'hi';
+        const days = (window.DKD_WEEKLY_CHART && window.DKD_WEEKLY_CHART[activeType]) || [];
+        const labels = hi
+          ? { b: 'नाश्ता', mm: 'मिड-मॉर्निंग', l: 'दोपहर का भोजन', e: 'शाम का स्नैक', d: 'रात का भोजन' }
+          : { b: 'Breakfast', mm: 'Mid-Morning', l: 'Lunch', e: 'Evening Snack', d: 'Dinner' };
+
+        document.getElementById('mealChartBox').innerHTML = days.map((d) => `
+          <div class="dkd-meal-day">
+            <h3>${shell.escapeHtml(hi ? d.dayHi : d.dayEn)}</h3>
+            <div class="dkd-meal-row"><div class="dkd-meal-slot">${labels.b}</div><div>${shell.escapeHtml(d.b)}</div></div>
+            <div class="dkd-meal-row"><div class="dkd-meal-slot">${labels.mm}</div><div>${shell.escapeHtml(d.mm)}</div></div>
+            <div class="dkd-meal-row"><div class="dkd-meal-slot">${labels.l}</div><div>${shell.escapeHtml(d.l)}</div></div>
+            <div class="dkd-meal-row"><div class="dkd-meal-slot">${labels.e}</div><div>${shell.escapeHtml(d.e)}</div></div>
+            <div class="dkd-meal-row"><div class="dkd-meal-slot">${labels.d}</div><div>${shell.escapeHtml(d.d)}</div></div>
+          </div>
+        `).join('');
+      }
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('pageTitle').textContent = hi ? 'Meri Diet — Indian Meal Charts' : 'My Diet — Indian Meal Charts';
+        document.getElementById('pageSub').textContent = hi
+          ? '7-din ke saral ghar ke khaane ke vikalp — Veg aur Non-Veg dono.'
+          : 'Sample 7-day Indian heart-friendly meal options (Veg & Non-Veg).';
+        document.getElementById('catHeading').textContent = hi ? 'डाइट विषय चुनें' : 'Choose Diet Topic';
+        document.getElementById('chartHeading').textContent = hi ? '7-दिन का भारतीय मील चार्ट' : '7-Day Indian Meal Chart';
+        renderCats();
+        renderChart();
+      }
+
+      document.getElementById('tabVeg').onclick = () => {
+        activeType = 'veg';
+        document.getElementById('tabVeg').classList.add('active');
+        document.getElementById('tabNonVeg').classList.remove('active');
+        renderChart();
+      };
+      document.getElementById('tabNonVeg').onclick = () => {
+        activeType = 'nonveg';
+        document.getElementById('tabNonVeg').classList.add('active');
+        document.getElementById('tabVeg').classList.remove('active');
+        renderChart();
+      };
+
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>

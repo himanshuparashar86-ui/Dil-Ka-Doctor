@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#9E2B39" />
+  <title>चेतावनी के संकेत • Emergency (112) — Dil Ka Doctor® 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/design-system.css" />
+</head>
+<body>
+  <main class="dkd-main">
+    <section class="dkd-warning-banner" role="alert">
+      <div class="dkd-badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:8px;">🚨 EMERGENCY GUIDANCE</div>
+      <h2 id="emTitle">Kab Turant Doctor Se Milen?</h2>
+      <p id="emMsg">In symptoms ke hone par app par appointment ka intezaar na karein. Turant emergency medical help lein.</p>
+      <div class="dkd-btn-row">
+        <a class="dkd-btn dkd-btn-white" href="tel:112" style="flex:1;min-width:130px;">📞 Call 112 (Emergency)</a>
+        <a class="dkd-btn" href="tel:108" style="flex:1;min-width:130px;background:rgba(255,255,255,0.2);color:#fff;border:1.5px solid #fff;">🚑 Call 108 (Ambulance)</a>
+      </div>
+    </section>
+
+    <section class="dkd-section" id="flagList"></section>
+
+    <section class="dkd-section">
+      <div class="dkd-card dkd-card-sand">
+        <h3 id="nonEmTitle">Routine Appointment Is Separate</h3>
+        <p id="nonEmText">आपातकालीन लक्षण न हों तभी नियमित OPD या WhatsApp अपॉइंटमेंट अनुरोध का उपयोग करें।</p>
+        <button class="dkd-btn dkd-btn-outline dkd-btn-sm" id="emApptBtn" type="button">Request Routine Appointment</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/search-index.js"></script>
+  <script src="./assets/js/app-shell.js"></script>
+  <script>
+    (function () {
+      const shell = window.DKD_SHELL;
+      shell.init({ activeTab: 'home', showBack: true });
+
+      const FLAGS = [
+        { ico: '💔', tHi: 'नया या बढ़ता सीने में दर्द / भारीपन', tEn: 'New or Worsening Chest Pain', sHi: 'दबाव, जलन, या दर्द जो बाएँ हाथ, जबड़े, पीठ या कंधे में फैले, या पसीना आए।', sEn: 'Pressure, tightness, or pain spreading to arm, jaw, back, or with sweating.' },
+        { ico: '😮‍💨', tHi: 'तेज़ साँस फूलना', tEn: 'Severe Breathlessness', sHi: 'आराम से बैठने या लेटने पर भी अचानक साँस लेने में कठिनाई।', sEn: 'Sudden difficulty breathing even while resting or lying flat.' },
+        { ico: '😵', tHi: 'बेहोशी या चक्कर आकर गिरना', tEn: 'Fainting / Syncope', sHi: 'अचानक आँखों के आगे अंधेरा छाना या बेहोश हो जाना।', sEn: 'Sudden blackout, collapse, or near-fainting.' },
+        { ico: '⚡', tHi: 'चक्कर के साथ तेज़ या अनियमित धड़कन', tEn: 'Sudden Severe Palpitations with Dizziness', sHi: 'दिल बहुत तेज़ या रुक-रुक कर धड़के और साथ में कमज़ोरी/पसीना हो।', sEn: 'Racing or irregular heartbeat accompanied by dizziness or chest discomfort.' },
+        { ico: '🧠', tHi: 'स्ट्रोक के लक्षण (BE-FAST)', tEn: 'Stroke Symptoms (BE-FAST)', sHi: 'चेहरा टेढ़ा होना, हाथ-पैर में अचानक कमज़ोरी, बोलने में लड़खड़ाहट।', sEn: 'Face drooping, arm weakness, speech difficulty, sudden balance or vision loss.' },
+        { ico: '🩸', tHi: 'खून पतला करने की दवा पर बड़ी ब्लीडिंग', tEn: 'Significant Bleeding on Blood Thinners', sHi: 'काला मल, खून की उल्टी, पेशाब में खून, या लगातार न रुकने वाली ब्लीडिंग।', sEn: 'Black stools, vomiting blood, blood in urine, or uncontrolled bleeding.' }
+      ];
+
+      function render(lang) {
+        const hi = lang === 'hi';
+        document.getElementById('emTitle').textContent = hi ? 'Kab Turant Doctor Se Milen?' : 'When to Seek Emergency Care?';
+        document.getElementById('emMsg').textContent = 'In symptoms ke hone par app par appointment ka intezaar na karein. Turant emergency medical help lein.';
+        document.getElementById('nonEmTitle').textContent = hi ? 'नियमित अपॉइंटमेंट अलग है' : 'Routine Appointments Are Separate';
+        document.getElementById('nonEmText').textContent = hi
+          ? 'आपातकालीन लक्षण न हों तभी नियमित OPD या WhatsApp अपॉइंटमेंट अनुरोध का उपयोग करें।'
+          : 'Use routine WhatsApp appointment requests only when there are no urgent or emergency symptoms.';
+
+        document.getElementById('flagList').innerHTML = FLAGS.map((f) => `
+          <div class="dkd-card dkd-card-berry" style="padding:13px 14px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <div style="font-size:1.35rem;line-height:1;">${f.ico}</div>
+              <div>
+                <h3 style="margin:0;color:var(--dkd-berry);font-size:0.95rem;">${shell.escapeHtml(hi ? f.tHi : f.tEn)}</h3>
+                <p style="margin:4px 0 0;font-size:0.84rem;">${shell.escapeHtml(hi ? f.sHi : f.sEn)}</p>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('emApptBtn').onclick = shell.openAppointment;
+      shell.onLangChange(render);
+      render(shell.getLang());
+    })();
+  </script>
+</body>
+</html>
