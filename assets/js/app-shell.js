@@ -131,16 +131,78 @@
     ];
   }
 
+  function openSecondaryMenu() {
+    const hi = currentLang === 'hi';
+    let m = document.getElementById('dkdSecMenu');
+    if (m) m.remove();
+    m = document.createElement('div');
+    m.id = 'dkdSecMenu';
+    m.className = 'dkd-modal-backdrop open';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = `
+      <div class="dkd-modal" style="max-width:440px;">
+        <div class="dkd-modal-head">
+          <h2>${hi ? 'दिल का डॉक्टर® — मेन्यू' : 'Dil Ka Doctor® — Menu'}</h2>
+          <button class="dkd-modal-close" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="dkd-modal-body" style="display:flex;flex-direction:column;gap:8px;">
+          <button class="dkd-row-link" id="smLang" type="button" style="width:100%;text-align:left;cursor:pointer;">
+            <div class="dkd-row-ico ico-lavender">🌐</div>
+            <div class="dkd-row-body"><div class="dkd-row-title">${hi ? 'भाषा बदलें (English)' : 'Switch Language (हिन्दी)'}</div></div>
+          </button>
+          <button class="dkd-row-link" id="smAPlus" type="button" style="width:100%;text-align:left;cursor:pointer;">
+            <div class="dkd-row-ico ico-sage">Aa</div>
+            <div class="dkd-row-body"><div class="dkd-row-title">${hi ? (aPlus ? 'सामान्य टेक्स्ट आकार' : 'बड़ा टेक्स्ट आकार (A+)') : (aPlus ? 'Standard Text Size' : 'Larger Text Size (A+)')}</div></div>
+          </button>
+          <button class="dkd-row-link" id="smShare" type="button" style="width:100%;text-align:left;cursor:pointer;">
+            <div class="dkd-row-ico ico-blush">📤</div>
+            <div class="dkd-row-body"><div class="dkd-row-title">${hi ? 'ऐप शेयर करें' : 'Share App'}</div><div class="dkd-row-sub">${hi ? 'WhatsApp, SMS या लिंक कॉपी करें' : 'WhatsApp, SMS, email or copy link'}</div></div>
+          </button>
+          <a class="dkd-row-link" href="${cfg.googleReviewUrl}" target="_blank" rel="noopener noreferrer">
+            <div class="dkd-row-ico ico-sage">⭐</div>
+            <div class="dkd-row-body"><div class="dkd-row-title">${hi ? 'Google पर रेट करें' : 'Rate Us on Google'}</div><div class="dkd-row-sub">Gajraj Hospital, managed by Syros Healthcare.</div></div>
+          </a>
+          <a class="dkd-row-link" href="./install.html?lang=${currentLang}">
+            <div class="dkd-row-ico ico-lavender">📲</div>
+            <div class="dkd-row-body"><div class="dkd-row-title">${hi ? 'ऐप इंस्टॉल गाइड' : 'Install App Guide'}</div></div>
+          </a>
+          <a class="dkd-row-link" href="./qr.html?lang=${currentLang}">
+            <div class="dkd-row-ico ico-blush">🖨️</div>
+            <div class="dkd-row-body"><div class="dkd-row-title">${hi ? 'क्लिनिक QR पोस्टर' : 'Clinic QR Posters'}</div></div>
+          </a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(m);
+    const close = () => m.remove();
+    m.querySelector('.dkd-modal-close').onclick = close;
+    m.onclick = (e) => { if (e.target === m) close(); };
+    m.querySelector('#smLang').onclick = () => { close(); toggleLang(); };
+    m.querySelector('#smAPlus').onclick = () => { close(); toggleAPlus(); };
+    m.querySelector('#smShare').onclick = () => {
+      const msg = cfg.shareMessage(currentLang);
+      close();
+      if (navigator.share) {
+        navigator.share({ title: cfg.appName, text: msg, url: cfg.liveUrl }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => showToast(hi ? 'लिंक कॉपी किया गया!' : 'Link copied!')).catch(() => {});
+      } else {
+        global.open(cfg.buildWhatsAppUrl(msg, false), '_blank', 'noopener,noreferrer');
+      }
+    };
+  }
+
   function renderHeader(opts) {
     const hi = currentLang === 'hi';
     const header = document.createElement('header');
     header.className = 'dkd-header';
-    const backHtml = opts.showBack
+    const leftBtn = opts.showBack
       ? `<a class="dkd-back-btn" href="${escapeHtml(opts.backHref || './index.html?lang=' + currentLang)}" aria-label="${hi ? 'वापस जाएँ' : 'Go back'}">←</a>`
-      : '';
+      : `<button class="dkd-icon-btn" id="dkdMenuBtn" type="button" aria-label="${hi ? 'मेन्यू खोलें' : 'Open menu'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
     header.innerHTML = `
       <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
-        ${backHtml}
+        ${leftBtn}
         <a class="dkd-brand" href="./index.html?lang=${currentLang}">
           <div class="dkd-brand-mark" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -150,11 +212,12 @@
           </div>
           <div class="dkd-brand-copy">
             <div class="dkd-brand-title" id="dkdHeaderTitle">${hi ? cfg.appNameHi : 'Dil Ka Doctor'}</div>
-            <div class="dkd-brand-sub" id="dkdGuestSub">${hi ? 'अतिथि मोड' : 'Guest Mode'}</div>
+            <div class="dkd-brand-sub" id="dkdGuestSub">${hi ? 'हृदय स्वास्थ्य साथी' : 'Heart Health Companion'}</div>
           </div>
         </a>
       </div>
       <div class="dkd-header-actions">
+        <span class="dkd-guest-chip" id="dkdGuestChip">${hi ? 'अतिथि' : 'Guest'}</span>
         <button class="dkd-pill-btn" id="dkdLangBtn" type="button" aria-label="${hi ? 'अंग्रेज़ी में बदलें' : 'Switch to Hindi'}">${hi ? 'EN' : 'हिं'}</button>
         <button class="dkd-pill-btn" id="dkdAPlusBtn" type="button" aria-pressed="${aPlus}" aria-label="${hi ? 'बड़ा टेक्स्ट' : 'Larger text'}">A+</button>
       </div>
@@ -196,7 +259,9 @@
     const t = document.getElementById('dkdHeaderTitle');
     if (t) t.textContent = hi ? cfg.appNameHi : 'Dil Ka Doctor';
     const sub = document.getElementById('dkdGuestSub');
-    if (sub) sub.textContent = hi ? 'अतिथि मोड' : 'Guest Mode';
+    if (sub) sub.textContent = hi ? 'हृदय स्वास्थ्य साथी' : 'Heart Health Companion';
+    const chip = document.getElementById('dkdGuestChip');
+    if (chip) chip.textContent = hi ? 'अतिथि' : 'Guest';
     const lb = document.getElementById('dkdLangBtn');
     if (lb) lb.textContent = hi ? 'EN' : 'हिं';
     const off = document.getElementById('dkdOfflineTxt');
@@ -306,6 +371,8 @@
     document.body.appendChild(renderBottomNav(o.activeTab || 'home'));
     document.getElementById('dkdLangBtn').addEventListener('click', toggleLang);
     document.getElementById('dkdAPlusBtn').addEventListener('click', toggleAPlus);
+    const menuBtn = document.getElementById('dkdMenuBtn');
+    if (menuBtn) menuBtn.addEventListener('click', openSecondaryMenu);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') document.querySelectorAll('.dkd-modal-backdrop.open').forEach(closeModal);
     });
