@@ -100,7 +100,7 @@
       },
       {
         id: 'recovery', href: './recovery.html?lang=' + currentLang,
-        label: hi ? 'रिकवरी' : 'My Recovery',
+        label: hi ? 'देखभाल' : 'Recovery',
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.2-8.7C.9 8.7 2.8 5 6.4 5c2 0 3.5 1 4.4 2.4h2.4C14.1 6 15.6 5 17.6 5c3.6 0 5.5 3.7 3.6 7.3C19 16.5 12 21 12 21z"/><path d="M7.5 12h2l1.2-2.2 2 4.4 1.3-2.2H16"/></svg>'
       },
       {
