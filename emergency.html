@@ -15,12 +15,12 @@
 <body>
   <main class="dkd-main">
     <section class="dkd-warning-banner" role="alert">
-      <div class="dkd-badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:8px;">🚨 EMERGENCY GUIDANCE</div>
-      <h2 id="emTitle">Kab Turant Doctor Se Milen?</h2>
-      <p id="emMsg">In symptoms ke hone par app par appointment ka intezaar na karein. Turant emergency medical help lein.</p>
+      <div class="dkd-badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:8px;">🚨 आपातकालीन मार्गदर्शन</div>
+      <h2 id="emTitle">डॉक्टर से कब मिलें?</h2>
+      <p id="emMsg">इन लक्षणों के होने पर ऐप पर अपॉइंटमेंट का इंतज़ार न करें। तुरंत आपातकालीन चिकित्सा सहायता लें।</p>
       <div class="dkd-btn-row">
-        <a class="dkd-btn dkd-btn-white" href="tel:112" style="flex:1;min-width:130px;">📞 Call 112 (Emergency)</a>
-        <a class="dkd-btn" href="tel:108" style="flex:1;min-width:130px;background:rgba(255,255,255,0.2);color:#fff;border:1.5px solid #fff;">🚑 Call 108 (Ambulance)</a>
+        <a class="dkd-btn dkd-btn-white" href="tel:112" style="flex:1;min-width:130px;">📞 112 कॉल करें (आपातकाल)</a>
+        <a class="dkd-btn" href="tel:108" style="flex:1;min-width:130px;background:rgba(255,255,255,0.2);color:#fff;border:1.5px solid #fff;">🚑 108 कॉल करें (एम्बुलेंस)</a>
       </div>
     </section>
 
@@ -28,9 +28,9 @@
 
     <section class="dkd-section">
       <div class="dkd-card dkd-card-sand">
-        <h3 id="nonEmTitle">Routine Appointment Is Separate</h3>
+        <h3 id="nonEmTitle">नियमित अपॉइंटमेंट अलग है</h3>
         <p id="nonEmText">आपातकालीन लक्षण न हों तभी नियमित OPD या WhatsApp अपॉइंटमेंट अनुरोध का उपयोग करें।</p>
-        <button class="dkd-btn dkd-btn-outline dkd-btn-sm" id="emApptBtn" type="button">Request Routine Appointment</button>
+        <button class="dkd-btn dkd-btn-outline dkd-btn-sm" id="emApptBtn" type="button">नियमित अपॉइंटमेंट अनुरोध</button>
       </div>
     </section>
   </main>
@@ -55,7 +55,7 @@
 
       function render(lang) {
         const hi = lang === 'hi';
-        document.getElementById('emTitle').textContent = hi ? 'कब तुरंत डॉक्टर से मिलें?' : 'When to Seek Emergency Care?';
+        document.getElementById('emTitle').textContent = hi ? 'डॉक्टर से कब मिलें?' : 'When to See the Doctor?';
         document.getElementById('emMsg').textContent = hi
           ? 'इन लक्षणों के होने पर ऐप पर अपॉइंटमेंट का इंतज़ार न करें। तुरंत आपातकालीन चिकित्सा सहायता लें।'
           : 'If you have these symptoms, do not wait for an appointment on the app. Seek emergency medical help immediately.';

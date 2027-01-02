@@ -133,91 +133,47 @@
   <script src="./assets/js/config.js"></script>
   <script src="./assets/js/storage.js"></script>
   <script src="./assets/js/search-index.js"></script>
+  <script src="./content/translations.js"></script>
   <script src="./assets/js/app-shell.js"></script>
   <script>
     (function () {
       const store = window.DKD_STORAGE;
       const shell = window.DKD_SHELL;
+      const tr = window.DKD_TRANSLATIONS;
 
       shell.init({ activeTab: 'home', showBack: false });
 
-      const CARDS = [
-        {
-          href: './recovery.html', cls: 'bg-teal', icon: '🫀',
-          titleHi: 'मेरा रिकवरी प्लान', titleEn: 'My Recovery Plan',
-          descHi: 'आज से क्या-क्या ध्यान रखना है।', descEn: 'What to care for starting today.'
-        },
-        {
-          href: './medicines.html', cls: 'bg-sky', icon: '💊',
-          titleHi: 'मेरी दवाइयाँ', titleEn: 'My Medicines',
-          descHi: 'दवाइयों और उनकी सही जानकारी।', descEn: 'Medicine education & reminders.'
-        },
-        {
-          href: './followup.html', cls: 'bg-sand', icon: '📅',
-          titleHi: 'मेरी फ़ॉलो-अप', titleEn: 'My Follow-up',
-          descHi: 'अगली विज़िट, टेस्ट और चेक-अप।', descEn: 'Next visit, tests & checklist.'
-        },
-        {
-          href: './diet.html', cls: 'bg-mint', icon: '🥗',
-          titleHi: 'मेरी डाइट', titleEn: 'My Diet',
-          descHi: 'दिल के लिए भारतीय भोजन चार्ट।', descEn: '7-day Indian heart meal charts.'
-        },
-        {
-          href: './activity.html', cls: 'bg-amber', icon: '🚶',
-          titleHi: 'मेरी एक्टिविटी', titleEn: 'My Activity',
-          descHi: 'टहलना, व्यायाम और दिनचर्या।', descEn: 'Walking, rehab, stress & sleep.'
-        },
-        {
-          href: './emergency.html', cls: 'bg-rose urgent', icon: '🚨',
-          titleHi: 'कब तुरंत डॉक्टर से मिलें?', titleEn: 'When to Seek Urgent Help?',
-          descHi: 'खतरे के संकेत और आपातकाल।', descEn: 'Red flags & India 112 guidance.'
-        }
-      ];
-
       function renderHome(lang) {
         const hi = lang === 'hi';
-        document.getElementById('heroKicker').textContent = hi ? 'दिल का डॉक्टर®' : 'DIL KA DOCTOR®';
-        document.getElementById('heroTitle').textContent = hi
-          ? 'आपके दिल की सेहत का साथी'
-          : 'Your Companion for Heart Health';
-        document.getElementById('heroSub').textContent = hi
-          ? 'OPD और डिस्चार्ज — दोनों मरीज़ों के लिए।'
-          : 'Unified care companion for OPD & post-discharge patients.';
-        document.getElementById('quickHeading').textContent = hi
-          ? 'आपकी देखभाल के 6 हिस्से'
-          : 'Your 6 Pillars of Care';
-        document.getElementById('featuredHeading').textContent = hi ? 'दिल की बातें' : 'Dil Ki Baatein';
-        document.getElementById('featuredAllLink').textContent = hi ? 'सब देखें →' : 'See all →';
+        const copy = tr.home[hi ? 'hi' : 'en'];
+        document.getElementById('heroKicker').textContent = copy.heroKicker;
+        document.getElementById('heroTitle').textContent = copy.heroTitle;
+        document.getElementById('heroSub').textContent = copy.heroSub;
+        document.getElementById('quickHeading').textContent = copy.quickHeading;
+        document.getElementById('featuredHeading').textContent = copy.featuredHeading;
+        document.getElementById('featuredAllLink').textContent = copy.featuredAll;
         document.getElementById('featuredAllLink').href = './learn.html?lang=' + lang;
         document.getElementById('featuredCard').href = './care.html?lang=' + lang;
-        document.getElementById('featuredBadge').textContent = hi ? 'प्रमुख गाइड' : 'Featured Guide';
-        document.getElementById('featuredTitle').textContent = hi
-          ? 'स्टेंट / एंजियोप्लास्टी के बाद किन बातों का ध्यान रखें?'
-          : 'What to take care of after a Stent / Angioplasty?';
-        document.getElementById('featuredSub').textContent = hi
-          ? 'हाथ/जांघ की देखभाल, दवाइयाँ और रिकवरी कैलेंडर'
-          : 'Radial/Femoral care, medicines and milestone calendar';
-        document.getElementById('toolsHeading').textContent = hi ? 'उपयोगी टूल्स' : 'Quick Tools';
+        document.getElementById('featuredBadge').textContent = copy.featuredBadge;
+        document.getElementById('featuredTitle').textContent = copy.featuredTitle;
+        document.getElementById('featuredSub').textContent = copy.featuredSub;
+        document.getElementById('toolsHeading').textContent = copy.toolsHeading;
         document.getElementById('linkTracker').href = './tracker.html?lang=' + lang;
         document.getElementById('linkCheck').href = './check.html?lang=' + lang;
-        document.getElementById('tTracker').textContent = hi ? 'BP / शुगर ट्रैकर' : 'BP / Sugar Tracker';
-        document.getElementById('tCheck').textContent = hi ? 'दिल जोखिम जाँच' : 'Heart Risk Check';
-        document.getElementById('sTracker').textContent = hi ? 'फ़ोन में निजी दैनिक लॉग' : 'Private on-device daily log';
-        document.getElementById('sCheck').textContent = hi ? '3-स्टेप लक्षण और जोखिम जाँच' : '3-step symptom & risk check';
-        document.getElementById('homeWaTxt').textContent = hi
-          ? 'सवाल पूछें / अपॉइंटमेंट बुक करें'
-          : 'Ask a Question / Request Appointment';
-        document.getElementById('homeFooter').innerHTML = hi
-          ? 'दिल का डॉक्टर® — शैक्षिक साथी। आपातकाल: <strong>112</strong> / <strong>108</strong>'
-          : 'Dil Ka Doctor® — Educational companion. Emergency: <strong>112</strong> / <strong>108</strong>';
+        document.getElementById('tTracker').textContent = copy.tTracker;
+        document.getElementById('tCheck').textContent = copy.tCheck;
+        document.getElementById('sTracker').textContent = copy.sTracker;
+        document.getElementById('sCheck').textContent = copy.sCheck;
+        document.getElementById('homeWaTxt').textContent = copy.waBtn;
+        document.getElementById('homeFooter').innerHTML = copy.footer;
 
         const grid = document.getElementById('sixGrid');
-        grid.innerHTML = CARDS.map((c) => `
+        grid.innerHTML = tr.homeCards.map((c) => `
           <a class="dkd-feature-card ${c.cls}" href="${c.href}?lang=${lang}">
             <div class="dkd-fc-icon" aria-hidden="true">${c.icon}</div>
             <div class="dkd-fc-title">${shell.escapeHtml(hi ? c.titleHi : c.titleEn)}</div>
             <div class="dkd-fc-desc">${shell.escapeHtml(hi ? c.descHi : c.descEn)}</div>
-            <div class="dkd-fc-arrow">${hi ? 'खोलें' : 'Open'} →</div>
+            <div class="dkd-fc-arrow">${shell.escapeHtml(copy.openLabel)} →</div>
           </a>
         `).join('');
       }

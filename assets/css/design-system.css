@@ -5,6 +5,15 @@
             Primary Text #292B2C | Secondary Text #696969
    ========================================================================== */
 
+/* Local offline-bundled Noto Sans Devanagari (variable weight 400–800) */
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/noto-sans-devanagari.woff2") format("woff2");
+}
+
 :root {
   --dkd-teal: #00646B;
   --dkd-teal-dark: #004D52;
@@ -65,12 +74,17 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Hind", "Mukta", system-ui, -apple-system, sans-serif;
   background-color: var(--dkd-ivory);
   color: var(--dkd-ink);
   line-height: 1.5;
   padding-bottom: calc(var(--nav-h) + 28px + env(safe-area-inset-bottom, 0px));
   min-height: 100vh;
+}
+
+html[lang="hi"] body {
+  font-family: "Noto Sans Devanagari", "Hind", "Mukta", sans-serif;
+  line-height: 1.58;
 }
 
 img { max-width: 100%; display: block; }
@@ -374,16 +388,16 @@ button { font-family: inherit; }
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 .dkd-fc-title {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 800;
   color: var(--dkd-ink);
-  line-height: 1.24;
+  line-height: 1.34;
 }
 .dkd-fc-desc {
-  margin-top: 4px;
-  font-size: 0.76rem;
+  margin-top: 5px;
+  font-size: 0.78rem;
   color: var(--dkd-muted);
-  line-height: 1.35;
+  line-height: 1.46;
   flex: 1;
 }
 .dkd-fc-arrow {

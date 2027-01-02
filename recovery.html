@@ -16,9 +16,9 @@
   <main class="dkd-main">
     <section class="dkd-hero">
       <div class="dkd-hero-copy">
-        <span class="dkd-hero-kicker" id="kicker">RECOVERY HUB</span>
-        <h1 id="pageTitle">Mera Recovery Plan</h1>
-        <p id="pageSub">OPD care aur Hospital Discharge ke baad ki saral guide — ek hi jagah.</p>
+        <span class="dkd-hero-kicker" id="kicker">देखभाल</span>
+        <h1 id="pageTitle">ध्यान रखने वाली बातें</h1>
+        <p id="pageSub">आज से किन बातों का ध्यान रखना है — OPD और डिस्चार्ज गाइड।</p>
       </div>
       <div class="dkd-mascot-wrap">
         <img src="./dil-kumar-mascot.png" alt="Dil Kumar mascot" width="76" height="76" />
@@ -27,8 +27,8 @@
 
     <section class="dkd-section">
       <div class="dkd-tabs" role="tablist" aria-label="Care track">
-        <button class="dkd-tab active" id="tabOpd" type="button" role="tab" aria-selected="true">OPD Care</button>
-        <button class="dkd-tab" id="tabDischarge" type="button" role="tab" aria-selected="false">After Discharge</button>
+        <button class="dkd-tab active" id="tabOpd" type="button" role="tab" aria-selected="true">OPD देखभाल</button>
+        <button class="dkd-tab" id="tabDischarge" type="button" role="tab" aria-selected="false">डिस्चार्ज के बाद</button>
       </div>
     </section>
 
@@ -37,7 +37,7 @@
 
     <section class="dkd-section">
       <div class="dkd-section-head">
-        <h2 class="dkd-section-title" id="guidesTitle">Procedure &amp; Condition Guides</h2>
+        <h2 class="dkd-section-title" id="guidesTitle">प्रोसीज़र और बीमारी गाइड</h2>
       </div>
       <div class="dkd-list-grid cols-2" id="procedureGrid"></div>
     </section>
@@ -70,9 +70,10 @@
 
       function render(lang) {
         const hi = lang === 'hi';
-        document.getElementById('pageTitle').textContent = hi ? 'मेरा रिकवरी प्लान' : 'My Recovery Plan';
+        document.getElementById('kicker').textContent = hi ? 'देखभाल' : 'RECOVERY HUB';
+        document.getElementById('pageTitle').textContent = hi ? 'ध्यान रखने वाली बातें' : 'Things to Keep in Mind';
         document.getElementById('pageSub').textContent = hi
-          ? 'OPD देखभाल और हॉस्पिटल डिस्चार्ज के बाद की सरल गाइड — एक ही जगह।'
+          ? 'आज से किन बातों का ध्यान रखना है — OPD और डिस्चार्ज गाइड।'
           : 'Simple guides for routine OPD care and post-discharge recovery in one place.';
         document.getElementById('tabOpd').textContent = hi ? 'OPD देखभाल' : 'OPD Care';
         document.getElementById('tabDischarge').textContent = hi ? 'डिस्चार्ज के बाद' : 'After Discharge';
