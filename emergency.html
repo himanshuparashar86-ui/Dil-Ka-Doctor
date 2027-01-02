@@ -55,8 +55,10 @@
 
       function render(lang) {
         const hi = lang === 'hi';
-        document.getElementById('emTitle').textContent = hi ? 'Kab Turant Doctor Se Milen?' : 'When to Seek Emergency Care?';
-        document.getElementById('emMsg').textContent = 'In symptoms ke hone par app par appointment ka intezaar na karein. Turant emergency medical help lein.';
+        document.getElementById('emTitle').textContent = hi ? 'कब तुरंत डॉक्टर से मिलें?' : 'When to Seek Emergency Care?';
+        document.getElementById('emMsg').textContent = hi
+          ? 'इन लक्षणों के होने पर ऐप पर अपॉइंटमेंट का इंतज़ार न करें। तुरंत आपातकालीन चिकित्सा सहायता लें।'
+          : 'If you have these symptoms, do not wait for an appointment on the app. Seek emergency medical help immediately.';
         document.getElementById('nonEmTitle').textContent = hi ? 'नियमित अपॉइंटमेंट अलग है' : 'Routine Appointments Are Separate';
         document.getElementById('nonEmText').textContent = hi
           ? 'आपातकालीन लक्षण न हों तभी नियमित OPD या WhatsApp अपॉइंटमेंट अनुरोध का उपयोग करें।'

@@ -92,9 +92,9 @@
 
       function render(lang) {
         const hi = lang === 'hi';
-        document.getElementById('pageTitle').textContent = hi ? 'Heart School — Seekhein' : 'Heart School — Learn';
+        document.getElementById('pageTitle').textContent = hi ? 'हार्ट स्कूल — सीखें' : 'Heart School — Learn';
         document.getElementById('pageSub').textContent = hi
-          ? 'Bimariyan, Stent, Pacemaker, Dhadkan aur Jaanchon ki saral Hindi/English samajh.'
+          ? 'बीमारियाँ, स्टेंट, पेसमेकर, धड़कन और जाँचों की सरल हिन्दी/अंग्रेज़ी समझ।'
           : 'Simple guides on heart diseases, stents, pacemakers, rhythms and tests.';
         document.getElementById('bookLink').href = './book.html?lang=' + lang;
         document.getElementById('rhEmerg').href = './emergency.html?lang=' + lang;
